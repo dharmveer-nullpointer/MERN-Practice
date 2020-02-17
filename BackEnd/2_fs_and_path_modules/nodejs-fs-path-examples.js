@@ -59,3 +59,69 @@ try {
 }
 
 // ============================================================================
+// SECTION 2: ASYNCHRONOUS FILE OPERATIONS WITH CALLBACKS (Non-blocking)
+// ============================================================================
+console.log('\n\n--- SECTION 2: ASYNCHRONOUS OPERATIONS (CALLBACKS) ---\n');
+
+/**
+ * ASYNCHRONOUS operations DON'T BLOCK the program.
+ * Code continues executing while file operations happen in the background.
+ * 
+ * ✅ BETTER than sync because:
+ * - Doesn't block the event loop
+ * - Can handle multiple operations simultaneously
+ * - Server remains responsive
+ * 
+ * ⚠️ DRAWBACK: Can lead to "callback hell" with nested operations
+ * 
+ * Callback function signature: (error, data) => {}
+ * - error: null if successful, error object if failed
+ * - data: the result (if any)
+ */
+
+console.log('2.1 - writeFile: Writing file asynchronously...');
+console.log('     (Notice this prints BEFORE "File written" callback)');
+
+fs.writeFile('async-callback.txt', 'Hello from async callback!', (error) => {
+    if (error) {
+        console.error('❌ Error writing file:', error.message);
+        return;
+    }
+    console.log('✓ File written successfully (callback executed)');
+    
+    // Reading the file we just wrote (nested callback)
+    console.log('\n2.2 - readFile: Reading file asynchronously...');
+    fs.readFile('async-callback.txt', (error, data) => {
+        if (error) {
+            console.error('❌ Error reading file:', error.message);
+            return;
+        }
+        
+        // data is a Buffer object (raw binary data)
+        console.log('✓ Raw data (Buffer):', data);
+        console.log('✓ Converted to string:', data.toString());
+        
+        // Appending to the file (more nesting - "callback hell")
+        console.log('\n2.3 - appendFile: Appending to file...');
+        fs.appendFile('async-callback.txt', '\nAppended via callback!', (error) => {
+            if (error) {
+                console.error('❌ Error appending:', error.message);
+                return;
+            }
+            console.log('✓ Text appended successfully');
+            
+            // Reading again to verify
+            fs.readFile('async-callback.txt', 'utf8', (error, finalData) => {
+                if (error) {
+                    console.error('❌ Error reading final data:', error.message);
+                    return;
+                }
+                console.log('✓ Final content:', finalData);
+            });
+        });
+    });
+});
+
+console.log('     This line prints IMMEDIATELY (non-blocking!)\n');
+
+// ============================================================================
