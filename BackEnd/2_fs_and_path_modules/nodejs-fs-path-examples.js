@@ -125,3 +125,60 @@ fs.writeFile('async-callback.txt', 'Hello from async callback!', (error) => {
 console.log('     This line prints IMMEDIATELY (non-blocking!)\n');
 
 // ============================================================================
+// SECTION 3: OTHER USEFUL CALLBACK-BASED OPERATIONS
+// ============================================================================
+
+setTimeout(() => {
+    console.log('\n--- SECTION 3: OTHER CALLBACK OPERATIONS ---\n');
+    
+    // 3.1 - Check if file exists
+    console.log('3.1 - fs.access: Checking if file exists...');
+    fs.access('async-callback.txt', fs.constants.F_OK, (error) => {
+        if (error) {
+            console.log('❌ File does not exist');
+        } else {
+            console.log('✓ File exists!');
+        }
+    });
+    
+    // 3.2 - Get file information
+    console.log('\n3.2 - fs.stat: Getting file information...');
+    fs.stat('async-callback.txt', (error, stats) => {
+        if (error) {
+            console.error('❌ Error getting stats:', error.message);
+            return;
+        }
+        console.log('✓ File stats:', {
+            size: stats.size + ' bytes',
+            isFile: stats.isFile(),
+            isDirectory: stats.isDirectory(),
+            created: stats.birthtime,
+            modified: stats.mtime
+        });
+    });
+    
+    // 3.3 - Rename file
+    console.log('\n3.3 - fs.rename: Renaming file...');
+    fs.rename('async-callback.txt', 'renamed-callback.txt', (error) => {
+        if (error) {
+            console.error('❌ Error renaming:', error.message);
+            return;
+        }
+        console.log('✓ File renamed successfully');
+    });
+    
+    // 3.4 - Delete file
+    setTimeout(() => {
+        console.log('\n3.4 - fs.unlink: Deleting file...');
+        fs.unlink('renamed-callback.txt', (error) => {
+            if (error) {
+                console.error('❌ Error deleting:', error.message);
+                return;
+            }
+            console.log('✓ File deleted successfully');
+        });
+    }, 500);
+    
+}, 1000); // Wait for previous operations to complete
+
+// ============================================================================
