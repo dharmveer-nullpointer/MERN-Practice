@@ -182,3 +182,41 @@ setTimeout(() => {
 }, 1000); // Wait for previous operations to complete
 
 // ============================================================================
+// SECTION 4: WORKING WITH DIRECTORIES
+// ============================================================================
+
+setTimeout(() => {
+    console.log('\n\n--- SECTION 4: DIRECTORY OPERATIONS ---\n');
+    
+    // 4.1 - Create directory
+    console.log('4.1 - fs.mkdir: Creating directory...');
+    fs.mkdir('test-directory', { recursive: true }, (error) => {
+        if (error) {
+            console.error('❌ Error creating directory:', error.message);
+            return;
+        }
+        console.log('✓ Directory created');
+        
+        // 4.2 - Read directory contents
+        console.log('\n4.2 - fs.readdir: Reading current directory...');
+        fs.readdir('.', (error, files) => {
+            if (error) {
+                console.error('❌ Error reading directory:', error.message);
+                return;
+            }
+            console.log('✓ Files in current directory:', files);
+            
+            // 4.3 - Remove directory
+            console.log('\n4.3 - fs.rmdir: Removing directory...');
+            fs.rmdir('test-directory', (error) => {
+                if (error) {
+                    console.error('❌ Error removing directory:', error.message);
+                    return;
+                }
+                console.log('✓ Directory removed');
+            });
+        });
+    });
+}, 2000);
+
+// ============================================================================
