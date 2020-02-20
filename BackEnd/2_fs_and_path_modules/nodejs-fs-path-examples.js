@@ -220,3 +220,76 @@ setTimeout(() => {
 }, 2000);
 
 // ============================================================================
+// SECTION 5: PATH MODULE - WORKING WITH FILE PATHS
+// ============================================================================
+
+setTimeout(() => {
+    console.log('\n\n--- SECTION 5: PATH MODULE ---\n');
+    
+    /**
+     * The PATH module helps you work with file paths in a cross-platform way.
+     * Windows uses backslashes (\), Linux/Mac use forward slashes (/)
+     * Path module handles these differences automatically!
+     */
+    
+    // Example paths (Windows-style)
+    const windowsPath = 'C:\\Users\\student\\Documents\\project\\index.js';
+    const mixedPath = 'C:/Users/student\\Documents/project\\index.js';
+    
+    console.log('5.1 - path.basename: Get filename from path');
+    console.log('     Input:', windowsPath);
+    console.log('     Output:', path.basename(windowsPath));
+    console.log('     Without extension:', path.basename(windowsPath, '.js'));
+    
+    console.log('\n5.2 - path.dirname: Get directory path');
+    console.log('     Input:', windowsPath);
+    console.log('     Output:', path.dirname(windowsPath));
+    
+    console.log('\n5.3 - path.extname: Get file extension');
+    console.log('     Input:', windowsPath);
+    console.log('     Output:', path.extname(windowsPath));
+    
+    console.log('\n5.4 - path.parse: Parse path into object');
+    console.log('     Input:', windowsPath);
+    console.log('     Output:', path.parse(windowsPath));
+    
+    console.log('\n5.5 - path.join: Join path segments correctly');
+    console.log('     Input: "folder", "subfolder", "file.txt"');
+    console.log('     Output:', path.join('folder', 'subfolder', 'file.txt'));
+    console.log('     Mixed slashes:', path.join('C:/', 'Users\\student', 'Documents/file.txt'));
+    
+    console.log('\n5.6 - path.resolve: Get absolute path');
+    console.log('     Input: "folder", "file.txt"');
+    console.log('     Output:', path.resolve('folder', 'file.txt'));
+    
+    console.log('\n5.7 - path.normalize: Clean up path');
+    console.log('     Input: "C:/Users//student/./Documents/../file.txt"');
+    console.log('     Output:', path.normalize('C:/Users//student/./Documents/../file.txt'));
+    
+    console.log('\n5.8 - path.isAbsolute: Check if path is absolute');
+    console.log('     "C:/Users/student":', path.isAbsolute('C:/Users/student'));
+    console.log('     "folder/file.txt":', path.isAbsolute('folder/file.txt'));
+    
+    console.log('\n5.9 - path.relative: Get relative path between two paths');
+    console.log('     From: "C:/Users/student/Documents"');
+    console.log('     To: "C:/Users/student/Pictures"');
+    console.log('     Output:', path.relative('C:/Users/student/Documents', 'C:/Users/student/Pictures'));
+    
+    console.log('\n5.10 - Special path properties');
+    console.log('     Path separator:', path.sep); // \ on Windows, / on Linux
+    console.log('     Path delimiter:', path.delimiter); // ; on Windows, : on Linux
+    
+    // Practical example: Building a file path safely
+    console.log('\n5.11 - PRACTICAL EXAMPLE: Building safe paths');
+    const userFolder = 'users';
+    const username = 'john_doe';
+    const fileName = 'profile.json';
+    
+    const safePath = path.join(__dirname, userFolder, username, fileName);
+    console.log('     Safe path created:', safePath);
+    console.log('     __dirname is:', __dirname); // Current directory
+    console.log('     __filename is:', __filename); // Current file path
+    
+}, 3000);
+
+// ============================================================================
