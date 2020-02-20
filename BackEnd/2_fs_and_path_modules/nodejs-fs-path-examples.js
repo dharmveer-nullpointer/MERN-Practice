@@ -293,3 +293,50 @@ setTimeout(() => {
 }, 3000);
 
 // ============================================================================
+// SECTION 6: COMMON PATTERNS AND BEST PRACTICES
+// ============================================================================
+
+setTimeout(() => {
+    console.log('\n\n--- SECTION 6: BEST PRACTICES ---\n');
+    
+    console.log('✅ BEST PRACTICES FOR FILE OPERATIONS:');
+    console.log('   1. Always handle errors (check error parameter in callbacks)');
+    console.log('   2. Use async operations for servers (writeFile, not writeFileSync)');
+    console.log('   3. Use promises/async-await for cleaner code (see promises example file)');
+    console.log('   4. Close file descriptors when using fs.open/fs.close');
+    console.log('   5. Use path.join() instead of string concatenation for paths');
+    console.log('   6. Specify encoding ("utf8") when reading text files');
+    console.log('   7. Use try-catch for sync operations, error callbacks for async');
+    console.log('   8. Never trust user input - validate file paths!');
+    
+    console.log('\n⚠️ COMMON MISTAKES TO AVOID:');
+    console.log('   ❌ Using sync methods in production servers');
+    console.log('   ❌ Not handling errors properly');
+    console.log('   ❌ Forgetting to convert Buffer to string with .toString()');
+    console.log('   ❌ Building paths with string concatenation (use path.join!)');
+    console.log('   ❌ Assuming file operations always succeed');
+    console.log('   ❌ Not checking if file exists before reading');
+    
+    console.log('\n📚 WHEN TO USE EACH METHOD:');
+    console.log('   • Synchronous (Sync): Simple scripts, build tools, initialization');
+    console.log('   • Callbacks: Legacy code, when you need fine control');
+    console.log('   • Promises: RECOMMENDED - Clean, modern, easy error handling');
+    
+    console.log('\n\n========== END OF CALLBACK EXAMPLES ==========');
+    console.log('\nSee the promises example file for the modern approach!\n');
+    
+}, 4000);
+
+// ============================================================================
+// CLEANUP
+// ============================================================================
+setTimeout(() => {
+    // Clean up example files
+    try {
+        if (fs.existsSync('sync-example.txt')) {
+            fs.unlinkSync('sync-example.txt');
+        }
+    } catch (error) {
+        // Ignore cleanup errors
+    }
+}, 5000);
