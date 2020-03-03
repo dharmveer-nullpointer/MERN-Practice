@@ -594,3 +594,45 @@ async function realWorldExamples() {
         console.error('❌ Error:', error.message);
     }
 }
+
+// ============================================================================
+// SECTION 10: PROMISES VS CALLBACKS VS SYNC - COMPARISON
+// ============================================================================
+
+async function comparison() {
+    console.log('\n\n--- SECTION 10: COMPARISON OF ALL METHODS ---\n');
+    
+    console.log('METHOD 1 - Synchronous (Blocking):');
+    console.log('```javascript');
+    console.log('const data = fs.readFileSync("file.txt", "utf8");');
+    console.log('console.log(data);');
+    console.log('```');
+    console.log('❌ Blocks execution');
+    console.log('❌ Freezes entire app');
+    console.log('✓ Simple to write');
+    
+    console.log('\nMETHOD 2 - Callbacks (Non-blocking):');
+    console.log('```javascript');
+    console.log('fs.readFile("file.txt", "utf8", (error, data) => {');
+    console.log('    if (error) { console.error(error); return; }');
+    console.log('    console.log(data);');
+    console.log('});');
+    console.log('```');
+    console.log('✓ Non-blocking');
+    console.log('❌ Callback hell with nested operations');
+    console.log('❌ Harder to read');
+    
+    console.log('\nMETHOD 3 - Promises/Async-Await (RECOMMENDED):');
+    console.log('```javascript');
+    console.log('try {');
+    console.log('    const data = await fs.readFile("file.txt", "utf8");');
+    console.log('    console.log(data);');
+    console.log('} catch (error) {');
+    console.log('    console.error(error);');
+    console.log('}');
+    console.log('```');
+    console.log('✅ Non-blocking');
+    console.log('✅ Clean, readable code');
+    console.log('✅ Easy error handling');
+    console.log('✅ Best for production');
+}
