@@ -108,3 +108,31 @@ async function fileInformation() {
         console.error('❌ Error:', error.message);
     }
 }
+
+// ============================================================================
+// SECTION 3: FILE MANIPULATION
+// ============================================================================
+
+async function fileManipulation() {
+    console.log('\n\n--- SECTION 3: FILE MANIPULATION ---\n');
+    
+    try {
+        // 3.1 - Copy file
+        console.log('3.1 - Copying file...');
+        await fs.copyFile('promise-example.txt', 'copied-file.txt');
+        console.log('✓ File copied to: copied-file.txt');
+        
+        // 3.2 - Rename file
+        console.log('\n3.2 - Renaming file...');
+        await fs.rename('copied-file.txt', 'renamed-file.txt');
+        console.log('✓ File renamed to: renamed-file.txt');
+        
+        // 3.3 - Delete file
+        console.log('\n3.3 - Deleting file...');
+        await fs.unlink('renamed-file.txt');
+        console.log('✓ File deleted');
+        
+    } catch (error) {
+        console.error('❌ Error:', error.message);
+    }
+}
