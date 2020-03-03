@@ -238,3 +238,95 @@ async function parallelOperations() {
         console.error('❌ Error:', error.message);
     }
 }
+
+// ============================================================================
+// SECTION 6: ADVANCED PATTERNS
+// ============================================================================
+
+async function advancedPatterns() {
+    console.log('\n\n--- SECTION 6: ADVANCED PATTERNS ---\n');
+    
+    try {
+        // 6.1 - Read JSON file
+        console.log('6.1 - Working with JSON files:');
+        const jsonData = { name: 'John', age: 30, hobbies: ['coding', 'reading'] };
+        await fs.writeFile('data.json', JSON.stringify(jsonData, null, 2));
+        console.log('✓ JSON file created');
+        
+        const jsonContent = await fs.readFile('data.json', 'utf8');
+        const parsedData = JSON.parse(jsonContent);
+        console.log('✓ JSON data read:', parsedData);
+        
+        // 6.2 - Helper function to safely read/write JSON
+        console.log('\n6.2 - Helper functions for JSON:');
+        
+        async function readJSON(filepath) {
+            const content = await fs.readFile(filepath, 'utf8');
+            return JSON.parse(content);
+        }
+        
+        async function writeJSON(filepath, data) {
+            await fs.writeFile(filepath, JSON.stringify(data, null, 2));
+        }
+        
+        const userData = await readJSON('data.json');
+        userData.age = 31; // Update age
+        await writeJSON('data.json', userData);
+        console.log('✓ JSON updated using helper functions');
+        
+        // 6.3 - Check file existence safely
+        console.log('\n6.3 - Safe file existence check:');
+        
+        async function fileExists(filepath) {
+            try {
+                await fs.access(filepath);
+                return true;
+            } catch {
+                return false;
+            }
+        }
+        
+        const exists1 = await fileExists('data.json');
+        const exists2 = await fileExists('nonexistent.txt');
+        console.log('✓ data.json exists:', exists1);
+        console.log('✓ nonexistent.txt exists:', exists2);
+        
+        // 6.4 - Read file with fallback
+        console.log('\n6.4 - Read file with default fallback:');
+        
+        async function readFileWithDefault(filepath, defaultContent = '') {
+            try {
+                return await fs.readFile(filepath, 'utf8');
+            } catch {
+                return defaultContent;
+            }
+        }
+        
+        const existingFile = await readFileWithDefault('data.json', '{}');
+        const missingFile = await readFileWithDefault('missing.txt', 'Default content');
+        console.log('✓ Existing file length:', existingFile.length);
+        console.log('✓ Missing file fallback:', missingFile);
+        
+        // 6.5 - Ensure directory exists
+        console.log('\n6.5 - Ensure directory exists:');
+        
+        async function ensureDir(dirpath) {
+            try {
+                await fs.mkdir(dirpath, { recursive: true });
+            } catch (error) {
+                if (error.code !== 'EEXIST') throw error;
+            }
+        }
+        
+        await ensureDir('output/logs');
+        console.log('✓ Directory ensured: output/logs');
+        await fs.rmdir('output/logs');
+        await fs.rmdir('output');
+        
+        // Cleanup
+        await fs.unlink('data.json');
+        
+    } catch (error) {
+        console.error('❌ Error:', error.message);
+    }
+}
