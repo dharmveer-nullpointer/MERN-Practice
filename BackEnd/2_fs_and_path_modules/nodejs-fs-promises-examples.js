@@ -67,3 +67,44 @@ async function basicOperations() {
         console.error('❌ Error:', error.message);
     }
 }
+
+// ============================================================================
+// SECTION 2: FILE INFORMATION AND CHECKING
+// ============================================================================
+
+async function fileInformation() {
+    console.log('\n\n--- SECTION 2: FILE INFORMATION ---\n');
+    
+    try {
+        // 2.1 - Check if file exists (using fs.access)
+        console.log('2.1 - Checking if file exists...');
+        try {
+            await fs.access('promise-example.txt');
+            console.log('✓ File exists!');
+        } catch {
+            console.log('❌ File does not exist');
+        }
+        
+        // 2.2 - Get file stats
+        console.log('\n2.2 - Getting file statistics...');
+        const stats = await fs.stat('promise-example.txt');
+        console.log('✓ File stats:', {
+            size: stats.size + ' bytes',
+            isFile: stats.isFile(),
+            isDirectory: stats.isDirectory(),
+            created: stats.birthtime.toLocaleString(),
+            modified: stats.mtime.toLocaleString(),
+            accessed: stats.atime.toLocaleString()
+        });
+        
+        // 2.3 - Read file as Buffer (raw binary data)
+        console.log('\n2.3 - Reading file as Buffer...');
+        const buffer = await fs.readFile('promise-example.txt');
+        console.log('✓ Buffer:', buffer);
+        console.log('✓ Buffer length:', buffer.length, 'bytes');
+        console.log('✓ Converted to string:', buffer.toString());
+        
+    } catch (error) {
+        console.error('❌ Error:', error.message);
+    }
+}
