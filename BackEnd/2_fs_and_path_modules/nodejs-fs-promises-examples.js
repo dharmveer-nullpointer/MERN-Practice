@@ -330,3 +330,69 @@ async function advancedPatterns() {
         console.error('❌ Error:', error.message);
     }
 }
+
+// ============================================================================
+// SECTION 7: ERROR HANDLING PATTERNS
+// ============================================================================
+
+async function errorHandling() {
+    console.log('\n\n--- SECTION 7: ERROR HANDLING ---\n');
+    
+    // 7.1 - Basic try-catch
+    console.log('7.1 - Basic error handling:');
+    try {
+        await fs.readFile('nonexistent-file.txt', 'utf8');
+    } catch (error) {
+        console.log('✓ Caught error:', error.code, '-', error.message);
+    }
+    
+    // 7.2 - Specific error handling
+    console.log('\n7.2 - Handling specific errors:');
+    try {
+        await fs.readFile('another-missing-file.txt', 'utf8');
+    } catch (error) {
+        if (error.code === 'ENOENT') {
+            console.log('✓ File not found - creating it now...');
+            await fs.writeFile('another-missing-file.txt', 'New file created!');
+            console.log('✓ File created successfully');
+        } else {
+            console.error('❌ Unexpected error:', error.message);
+        }
+    }
+    
+    // 7.3 - Multiple operations with rollback
+    console.log('\n7.3 - Transaction-like operations with rollback:');
+    const createdFiles = [];
+    try {
+        await fs.writeFile('temp1.txt', 'content');
+        createdFiles.push('temp1.txt');
+        
+        await fs.writeFile('temp2.txt', 'content');
+        createdFiles.push('temp2.txt');
+        
+        // Simulate an error
+        throw new Error('Simulated error!');
+        
+        await fs.writeFile('temp3.txt', 'content');
+        createdFiles.push('temp3.txt');
+        
+    } catch (error) {
+        console.log('✓ Error occurred:', error.message);
+        console.log('✓ Rolling back - deleting created files...');
+        for (const file of createdFiles) {
+            try {
+                await fs.unlink(file);
+                console.log(`  ✓ Deleted: ${file}`);
+            } catch {
+                console.log(`  ⚠️ Could not delete: ${file}`);
+            }
+        }
+    }
+    
+    // Cleanup
+    try {
+        await fs.unlink('another-missing-file.txt');
+    } catch {
+        // Ignore
+    }
+}
