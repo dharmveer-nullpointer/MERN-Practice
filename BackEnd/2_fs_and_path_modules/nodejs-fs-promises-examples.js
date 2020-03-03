@@ -185,3 +185,56 @@ async function directoryOperations() {
         console.error('❌ Error:', error.message);
     }
 }
+
+// ============================================================================
+// SECTION 5: MULTIPLE OPERATIONS IN PARALLEL
+// ============================================================================
+
+async function parallelOperations() {
+    console.log('\n\n--- SECTION 5: PARALLEL OPERATIONS ---\n');
+    
+    try {
+        // 5.1 - Sequential operations (one after another)
+        console.log('5.1 - Sequential operations (slow):');
+        const start1 = Date.now();
+        await fs.writeFile('file1.txt', 'Content 1');
+        await fs.writeFile('file2.txt', 'Content 2');
+        await fs.writeFile('file3.txt', 'Content 3');
+        const time1 = Date.now() - start1;
+        console.log(`✓ Created 3 files sequentially in ${time1}ms`);
+        
+        // 5.2 - Parallel operations (all at once)
+        console.log('\n5.2 - Parallel operations (fast):');
+        const start2 = Date.now();
+        await Promise.all([
+            fs.writeFile('file4.txt', 'Content 4'),
+            fs.writeFile('file5.txt', 'Content 5'),
+            fs.writeFile('file6.txt', 'Content 6')
+        ]);
+        const time2 = Date.now() - start2;
+        console.log(`✓ Created 3 files in parallel in ${time2}ms`);
+        console.log(`⚡ Parallel was ${time1 - time2}ms faster!`);
+        
+        // 5.3 - Read multiple files in parallel
+        console.log('\n5.3 - Reading multiple files in parallel...');
+        const [content1, content2, content3] = await Promise.all([
+            fs.readFile('file1.txt', 'utf8'),
+            fs.readFile('file2.txt', 'utf8'),
+            fs.readFile('file3.txt', 'utf8')
+        ]);
+        console.log('✓ Read all files:', { content1, content2, content3 });
+        
+        // Cleanup
+        await Promise.all([
+            fs.unlink('file1.txt'),
+            fs.unlink('file2.txt'),
+            fs.unlink('file3.txt'),
+            fs.unlink('file4.txt'),
+            fs.unlink('file5.txt'),
+            fs.unlink('file6.txt')
+        ]);
+        
+    } catch (error) {
+        console.error('❌ Error:', error.message);
+    }
+}
