@@ -136,3 +136,52 @@ async function fileManipulation() {
         console.error('❌ Error:', error.message);
     }
 }
+
+// ============================================================================
+// SECTION 4: DIRECTORY OPERATIONS
+// ============================================================================
+
+async function directoryOperations() {
+    console.log('\n\n--- SECTION 4: DIRECTORY OPERATIONS ---\n');
+    
+    try {
+        // 4.1 - Create directory
+        console.log('4.1 - Creating directory...');
+        await fs.mkdir('test-folder', { recursive: true });
+        console.log('✓ Directory created: test-folder');
+        
+        // 4.2 - Create nested directories
+        console.log('\n4.2 - Creating nested directories...');
+        await fs.mkdir('test-folder/sub-folder/deep-folder', { recursive: true });
+        console.log('✓ Nested directories created');
+        
+        // 4.3 - Write file in directory
+        console.log('\n4.3 - Writing file in directory...');
+        await fs.writeFile('test-folder/test-file.txt', 'File inside folder!');
+        console.log('✓ File created in directory');
+        
+        // 4.4 - Read directory contents
+        console.log('\n4.4 - Reading directory contents...');
+        const files = await fs.readdir('test-folder');
+        console.log('✓ Files in test-folder:', files);
+        
+        // 4.5 - Read directory with details
+        console.log('\n4.5 - Reading directory with file details...');
+        const filesWithDetails = await fs.readdir('test-folder', { withFileTypes: true });
+        console.log('✓ Detailed listing:');
+        filesWithDetails.forEach(file => {
+            console.log(`   ${file.isDirectory() ? '📁' : '📄'} ${file.name}`);
+        });
+        
+        // 4.6 - Remove directory (must be empty)
+        console.log('\n4.6 - Cleaning up directories...');
+        await fs.unlink('test-folder/test-file.txt'); // Delete file first
+        await fs.rmdir('test-folder/sub-folder/deep-folder'); // Remove deepest first
+        await fs.rmdir('test-folder/sub-folder');
+        await fs.rmdir('test-folder');
+        console.log('✓ All directories removed');
+        
+    } catch (error) {
+        console.error('❌ Error:', error.message);
+    }
+}
