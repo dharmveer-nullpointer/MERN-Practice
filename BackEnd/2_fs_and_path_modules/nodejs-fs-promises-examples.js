@@ -396,3 +396,81 @@ async function errorHandling() {
         // Ignore
     }
 }
+
+// ============================================================================
+// SECTION 8: PATH MODULE WITH PROMISES
+// ============================================================================
+
+async function pathWithPromises() {
+    console.log('\n\n--- SECTION 8: PATH MODULE + PROMISES ---\n');
+    
+    try {
+        // 8.1 - Building safe file paths
+        console.log('8.1 - Building safe file paths:');
+        const userDir = 'users';
+        const userId = 'user123';
+        const fileName = 'profile.json';
+        
+        // WRONG WAY (prone to errors):
+        const unsafePath = userDir + '/' + userId + '/' + fileName;
+        console.log('❌ Unsafe path (string concat):', unsafePath);
+        
+        // RIGHT WAY:
+        const safePath = path.join(userDir, userId, fileName);
+        console.log('✓ Safe path (path.join):', safePath);
+        
+        // 8.2 - Creating files with safe paths
+        console.log('\n8.2 - Creating files with path.join:');
+        await fs.mkdir(path.join('users', 'user123'), { recursive: true });
+        await fs.writeFile(safePath, JSON.stringify({ name: 'John', id: 'user123' }));
+        console.log('✓ File created at:', safePath);
+        
+        // 8.3 - Getting file info from path
+        console.log('\n8.3 - Extracting path information:');
+        const fullPath = path.resolve(safePath);
+        console.log('Full path:', fullPath);
+        console.log('Directory:', path.dirname(fullPath));
+        console.log('Filename:', path.basename(fullPath));
+        console.log('Extension:', path.extname(fullPath));
+        
+        // 8.4 - Working with __dirname equivalent in ES modules
+        console.log('\n8.4 - Getting current directory info:');
+        import { fileURLToPath } from 'url';
+        import { dirname } from 'path';
+        
+        const __filename = fileURLToPath(import.meta.url);
+        const __dirname = dirname(__filename);
+        
+        console.log('Current file:', __filename);
+        console.log('Current directory:', __dirname);
+        
+        // 8.5 - List all files recursively
+        console.log('\n8.5 - Listing files recursively:');
+        
+        async function listFilesRecursive(dirPath, indent = '') {
+            const items = await fs.readdir(dirPath, { withFileTypes: true });
+            for (const item of items) {
+                const itemPath = path.join(dirPath, item.name);
+                if (item.isDirectory()) {
+                    console.log(`${indent}📁 ${item.name}/`);
+                    if (indent.length < 6) { // Limit depth
+                        await listFilesRecursive(itemPath, indent + '  ');
+                    }
+                } else {
+                    console.log(`${indent}📄 ${item.name}`);
+                }
+            }
+        }
+        
+        console.log('Files in "users" directory:');
+        await listFilesRecursive('users');
+        
+        // Cleanup
+        await fs.unlink(safePath);
+        await fs.rmdir(path.join('users', 'user123'));
+        await fs.rmdir('users');
+        
+    } catch (error) {
+        console.error('❌ Error:', error.message);
+    }
+}
