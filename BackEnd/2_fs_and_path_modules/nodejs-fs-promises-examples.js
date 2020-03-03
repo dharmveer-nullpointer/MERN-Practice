@@ -474,3 +474,123 @@ async function pathWithPromises() {
         console.error('❌ Error:', error.message);
     }
 }
+
+// ============================================================================
+// SECTION 9: REAL-WORLD EXAMPLES
+// ============================================================================
+
+async function realWorldExamples() {
+    console.log('\n\n--- SECTION 9: REAL-WORLD EXAMPLES ---\n');
+    
+    try {
+        // 9.1 - Logger utility
+        console.log('9.1 - Simple file logger:');
+        
+        class FileLogger {
+            constructor(logFile) {
+                this.logFile = logFile;
+            }
+            
+            async log(message) {
+                const timestamp = new Date().toISOString();
+                const logEntry = `[${timestamp}] ${message}\n`;
+                await fs.appendFile(this.logFile, logEntry);
+            }
+            
+            async getLogs() {
+                try {
+                    return await fs.readFile(this.logFile, 'utf8');
+                } catch {
+                    return '';
+                }
+            }
+            
+            async clear() {
+                await fs.writeFile(this.logFile, '');
+            }
+        }
+        
+        const logger = new FileLogger('app.log');
+        await logger.log('Application started');
+        await logger.log('User logged in');
+        await logger.log('Data saved successfully');
+        
+        const logs = await logger.getLogs();
+        console.log('✓ Log entries:');
+        console.log(logs);
+        
+        await fs.unlink('app.log');
+        
+        // 9.2 - Configuration manager
+        console.log('9.2 - Configuration manager:');
+        
+        class ConfigManager {
+            constructor(configFile) {
+                this.configFile = configFile;
+            }
+            
+            async load() {
+                try {
+                    const content = await fs.readFile(this.configFile, 'utf8');
+                    return JSON.parse(content);
+                } catch {
+                    return {}; // Return empty config if file doesn't exist
+                }
+            }
+            
+            async save(config) {
+                await fs.writeFile(this.configFile, JSON.stringify(config, null, 2));
+            }
+            
+            async get(key, defaultValue) {
+                const config = await this.load();
+                return config[key] ?? defaultValue;
+            }
+            
+            async set(key, value) {
+                const config = await this.load();
+                config[key] = value;
+                await this.save(config);
+            }
+        }
+        
+        const config = new ConfigManager('config.json');
+        await config.set('appName', 'MyApp');
+        await config.set('version', '1.0.0');
+        await config.set('debug', true);
+        
+        const appName = await config.get('appName');
+        const theme = await config.get('theme', 'dark'); // with default
+        
+        console.log('✓ Config - appName:', appName);
+        console.log('✓ Config - theme (default):', theme);
+        
+        await fs.unlink('config.json');
+        
+        // 9.3 - File backup utility
+        console.log('\n9.3 - File backup utility:');
+        
+        async function backupFile(filePath) {
+            const timestamp = new Date().toISOString().replace(/:/g, '-');
+            const parsedPath = path.parse(filePath);
+            const backupPath = path.join(
+                parsedPath.dir,
+                `${parsedPath.name}.backup.${timestamp}${parsedPath.ext}`
+            );
+            
+            await fs.copyFile(filePath, backupPath);
+            return backupPath;
+        }
+        
+        await fs.writeFile('important.txt', 'Critical data');
+        const backupPath = await backupFile('important.txt');
+        console.log('✓ Backup created:', path.basename(backupPath));
+        
+        // Cleanup
+        await fs.unlink('important.txt');
+        await fs.unlink(backupPath);
+        
+    } catch (error) {
+        console.error('❌ Error:', error.message);
+    }
+}
