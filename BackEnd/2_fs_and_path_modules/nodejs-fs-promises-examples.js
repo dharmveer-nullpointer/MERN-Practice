@@ -636,3 +636,45 @@ async function comparison() {
     console.log('✅ Easy error handling');
     console.log('✅ Best for production');
 }
+
+// ============================================================================
+// MAIN EXECUTION
+// ============================================================================
+
+async function main() {
+    try {
+        await basicOperations();
+        await fileInformation();
+        await fileManipulation();
+        await directoryOperations();
+        await parallelOperations();
+        await advancedPatterns();
+        await errorHandling();
+        await pathWithPromises();
+        await realWorldExamples();
+        await comparison();
+        
+        // Final cleanup
+        try {
+            await fs.unlink('promise-example.txt');
+        } catch {
+            // Ignore cleanup errors
+        }
+        
+        console.log('\n\n========== ALL PROMISE EXAMPLES COMPLETED ==========\n');
+        console.log('✅ KEY TAKEAWAYS:');
+        console.log('   1. Use fs/promises (import, not require)');
+        console.log('   2. Use async/await for clean code');
+        console.log('   3. Always use try-catch for error handling');
+        console.log('   4. Use Promise.all() for parallel operations');
+        console.log('   5. Use path.join() for cross-platform paths');
+        console.log('   6. Validate user input before file operations');
+        console.log('   7. This is the RECOMMENDED way for production code!\n');
+        
+    } catch (error) {
+        console.error('❌ Fatal error:', error);
+    }
+}
+
+// Run all examples
+main();
