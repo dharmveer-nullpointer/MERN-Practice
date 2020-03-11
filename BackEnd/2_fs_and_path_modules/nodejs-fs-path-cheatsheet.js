@@ -186,3 +186,9 @@ async function fileExists(filepath) {
         return false;
     }
 }
+
+// ✅ Read JSON file
+async function readJSON(filepath) {
+    const content = await fs.readFile(filepath, 'utf8');
+    return JSON.parse(content);
+}
