@@ -192,3 +192,8 @@ async function readJSON(filepath) {
     const content = await fs.readFile(filepath, 'utf8');
     return JSON.parse(content);
 }
+
+// ✅ Write JSON file
+async function writeJSON(filepath, data) {
+    await fs.writeFile(filepath, JSON.stringify(data, null, 2));
+}
