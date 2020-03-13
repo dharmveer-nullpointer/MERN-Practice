@@ -197,3 +197,17 @@ async function readJSON(filepath) {
 async function writeJSON(filepath, data) {
     await fs.writeFile(filepath, JSON.stringify(data, null, 2));
 }
+
+// ✅ Ensure directory exists
+async function ensureDir(dirpath) {
+    await fs.mkdir(dirpath, { recursive: true });
+}
+
+// ✅ Read file with default
+async function readFileWithDefault(filepath, defaultContent = '') {
+    try {
+        return await fs.readFile(filepath, 'utf8');
+    } catch {
+        return defaultContent;
+    }
+}
