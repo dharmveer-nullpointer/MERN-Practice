@@ -228,3 +228,19 @@ async function copyDir(src, dest) {
         }
     }
 }
+
+// ✅ List files recursively
+async function listFilesRecursive(dirPath, fileList = []) {
+    const entries = await fs.readdir(dirPath, { withFileTypes: true });
+    
+    for (const entry of entries) {
+        const fullPath = path.join(dirPath, entry.name);
+        if (entry.isDirectory()) {
+            await listFilesRecursive(fullPath, fileList);
+        } else {
+            fileList.push(fullPath);
+        }
+    }
+    
+    return fileList;
+}
