@@ -291,3 +291,127 @@ async function safeReadFile(filepath) {
         throw error;
     }
 }
+
+// ============================================================================
+// PERFORMANCE TIPS
+// ============================================================================
+
+/* 
+✅ DO:
+- Use async methods (writeFile, not writeFileSync) in servers
+- Use Promise.all() for parallel operations
+- Use streams for large files (fs.createReadStream)
+- Use path.join() for cross-platform paths
+- Always handle errors
+
+❌ DON'T:
+- Use sync methods in production servers (blocks event loop)
+- Build paths with string concatenation
+- Forget to close file descriptors (when using fs.open)
+- Read huge files into memory (use streams)
+- Trust user input (validate file paths!)
+*/
+
+// ============================================================================
+// CHOOSING THE RIGHT METHOD
+// ============================================================================
+
+/* 
+┌─────────────────────┬────────────────────────────────────────────┐
+│      METHOD         │              WHEN TO USE                   │
+├─────────────────────┼────────────────────────────────────────────┤
+│ Synchronous (Sync)  │ • Simple scripts                          │
+│                     │ • One-time operations                     │
+│                     │ • Build tools                             │
+│                     │ • App initialization                      │
+│                     │ ❌ NOT in production servers              │
+├─────────────────────┼────────────────────────────────────────────┤
+│ Callbacks           │ • Legacy codebases                        │
+│                     │ • When you need event-driven code         │
+│                     │ ⚠️ Can lead to callback hell             │
+├─────────────────────┼────────────────────────────────────────────┤
+│ Promises/Async      │ ✅ RECOMMENDED for everything             │
+│                     │ • Clean, readable code                    │
+│                     │ • Production servers                      │
+│                     │ • Modern Node.js apps                     │
+│                     │ • Easy error handling                     │
+└─────────────────────┴────────────────────────────────────────────┘
+*/
+
+// ============================================================================
+// QUICK START TEMPLATE
+// ============================================================================
+
+// Copy and paste this to start a new file operation script:
+/*
+import fs from 'fs/promises';
+import path from 'path';
+
+async function main() {
+    try {
+        // Your code here
+        const data = await fs.readFile('file.txt', 'utf8');
+        console.log(data);
+        
+    } catch (error) {
+        console.error('Error:', error.message);
+    }
+}
+
+main();
+*/
+
+// ============================================================================
+// USEFUL ONE-LINERS
+// ============================================================================
+
+// Read file
+// const data = await fs.readFile('file.txt', 'utf8');
+
+// Write file
+// await fs.writeFile('file.txt', 'content');
+
+// Append to file
+// await fs.appendFile('file.txt', 'more content');
+
+// Check if exists
+// const exists = await fs.access('file.txt').then(() => true).catch(() => false);
+
+// Get file size
+// const stats = await fs.stat('file.txt'); console.log(stats.size);
+
+// Read JSON
+// const json = JSON.parse(await fs.readFile('data.json', 'utf8'));
+
+// Write JSON
+// await fs.writeFile('data.json', JSON.stringify(data, null, 2));
+
+// List files
+// const files = await fs.readdir('folder');
+
+// Create directory
+// await fs.mkdir('folder', { recursive: true });
+
+// Copy file
+// await fs.copyFile('src.txt', 'dest.txt');
+
+// Delete file
+// await fs.unlink('file.txt');
+
+// Rename file
+// await fs.rename('old.txt', 'new.txt');
+
+// Join paths
+// const filepath = path.join('folder', 'subfolder', 'file.txt');
+
+// Get filename
+// const filename = path.basename('/path/to/file.txt');
+
+// Get directory
+// const dir = path.dirname('/path/to/file.txt');
+
+// Get extension
+// const ext = path.extname('file.txt');
+
+console.log('\n📚 Node.js FS & Path Module Cheatsheet');
+console.log('💡 Use this as a quick reference while coding!\n');
