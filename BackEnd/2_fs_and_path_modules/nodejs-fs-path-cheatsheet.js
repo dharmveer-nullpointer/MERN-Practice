@@ -253,3 +253,41 @@ function formatBytes(bytes) {
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
+
+// ============================================================================
+// ERROR CODES - COMMON FILE SYSTEM ERRORS
+// ============================================================================
+
+/* 
+┌──────────┬─────────────────────────────────────────────────────┐
+│   CODE   │                  MEANING                            │
+├──────────┼─────────────────────────────────────────────────────┤
+│ ENOENT   │ File or directory doesn't exist                    │
+│ EEXIST   │ File or directory already exists                   │
+│ EACCES   │ Permission denied                                  │
+│ EISDIR   │ Expected a file but got a directory               │
+│ ENOTDIR  │ Expected a directory but got a file               │
+│ ENOTEMPTY│ Directory is not empty (can't delete)             │
+│ EMFILE   │ Too many open files                                │
+│ ENOSPC   │ No space left on device                           │
+└──────────┴─────────────────────────────────────────────────────┘
+*/
+
+// ✅ Handle specific errors
+async function safeReadFile(filepath) {
+    try {
+        return await fs.readFile(filepath, 'utf8');
+    } catch (error) {
+        switch (error.code) {
+            case 'ENOENT':
+                console.log('File not found');
+                break;
+            case 'EACCES':
+                console.log('Permission denied');
+                break;
+            default:
+                console.log('Unknown error:', error.message);
+        }
+        throw error;
+    }
+}
