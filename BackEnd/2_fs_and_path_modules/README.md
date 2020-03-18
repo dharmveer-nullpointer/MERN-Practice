@@ -74,3 +74,46 @@ Open `nodejs-fs-path-cheatsheet.js` in your code editor for quick reference whil
 3. **Keep handy**: `nodejs-fs-path-cheatsheet.js`
    - Reference while building projects
 
+### For Quick Reference
+- Jump straight to `nodejs-fs-path-cheatsheet.js`
+- Search for the operation you need
+- Copy the example code
+
+---
+
+## 🎯 Key Concepts Explained
+
+### 1. Synchronous vs Asynchronous
+
+**Synchronous (Blocking)**:
+```javascript
+const data = fs.readFileSync('file.txt', 'utf8'); // Waits here
+console.log(data); // Runs after file is read
+```
+- ❌ Blocks entire program
+- ✅ Simple to understand
+- ⚠️ Don't use in servers!
+
+**Asynchronous (Non-blocking)**:
+```javascript
+fs.readFile('file.txt', 'utf8', (err, data) => {
+    console.log(data); // Runs when ready
+});
+console.log('This runs immediately!');
+```
+- ✅ Doesn't block
+- ❌ Callback hell
+- ⚠️ Harder to read
+
+**Promises/Async-Await (RECOMMENDED)**:
+```javascript
+const data = await fs.readFile('file.txt', 'utf8');
+console.log(data);
+```
+- ✅ Non-blocking
+- ✅ Clean and readable
+- ✅ Easy error handling
+- ✅ **Use this approach!**
+
+---
+
