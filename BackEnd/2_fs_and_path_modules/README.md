@@ -117,3 +117,39 @@ console.log(data);
 
 ---
 
+### 2. Buffer vs String
+
+When reading files, Node.js returns **Buffer** objects (raw binary data):
+
+```javascript
+const buffer = await fs.readFile('file.txt');
+console.log(buffer); // <Buffer 48 65 6c 6c 6f>
+console.log(buffer.toString()); // 'Hello'
+```
+
+**To get string directly**:
+```javascript
+const text = await fs.readFile('file.txt', 'utf8'); // ✅ Specify encoding
+```
+
+---
+
+### 3. Path Module - Why It Matters
+
+**❌ Wrong way** (breaks on different operating systems):
+```javascript
+const filePath = 'users' + '/' + userId + '/' + 'profile.json';
+```
+
+**✅ Right way** (works everywhere):
+```javascript
+const filePath = path.join('users', userId, 'profile.json');
+```
+
+Path module handles:
+- Windows uses `\` (backslashes)
+- Linux/Mac use `/` (forward slashes)
+- Automatically uses correct separator for your OS
+
+---
+
