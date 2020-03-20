@@ -153,3 +153,29 @@ Path module handles:
 
 ---
 
+## 💡 Common Use Cases
+
+### Reading Configuration Files
+```javascript
+// Read JSON config
+const config = JSON.parse(await fs.readFile('config.json', 'utf8'));
+
+// Update and save
+config.newSetting = 'value';
+await fs.writeFile('config.json', JSON.stringify(config, null, 2));
+```
+
+### Logging to Files
+```javascript
+const logMessage = `[${new Date().toISOString()}] User logged in\n`;
+await fs.appendFile('app.log', logMessage);
+```
+
+### Processing Multiple Files
+```javascript
+const files = await fs.readdir('uploads');
+const contents = await Promise.all(
+    files.map(file => fs.readFile(path.join('uploads', file), 'utf8'))
+);
+```
+
