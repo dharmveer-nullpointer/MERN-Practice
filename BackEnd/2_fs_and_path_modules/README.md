@@ -179,3 +179,65 @@ const contents = await Promise.all(
 );
 ```
 
+### Creating Directory Structure
+```javascript
+await fs.mkdir('uploads/images/thumbnails', { recursive: true });
+```
+
+---
+
+## 🔧 Common Errors and Solutions
+
+### Error: ENOENT (File Not Found)
+```javascript
+// Problem
+const data = await fs.readFile('missing.txt'); // Error!
+
+// Solution 1: Check if exists first
+try {
+    await fs.access('missing.txt');
+    const data = await fs.readFile('missing.txt', 'utf8');
+} catch {
+    console.log('File does not exist');
+}
+
+// Solution 2: Provide default
+async function readWithDefault(filepath, defaultValue = '') {
+    try {
+        return await fs.readFile(filepath, 'utf8');
+    } catch {
+        return defaultValue;
+    }
+}
+```
+
+### Error: EEXIST (Already Exists)
+```javascript
+// Problem
+await fs.mkdir('folder'); // Error if already exists!
+
+// Solution: Use recursive option
+await fs.mkdir('folder', { recursive: true }); // ✅ No error
+```
+
+### Error: Directory Not Empty
+```javascript
+// Problem
+await fs.rmdir('folder'); // Error if folder has files!
+
+// Solution: Remove contents first or use recursive
+await fs.rm('folder', { recursive: true }); // ✅ Removes everything
+```
+
+---
+
+## 📝 Best Practices
+
+### ✅ DO:
+- Use `fs/promises` with async/await (modern approach)
+- Always handle errors with try-catch
+- Use `path.join()` for building file paths
+- Specify encoding ('utf8') when reading text files
+- Validate user input before file operations
+- Close file descriptors when using `fs.open()`
+
