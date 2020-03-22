@@ -241,3 +241,105 @@ await fs.rm('folder', { recursive: true }); // ✅ Removes everything
 - Validate user input before file operations
 - Close file descriptors when using `fs.open()`
 
+### ❌ DON'T:
+- Use synchronous methods in production servers
+- Build paths with string concatenation
+- Trust user input for file paths (security risk!)
+- Read huge files into memory (use streams instead)
+- Forget to handle errors
+
+---
+
+## 🎓 Practice Exercises
+
+### Beginner
+1. Create a program that writes your name to a file
+2. Read the file and display its contents
+3. Append your age to the same file
+4. Delete the file
+
+### Intermediate
+1. Create a function that saves JSON data to a file
+2. Create a function that reads and parses JSON from a file
+3. List all files in a directory
+4. Copy a file to a backup location
+
+### Advanced
+1. Build a simple logger that writes timestamped messages
+2. Create a configuration manager (load/save/get/set)
+3. Recursively list all files in nested directories
+4. Build a file backup system with timestamps
+
+---
+
+## 📚 Additional Resources
+
+### Official Documentation
+- [Node.js fs module](https://nodejs.org/api/fs.html)
+- [Node.js path module](https://nodejs.org/api/path.html)
+
+### Related Topics to Learn Next
+- Streams (for handling large files)
+- File watching (fs.watch)
+- Working with CSV/Excel files
+- Image processing
+- File uploads in Express.js
+
+---
+
+## 🤝 Contributing to Your GitHub
+
+When uploading to GitHub, use this structure:
+
+```
+nodejs-fs-learning/
+├── README.md (this file)
+├── nodejs-fs-path-examples.js
+├── nodejs-fs-promises-examples.js
+└── nodejs-fs-path-cheatsheet.js
+```
+
+### Suggested Repository Name
+- `nodejs-file-system-guide`
+- `learn-nodejs-fs`
+- `nodejs-backend-basics`
+
+### Repository Description
+"Complete learning guide for Node.js File System (fs) and Path modules with examples, best practices, and quick reference cheatsheet"
+
+---
+
+## 📌 Quick Start for GitHub README
+
+Add this badge to show it's for learning:
+```markdown
+![Node.js](https://img.shields.io/badge/Node.js-Learning-green)
+![JavaScript](https://img.shields.io/badge/JavaScript-Backend-yellow)
+```
+
+---
+
+## 🎯 Summary
+
+| File | Purpose | Use When |
+|------|---------|----------|
+| `examples.js` | Learn callbacks & basics | Understanding fundamentals |
+| `promises.js` | **Modern approach** | **Building real projects** |
+| `cheatsheet.js` | Quick reference | Daily coding |
+
+**Remember**: Start with examples to learn, use promises in production, keep cheatsheet for reference!
+
+---
+
+## 📧 Feedback
+
+Found this helpful? ⭐ Star the repository!  
+Have questions? Open an issue on GitHub.
+
+**Happy Learning! 🚀**
+
+---
+
+*Last Updated: January 2026*  
+*Node.js Version: 14+*  
+*Learning Level: Beginner to Intermediate*
