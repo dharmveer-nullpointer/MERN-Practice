@@ -19,3 +19,11 @@ app.get("/about", (req, res) => {
   // basic route
   res.send("about snow");
 });
+app.get("/contact", (req, res) => {
+  // basic route
+  res.send("contact snow");
+});
+app.get("/blog", (req, res) => {
+  // basic route
+  res.send("snow blog");
+});
