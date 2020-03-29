@@ -27,3 +27,17 @@ app.get("/blog", (req, res) => {
   // basic route
   res.send("snow blog");
 });
+// the /about, /contact, and /blog routes work the same way, just for different URLs
+
+
+//dynamic rotes with parameters
+app.get('/blog/:slug',(req, res) => {
+    console.log(req.params)
+    console.log(req.query)
+    res.send(`hello ${req.params.slug}`)
+})
+
+app.listen(port, ()=>{
+    console.log(`app is listening on port ${port}`)
+})
+
