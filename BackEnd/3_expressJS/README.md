@@ -46,3 +46,26 @@ app.get('/', (req, res) => {
 
 ---
 
+### 1.2 POST - Create/Send Data
+
+**Purpose:** Send data to the server to CREATE a new resource (e.g., new user, new blog post).
+
+**Characteristics:**
+- Data sent in request BODY (not visible in URL)
+- NO character limits - can send large amounts of data
+- Perfect for sensitive data (passwords, credit cards)
+- Cannot be bookmarked
+- Not cached by browsers
+
+**Example:**
+```javascript
+app.post('/', (req, res) => {
+    console.log("Hey its a post request")
+    res.send('Data received and saved!')
+})
+```
+
+**Real-world use cases:** User registration, login forms, creating a blog post, uploading files
+
+---
+
