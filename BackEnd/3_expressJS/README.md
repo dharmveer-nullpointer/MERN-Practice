@@ -1,0 +1,48 @@
+# Advanced Express.js - Complete Revision Notes
+
+**HTTP Methods, Routers, Response Types & Application Architecture**
+
+---
+
+## Table of Contents
+1. [HTTP Methods - The Four Pillars of RESTful APIs](#1-http-methods---the-four-pillars-of-restful-apis)
+2. [Request Chaining - Clean Code Organization](#2-request-chaining---clean-code-organization)
+3. [Advanced Response Methods](#3-advanced-response-methods)
+4. [Testing APIs with Postman](#4-testing-apis-with-postman)
+5. [Express Router - Professional Code Organization](#5-express-router---professional-code-organization)
+6. [Your Complete Code - Explained Line by Line](#6-your-complete-code---explained-line-by-line)
+7. [Professional Project Structure](#7-professional-project-structure)
+8. [Key Takeaways for Revision](#8-key-takeaways-for-revision)
+9. [Common Mistakes to Avoid](#9-common-mistakes-to-avoid)
+10. [Practice Exercises](#10-practice-exercises)
+11. [Next Steps in Your Express Journey](#11-next-steps-in-your-express-journey)
+
+---
+
+## 1. HTTP Methods - The Four Pillars of RESTful APIs
+
+HTTP methods define what action you want to perform on the server. Think of them as verbs in a sentence - they tell the server what to DO with the data.
+
+### 1.1 GET - Retrieve Data
+
+**Purpose:** Fetch/retrieve data from the server without modifying anything.
+
+**Characteristics:**
+- Default browser behavior (typing URL in browser = GET request)
+- Data sent via URL (visible in address bar)
+- Has character limits (~2000 characters in URL)
+- Can be bookmarked and cached
+- Should NOT be used for sensitive data (passwords visible in URL!)
+
+**Example:**
+```javascript
+app.get('/', (req, res) => {
+    console.log("Hey its a get request")
+    res.send('Hello World!')
+})
+```
+
+**Real-world use cases:** Viewing a blog post, searching products, loading a web page
+
+---
+
