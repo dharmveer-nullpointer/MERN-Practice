@@ -112,3 +112,38 @@ app.delete('/user/:id', (req, res) => {
 
 ---
 
+## 2. Request Chaining - Clean Code Organization
+
+Request chaining allows you to handle multiple HTTP methods for the SAME route in a cleaner, more organized way.
+
+### 2.1 Without Chaining (Repetitive)
+
+```javascript
+app.get('/', (req, res) => {
+    res.send('GET request')
+})
+
+app.post('/', (req, res) => {
+    res.send('POST request')
+})
+
+app.put('/', (req, res) => {
+    res.send('PUT request')
+})
+```
+
+### 2.2 With Chaining (Clean & Organized)
+
+```javascript
+app.route('/')
+    .get((req, res) => {
+        res.send('GET request')
+    })
+    .post((req, res) => {
+        res.send('POST request')
+    })
+    .put((req, res) => {
+        res.send('PUT request')
+    })
+```
+
