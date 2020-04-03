@@ -69,3 +69,46 @@ app.post('/', (req, res) => {
 
 ---
 
+### 1.3 PUT - Update Existing Data
+
+**Purpose:** Update/replace an EXISTING resource on the server.
+
+**Characteristics:**
+- Modifies existing data
+- Typically replaces the ENTIRE resource
+- Idempotent (calling it multiple times has same effect as calling once)
+- Data sent in request body
+
+**Example:**
+```javascript
+app.put('/', (req, res) => {
+    console.log("Hey its a put request")
+    res.send('Data updated successfully!')
+})
+```
+
+**Real-world use cases:** Editing user profile, updating a blog post, changing product details
+
+---
+
+### 1.4 DELETE - Remove Data
+
+**Purpose:** Delete a resource from the server.
+
+**Characteristics:**
+- Removes data permanently
+- Idempotent (deleting same resource multiple times has same result)
+- Usually requires authentication/authorization
+
+**Example:**
+```javascript
+app.delete('/user/:id', (req, res) => {
+    console.log("Deleting user:", req.params.id)
+    res.send('User deleted!')
+})
+```
+
+**Real-world use cases:** Deleting a comment, removing items from cart, closing an account
+
+---
+
