@@ -147,3 +147,27 @@ app.route('/')
     })
 ```
 
+### Your Code Example (Hybrid Approach):
+
+```javascript
+app.get('/', (req, res) => {
+    console.log("Hey its a get request")
+    res.send('Hello World21!')
+}).post('/', (req, res) => {  // Chained here
+    console.log("Hey its a post request")
+    res.send('Hello World post!')
+})
+```
+
+**Benefits of Chaining:**
+- Less code repetition
+- All methods for one route are in one place
+- Easier to read and maintain
+- Professional code organization
+
+---
+
+## 3. Advanced Response Methods
+
+Express provides multiple ways to send responses to clients. Each method is designed for specific use cases.
+
