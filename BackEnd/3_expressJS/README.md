@@ -171,3 +171,39 @@ app.get('/', (req, res) => {
 
 Express provides multiple ways to send responses to clients. Each method is designed for specific use cases.
 
+### 3.1 res.send() - General Response
+
+Sends any type of response - text, HTML, or JSON. Express automatically sets the Content-Type header.
+
+```javascript
+res.send('Plain text')
+res.send('<h1>HTML content</h1>')
+res.send({ message: 'JSON object' })  // Auto-converted to JSON
+```
+
+### 3.2 res.sendFile() - Serve HTML Files
+
+Sends an actual HTML file to the client. Perfect for serving static pages.
+
+**CRITICAL:** Must provide absolute path or use root option!
+
+```javascript
+app.get("/index", (req, res) => {
+    // __dirname gives the absolute path to current directory
+    res.sendFile('templates/index.html', { root: __dirname })
+})
+```
+
+#### What is `__dirname`?
+
+`__dirname` is a Node.js global variable that contains the absolute path to the directory containing the currently executing file.
+
+**Example:**
+```javascript
+// If your file is at: /home/user/myapp/index.js
+// Then __dirname = /home/user/myapp
+
+res.sendFile('templates/index.html', { root: __dirname })
+// Looks for: /home/user/myapp/templates/index.html
+```
+
