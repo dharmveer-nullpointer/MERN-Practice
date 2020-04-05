@@ -207,3 +207,25 @@ res.sendFile('templates/index.html', { root: __dirname })
 // Looks for: /home/user/myapp/templates/index.html
 ```
 
+### 3.3 res.json() - Send JSON (For APIs)
+
+THE most important method for building APIs. Sends data in JSON format, which is the standard for modern web development.
+
+```javascript
+app.get("/api", (req, res) => {
+    res.json({ 
+        a: 1, 
+        b: 2, 
+        c: 3, 
+        d: 4, 
+        name: ["harry", "jerry"] 
+    })
+})
+```
+
+**Why JSON?**
+- Universal format understood by all programming languages
+- Easy to parse in JavaScript, Python, Java, etc.
+- Lightweight and efficient
+- Perfect for APIs that need to work with mobile apps, frontend frameworks (React, Vue)
+
