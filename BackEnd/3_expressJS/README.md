@@ -256,3 +256,33 @@ app.get('/google', (req, res) => {
 **What is Postman?**  
 Postman is an industry-standard API testing tool used by professional developers worldwide. It allows you to send any HTTP request and see the response.
 
+### 4.2 Key Postman Features
+
+- Send GET, POST, PUT, DELETE, PATCH requests easily
+- Add headers, authentication, request bodies
+- Save requests in Collections for reuse
+- Test APIs before connecting frontend
+- Share collections with team members
+- Automate API testing
+
+### 4.3 How to Use Postman - Step by Step
+
+#### Step 1: Start Your Express Server
+```bash
+node index.js
+# Server running on http://localhost:3000
+```
+
+#### Step 2: Open Postman
+Download from https://www.postman.com and install
+
+#### Step 3: Create a Request
+1. Click "New" → "HTTP Request"
+2. Select method (GET, POST, PUT, DELETE) from dropdown
+3. Enter URL: `http://localhost:3000/`
+4. Click "Send"
+5. See response in the bottom panel
+
+#### Step 4: Save to Collection
+Click "Save" → Create new collection "My Express Tests" → Save request
+
