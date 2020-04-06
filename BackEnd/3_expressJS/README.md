@@ -229,3 +229,30 @@ app.get("/api", (req, res) => {
 - Lightweight and efficient
 - Perfect for APIs that need to work with mobile apps, frontend frameworks (React, Vue)
 
+### 3.4 res.redirect() - Redirect to Another URL
+
+Automatically sends the user to a different URL. The browser will make a new request to that URL.
+
+```javascript
+app.get('/old-page', (req, res) => {
+    res.redirect('/new-page')  // User goes to /new-page
+})
+
+app.get('/google', (req, res) => {
+    res.redirect('https://www.google.com')  // External redirect
+})
+```
+
+**Use cases:** After login (redirect to dashboard), URL changes, moving to HTTPS, temporary maintenance pages
+
+---
+
+## 4. Testing APIs with Postman
+
+### 4.1 Why Do We Need Postman?
+
+**Problem:** Browsers can only easily make GET requests (by typing URLs or clicking links). To test POST, PUT, DELETE, you need a specialized tool.
+
+**What is Postman?**  
+Postman is an industry-standard API testing tool used by professional developers worldwide. It allows you to send any HTTP request and see the response.
+
