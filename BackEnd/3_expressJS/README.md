@@ -286,3 +286,43 @@ Download from https://www.postman.com and install
 #### Step 4: Save to Collection
 Click "Save" → Create new collection "My Express Tests" → Save request
 
+### 4.4 Testing Your Code with Postman
+
+Test these endpoints from your code:
+
+- `GET http://localhost:3000/` → Returns "Hello World21!"
+- `POST http://localhost:3000/` → Returns "Hello World post!"
+- `PUT http://localhost:3000/` → Returns "Hello World put!"
+- `GET http://localhost:3000/api` → Returns JSON data
+- `GET http://localhost:3000/index` → Returns HTML file
+- `GET http://localhost:3000/blog` → Returns "Blog home page"
+- `GET http://localhost:3000/blog/about` → Returns "About blog"
+- `GET http://localhost:3000/shop` → Returns "Shop home page"
+
+---
+
+## 5. Express Router - Professional Code Organization
+
+### 5.1 The Problem: Messy Code
+
+As your application grows, putting ALL routes in one main file becomes a nightmare:
+- File becomes thousands of lines long
+- Hard to find specific routes
+- Difficult for teams to collaborate
+- Merge conflicts in version control
+- Mixing unrelated functionality
+
+**Example of Messy Code:**
+```javascript
+// index.js - Everything in one file (BAD!)
+app.get('/blog', ...)
+app.get('/blog/about', ...)
+app.get('/blog/post', ...)
+app.get('/shop', ...)
+app.get('/shop/cart', ...)
+app.get('/shop/checkout', ...)
+app.get('/user/profile', ...)
+app.get('/user/settings', ...)
+// ... 500 more routes!
+```
+
