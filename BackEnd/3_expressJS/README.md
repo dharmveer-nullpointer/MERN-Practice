@@ -326,3 +326,82 @@ app.get('/user/settings', ...)
 // ... 500 more routes!
 ```
 
+### 5.2 The Solution: Express Router
+
+Routers let you split routes into separate files based on functionality. Each router is like a mini-application.
+
+**Benefits:**
+- Organized by feature (blog, shop, users)
+- Each file is small and manageable
+- Teams can work on different routers simultaneously
+- Easy to find and modify routes
+- Professional, scalable architecture
+
+### 5.3 How Router Works - Step by Step
+
+#### Step 1: Create Router Files
+
+Create a routes folder with separate files:
+```
+project/
+├── index.js (main file)
+└── routes/
+    ├── blog.js
+    └── shop.js
+```
+
+#### Step 2: Create Blog Router (routes/blog.js)
+
+```javascript
+const express = require('express')
+const router = express.Router()  // Create router instance
+
+// Define routes (notice: paths are relative to /blog)
+router.get('/', (req, res) => {
+  res.send('Blog home page')
+})
+
+router.get('/about', (req, res) => {
+  res.send('About blog')
+})
+
+router.get('/blogpost/:slug', (req, res) => {
+  res.send(`fetch the blogpost for ${req.params.slug}`)
+})
+
+module.exports = router  // Export for use in main file
+```
+
+#### Step 3: Create Shop Router (routes/shop.js)
+
+```javascript
+const express = require('express')
+const router = express.Router()
+
+router.get('/', (req, res) => {
+  res.send('Shop home page')
+})
+
+router.get('/about', (req, res) => {
+  res.send('About shop')
+})
+
+module.exports = router
+```
+
+#### Step 4: Use Routers in Main File (index.js)
+
+```javascript
+const express = require('express')
+const blog = require('./routes/blog')  // Import blog router
+const shop = require('./routes/shop')  // Import shop router
+
+const app = express()
+
+// Mount routers
+app.use('/blog', blog)  // All blog routes start with /blog
+app.use('/shop', shop)  // All shop routes start with /shop
+
+app.listen(3000)
+```
+
