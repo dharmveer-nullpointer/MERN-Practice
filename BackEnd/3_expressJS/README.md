@@ -405,3 +405,78 @@ app.use('/shop', shop)  // All shop routes start with /shop
 app.listen(3000)
 ```
 
+### 5.4 Understanding Router Paths
+
+This is CRITICAL to understand: Router paths are RELATIVE to where they are mounted.
+
+**Key Insight:**  
+When you write `app.use('/blog', blog)`, you're saying: "Any URL starting with /blog should be handled by the blog router." Inside blog.js, all paths are relative to /blog.
+
+---
+
+## 6. Your Complete Code - Explained Line by Line
+
+### 6.1 Main File (index.js)
+
+```javascript
+const express = require('express')
+const blog = require('./routes/blog')
+const shop = require('./routes/shop')
+
+const app = express()
+const port = 3000
+```
+**Lines 1-6:** Import Express, routers, create app instance, set port
+
+```javascript
+app.use(express.static('public'))
+```
+**Line 7:** Serve static files from public folder (HTML, CSS, JS, images)
+
+```javascript
+app.use('/blog', blog)
+app.use('/shop', shop)
+```
+**Lines 8-9:** Mount routers. All `/blog/*` URLs → blog.js, all `/shop/*` URLs → shop.js
+
+```javascript
+app.get('/', (req, res) => {
+    console.log("Hey its a get request")
+    res.send('Hello World21!')
+}).post('/', (req, res) => {
+    console.log("Hey its a post request")
+    res.send('Hello World post!')
+})
+```
+**Lines 10-15:** Handle GET and POST on root path using chaining
+
+```javascript
+app.put('/', (req, res) => {
+    console.log("Hey its a put request")
+    res.send('Hello World put!')
+})
+```
+**Lines 16-19:** Handle PUT requests on root path
+
+```javascript
+app.get("/index", (req, res) => {
+    console.log("Hey its index")
+    res.sendFile('templates/index.html', { root: __dirname })
+})
+```
+**Lines 20-23:** Serve HTML file from templates folder using absolute path
+
+```javascript
+app.get("/api", (req, res) => {
+    res.json({ a: 1, b: 2, c: 3, d: 4, name: ["harry", "jerry"] })
+})
+```
+**Lines 24-26:** API endpoint returning JSON data
+
+```javascript
+app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`)
+})
+```
+**Lines 27-29:** Start server on port 3000
+
