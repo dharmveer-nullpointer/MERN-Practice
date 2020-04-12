@@ -480,3 +480,123 @@ app.listen(port, () => {
 ```
 **Lines 27-29:** Start server on port 3000
 
+### 6.2 Testing HTML File (public/test.html)
+
+```javascript
+async function testPost(){
+    let a = await fetch("/", {method: "PUT"})
+    let b = await a.text()
+    console.log(b)
+}
+testPost()
+```
+
+This JavaScript code:
+- Makes a PUT request to "/" when page loads
+- Uses fetch API to send request
+- Waits for response with await
+- Converts response to text
+- Logs it to console
+
+**Result:** Console shows "Hello World put!"
+
+---
+
+## 7. Professional Project Structure
+
+```
+my-express-app/
+├── index.js              # Main application file
+├── package.json          # Dependencies
+├── routes/               # Router files
+│   ├── blog.js           # Blog-related routes
+│   └── shop.js           # Shop-related routes
+├── public/               # Static files (accessible to users)
+│   ├── test.html
+│   ├── css/
+│   ├── js/
+│   └── images/
+└── templates/            # Server-side templates (NOT public)
+    └── index.html
+```
+
+**Why This Structure?**
+- Clear separation of concerns
+- Easy to find files
+- Scalable - can add more routers easily
+- Public folder for client-accessible files
+- Templates folder for server-side HTML
+- Routes organized by feature
+
+---
+
+## 8. Key Takeaways for Revision
+
+1. **GET** retrieves data, **POST** creates, **PUT** updates, **DELETE** removes - each has specific purposes
+2. POST is safer than GET for sensitive data because data is in the body, not the URL
+3. Request chaining (`.get().post()`) keeps code organized for the same route
+4. `res.sendFile()` needs absolute path or `{root: __dirname}`
+5. `res.json()` is THE method for building APIs - returns JSON format
+6. Browsers can only easily do GET requests - use Postman to test POST/PUT/DELETE
+7. Postman is an industry-standard tool for API testing before frontend integration
+8. Express Router splits large apps into manageable, organized files
+9. `app.use('/blog', blogRouter)` mounts router - all paths inside are relative
+10. `__dirname` gives absolute path to current directory
+
+---
+
+## 9. Common Mistakes to Avoid
+
+- ❌ Using GET for passwords/sensitive data (use POST instead)
+- ❌ Forgetting `{root: __dirname}` in `res.sendFile()` → "Path must be absolute" error
+- ❌ Not testing POST/PUT/DELETE because browser only shows GET results
+- ❌ Putting all routes in one file instead of using routers
+- ❌ Confusing router paths - remember they are RELATIVE to mount point
+- ❌ Not using `module.exports` in router files
+- ❌ Misspelling `req.params` as `res.params`
+
+---
+
+## 10. Practice Exercises
+
+### Exercise 1: Create a User Router
+
+Create `routes/user.js` with:
+- `GET /user` → "User dashboard"
+- `GET /user/profile` → "User profile page"
+- `POST /user/register` → "User registered"
+- `PUT /user/:id` → "User {id} updated"
+- `DELETE /user/:id` → "User {id} deleted"
+
+Mount it in index.js with `app.use('/user', userRouter)`
+
+### Exercise 2: Build a TODO API
+
+Create `routes/todo.js` that returns JSON:
+- `GET /todo` → List all todos (JSON array)
+- `POST /todo` → Add new todo
+- `PUT /todo/:id` → Update todo
+- `DELETE /todo/:id` → Delete todo
+
+Test all routes in Postman and save to a collection
+
+### Exercise 3: File Serving Practice
+
+Create routes that serve different HTML files from templates folder using `res.sendFile()`
+
+---
+
+## 11. Next Steps in Your Express Journey
+
+- Learn middleware in depth (authentication, logging, error handling)
+- Parse request bodies with `express.json()` and `express.urlencoded()`
+- Connect to databases (MongoDB with Mongoose, PostgreSQL)
+- Implement authentication (JWT, sessions, OAuth)
+- Add validation (express-validator)
+- Error handling and custom error pages
+- Deploy to production (Heroku, AWS, DigitalOcean)
+- Build a full REST API with CRUD operations
+
+---
+
+**You're learning professional web development! Keep practicing!** 🚀💻
