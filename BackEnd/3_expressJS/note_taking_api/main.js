@@ -29,3 +29,19 @@ app.get('/notes/:title',(req,res)=>{
         console.log("read the file")
     })
 })
+
+app.delete('/notes/:title',(req,res)=>{
+    fs.unlink(req.params.title,(error)=>{
+        if (error) {
+            console.log("file is not delted due to error")
+            return res.status(500).send("error in deleting a file");
+        }
+        res.send("note is deleted")
+        console.log("note is deleted")
+    })
+})
+
+
+app.listen(port, (req,res)=>{
+    console.log(`app is listening at port ${port}`)
+})
