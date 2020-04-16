@@ -18,3 +18,14 @@ app.post('/notes/add',(req,res)=>{
         console.log("notes is writen")
     })
 })
+
+app.get('/notes/:title',(req,res)=>{
+    fs.readFile(req.params.title,(error,data)=>{
+        if (error) {
+            console.log("file didnot exist")
+            return res.status(500).send("error in reading a file");
+        }
+        res.send(`title${req.params.title}content${data.toString()}`);
+        console.log("read the file")
+    })
+})
