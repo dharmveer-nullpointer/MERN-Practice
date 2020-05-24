@@ -28,3 +28,35 @@ Each middleware can:
 
 ---
 
+## ⚙️ The `next()` Function
+
+The `next()` function is **critical** for the middleware chain to work properly.
+
+### Rules:
+1. If middleware **doesn't send a response**, it **MUST** call `next()`
+2. Failing to call `next()` will leave the request "hanging"
+3. Browser will eventually timeout if `next()` is not called
+
+### Example:
+
+```javascript
+// ❌ BAD - Request will hang
+app.use((req, res, next) => {
+    console.log('Middleware executed');
+    // Missing next() - Request stuck!
+});
+
+// ✅ GOOD - Passes control to next middleware
+app.use((req, res, next) => {
+    console.log('Middleware executed');
+    next(); // Control moves to next middleware
+});
+
+// ✅ ALSO GOOD - Sends response (no next needed)
+app.use((req, res, next) => {
+    res.send('Response sent - no next needed');
+});
+```
+
+---
+
