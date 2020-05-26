@@ -170,3 +170,178 @@ app.use((req, res, next) => {
 
 ---
 
+### 2. **Modifying Request Object**
+
+Add custom properties to `req` for use in later routes:
+
+```javascript
+// Add user information to request
+app.use((req, res, next) => {
+    req.user = "Harry";
+    req.timestamp = Date.now();
+    next();
+});
+
+// Access modified request in routes
+app.get('/about', (req, res) => {
+    res.send(`Hello ${req.user}!`); // Output: Hello Harry!
+});
+```
+
+**📖 Detailed Explanation:**
+
+**What is the Request Object (`req`)?**
+- **Point 1**: JavaScript object that contains ALL information about the HTTP request
+- **Point 2**: Created automatically by Express for every incoming request
+- **Point 3**: Contains: headers, body, URL, method, cookies, etc.
+- **Point 4**: You can ADD your own custom properties to it
+- **Point 5**: Changes persist throughout the request-response cycle
+
+**Why Modify the Request Object?**
+- **Point 1**: Share data between middleware and routes
+- **Point 2**: Avoid repeating same code in multiple routes
+- **Point 3**: Store user info after authentication
+- **Point 4**: Add computed values that multiple routes need
+- **Point 5**: Attach database connections or utility functions
+
+**Breaking down the code:**
+
+```javascript
+app.use((req, res, next) => {
+```
+- **Point 1**: Middleware that runs on every request
+- **Point 2**: Executes BEFORE your route handlers
+- **Point 3**: Purpose: Prepare/modify request object
+
+```javascript
+    req.user = "Harry";
+```
+- **Point 1**: Adds a NEW property `user` to the request object
+- **Point 2**: `req` originally doesn't have a `user` property
+- **Point 3**: Sets value to `"Harry"`
+- **Point 4**: Property name can be ANYTHING: `req.user`, `req.currentUser`, `req.harry`, etc.
+- **Point 5**: This value will be available in ALL subsequent middleware and routes
+
+```javascript
+    req.timestamp = Date.now();
+```
+- **Point 1**: Adds another custom property `timestamp`
+- **Point 2**: Stores when the request was received
+- **Point 3**: Useful for tracking request processing time
+- **Point 4**: Multiple custom properties can be added
+
+```javascript
+    next();
+```
+- **Point 1**: Moves to next middleware/route
+- **Point 2**: Custom properties remain available in next middleware
+
+```javascript
+app.get('/about', (req, res) => {
+```
+- **Point 1**: Route handler for `/about` page
+- **Point 2**: Receives the SAME `req` object modified by middleware
+- **Point 3**: Runs AFTER the middleware
+
+```javascript
+    res.send(`Hello ${req.user}!`);
+```
+- **Point 1**: Accesses `req.user` property added by middleware
+- **Point 2**: Value is `"Harry"` (from middleware)
+- **Point 3**: Template literal inserts value: `Hello Harry!`
+- **Point 4**: Sends response to client
+
+**Execution Flow:**
+
+```
+1. Client requests: GET /about
+
+2. Middleware runs first:
+   - Sets: req.user = "Harry"
+   - Sets: req.timestamp = 1738396800000
+   - Calls: next()
+
+3. Route handler runs:
+   - Accesses: req.user (value is "Harry")
+   - Sends: "Hello Harry!"
+
+4. Response sent to client
+```
+
+**Real-World Example - User Authentication:**
+
+```javascript
+// Authentication middleware
+app.use((req, res, next) => {
+    // Simulate getting user from database
+    const userId = req.headers['user-id']; // Get from header
+    
+    if (userId) {
+        // Fetch user from database (simplified)
+        req.user = {
+            id: userId,
+            name: "Harry Potter",
+            email: "harry@hogwarts.com",
+            role: "admin"
+        };
+    }
+    
+    next();
+});
+
+// Multiple routes can now access req.user
+app.get('/profile', (req, res) => {
+    if (!req.user) {
+        return res.status(401).send('Please login');
+    }
+    res.json(req.user); // Send user data
+});
+
+app.get('/settings', (req, res) => {
+    if (!req.user) {
+        return res.status(401).send('Please login');
+    }
+    res.send(`Settings for ${req.user.name}`);
+});
+
+app.get('/dashboard', (req, res) => {
+    if (!req.user) {
+        return res.status(401).send('Please login');
+    }
+    
+    if (req.user.role !== 'admin') {
+        return res.status(403).send('Admin only');
+    }
+    
+    res.send('Admin Dashboard');
+});
+```
+
+**Benefits of This Approach:**
+- **Point 1**: Write authentication logic ONCE (in middleware)
+- **Point 2**: Use `req.user` in ANY route without repeating code
+- **Point 3**: Cleaner, more maintainable code
+- **Point 4**: Easy to update user info in one place
+- **Point 5**: Consistent user data across all routes
+
+**What properties can `req` have?**
+
+**Built-in properties:**
+- `req.method` - HTTP method (GET, POST, etc.)
+- `req.url` - Requested URL path
+- `req.headers` - HTTP headers object
+- `req.body` - Request body (needs body parser)
+- `req.params` - URL parameters (e.g., `/user/:id`)
+- `req.query` - Query string parameters (e.g., `?name=Harry`)
+- `req.cookies` - Cookies (needs cookie parser)
+
+**Custom properties YOU can add:**
+- `req.user` - User information
+- `req.timestamp` - Request time
+- `req.isAuthenticated` - Boolean flag
+- `req.db` - Database connection
+- `req.harry` - Literally anything!
+- `req.customData` - Any custom data
+
+---
+
