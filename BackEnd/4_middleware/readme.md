@@ -345,3 +345,158 @@ app.get('/dashboard', (req, res) => {
 
 ---
 
+### 3. **Authentication Middleware**
+
+Check if user is logged in before allowing access:
+
+```javascript
+// Authentication middleware
+const isAuthenticated = (req, res, next) => {
+    // Check if user is logged in (example)
+    if (req.headers.authorization === 'Bearer valid-token') {
+        next(); // User authenticated, proceed
+    } else {
+        res.status(401).send('Unauthorized - Please login');
+    }
+};
+
+// Protected route
+app.get('/dashboard', isAuthenticated, (req, res) => {
+    res.send('Welcome to your dashboard!');
+});
+
+// Public route (no authentication needed)
+app.get('/', (req, res) => {
+    res.send('Public homepage');
+});
+```
+
+**📖 Detailed Explanation:**
+
+**What is `req.headers.authorization`?**
+- **Headers**: Additional information sent with every HTTP request
+- **authorization**: A specific header that contains login credentials/tokens
+- **Example**: When you login to a website, your browser sends a token in this header with every request
+- **How to see it**: Open browser DevTools → Network tab → Click any request → Headers section
+
+**What is `'Bearer valid-token'`?**
+- **Bearer**: A type of authentication scheme (like showing an ID card)
+- **Token**: A secret string that proves you're logged in (like a password, but safer)
+- **Format**: Always `Bearer <actual-token>`
+- **Real example**: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+
+**Breaking down the code:**
+
+```javascript
+const isAuthenticated = (req, res, next) => {
+```
+- **Point 1**: Creates a middleware function named `isAuthenticated`
+- **Point 2**: This will check if user is logged in before allowing access to routes
+- **Point 3**: Takes standard middleware parameters: `req`, `res`, `next`
+
+```javascript
+    if (req.headers.authorization === 'Bearer valid-token') {
+```
+- **Point 1**: Checks the `authorization` header from the request
+- **Point 2**: `req.headers` = Object containing all HTTP headers sent by client
+- **Point 3**: Compares if it matches `'Bearer valid-token'`
+- **Point 4**: In real apps, `'valid-token'` would be replaced with actual token validation logic
+- **Point 5**: This is a simplified example - real apps use JWT (JSON Web Tokens)
+
+```javascript
+        next(); // User authenticated, proceed
+```
+- **Point 1**: If token matches, user is authenticated
+- **Point 2**: Calls `next()` to allow request to proceed to the route handler
+- **Point 3**: Without `next()`, the route handler won't execute
+
+```javascript
+    } else {
+        res.status(401).send('Unauthorized - Please login');
+    }
+```
+- **Point 1**: If token doesn't match (or is missing), user is NOT authenticated
+- **Point 2**: `res.status(401)` = Sets HTTP status code to 401
+- **Point 3**: **401** means "Unauthorized" - you need to login
+- **Point 4**: Sends error message to user
+- **Point 5**: **Does NOT call `next()`** - request stops here, route handler never runs
+
+```javascript
+app.get('/dashboard', isAuthenticated, (req, res) => {
+```
+- **Point 1**: Protected route - requires authentication
+- **Point 2**: `isAuthenticated` middleware runs BEFORE the route handler
+- **Point 3**: If authentication fails, user never reaches this handler
+- **Point 4**: Execution order: `isAuthenticated` → (if passes) → route handler
+
+```javascript
+    res.send('Welcome to your dashboard!');
+});
+```
+- **Point 1**: Only executes if `isAuthenticated` called `next()`
+- **Point 2**: User is logged in, so show them their dashboard
+
+```javascript
+app.get('/', (req, res) => {
+    res.send('Public homepage');
+});
+```
+- **Point 1**: Public route - NO authentication required
+- **Point 2**: Notice there's no `isAuthenticated` middleware here
+- **Point 3**: Anyone can access this route without logging in
+
+**Real-World Example Flow:**
+
+**Scenario 1: User NOT logged in**
+```
+1. User visits: GET /dashboard
+2. isAuthenticated middleware runs
+3. Checks: req.headers.authorization
+4. Value: undefined (no token)
+5. Condition fails: !== 'Bearer valid-token'
+6. Response: 401 "Unauthorized - Please login"
+7. next() NOT called
+8. Route handler NEVER runs
+9. User sees error message
+```
+
+**Scenario 2: User IS logged in**
+```
+1. User visits: GET /dashboard
+2. Browser sends: authorization: 'Bearer valid-token'
+3. isAuthenticated middleware runs
+4. Checks: req.headers.authorization
+5. Value: 'Bearer valid-token'
+6. Condition passes: === 'Bearer valid-token'
+7. Calls: next()
+8. Route handler executes
+9. Response: "Welcome to your dashboard!"
+10. User sees dashboard
+```
+
+**How to test this in real app:**
+
+Using **Postman** or **cURL**:
+```bash
+# Without token (will fail)
+curl http://localhost:3000/dashboard
+
+# With token (will succeed)
+curl -H "Authorization: Bearer valid-token" http://localhost:3000/dashboard
+```
+
+Using **JavaScript fetch**:
+```javascript
+// Without token (will fail)
+fetch('http://localhost:3000/dashboard');
+
+// With token (will succeed)
+fetch('http://localhost:3000/dashboard', {
+    headers: {
+        'Authorization': 'Bearer valid-token'
+    }
+});
+```
+
+---
+
