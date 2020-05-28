@@ -500,3 +500,261 @@ fetch('http://localhost:3000/dashboard', {
 
 ---
 
+### 4. **Error Handling**
+
+```javascript
+// Regular route with potential error
+app.get('/user/:id', (req, res, next) => {
+    const user = getUserById(req.params.id);
+    if (!user) {
+        const error = new Error('User not found');
+        error.status = 404;
+        next(error); // Pass error to error handler
+    } else {
+        res.json(user);
+    }
+});
+
+// Error handling middleware (must have 4 parameters)
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(err.status || 500).json({
+        error: err.message || 'Internal Server Error'
+    });
+});
+```
+
+**📖 Detailed Explanation:**
+
+**What is Error Handling?**
+- **Point 1**: Catching problems that occur during request processing
+- **Point 2**: Preventing server crashes
+- **Point 3**: Sending meaningful error messages to users
+- **Point 4**: Logging errors for debugging
+- **Point 5**: Providing fallback responses when things go wrong
+
+**What is `req.params.id`?**
+- **Point 1**: URL parameters - dynamic values in the URL path
+- **Point 2**: Defined using colon `:` in route path
+- **Point 3**: Example: `/user/:id` where `:id` is a parameter
+- **Point 4**: If URL is `/user/123`, then `req.params.id` = `"123"`
+- **Point 5**: If URL is `/user/harry`, then `req.params.id` = `"harry"`
+- **Point 6**: Always a STRING, even if it looks like a number
+
+**What is `new Error()`?**
+- **Point 1**: Creates a new Error object in JavaScript
+- **Point 2**: Contains error message and stack trace
+- **Point 3**: `new Error('message')` - message describes what went wrong
+- **Point 4**: Built-in JavaScript feature (not Express-specific)
+- **Point 5**: Can add custom properties: `error.status`, `error.code`, etc.
+
+**What is `error.status = 404`?**
+- **Point 1**: Adds custom property `status` to error object
+- **Point 2**: **404** = HTTP status code for "Not Found"
+- **Point 3**: Common status codes:
+  - 200 = OK (success)
+  - 400 = Bad Request (client error)
+  - 401 = Unauthorized (need to login)
+  - 403 = Forbidden (don't have permission)
+  - 404 = Not Found (resource doesn't exist)
+  - 500 = Internal Server Error (server problem)
+- **Point 4**: Helps error handler send appropriate status code
+
+**What is `next(error)`?**
+- **Point 1**: Passing error to error-handling middleware
+- **Point 2**: Different from regular `next()` (which has no argument)
+- **Point 3**: **With argument**: `next(error)` → Skips all regular middleware, goes directly to error handler
+- **Point 4**: **Without argument**: `next()` → Goes to next regular middleware
+- **Point 5**: Critical for centralized error handling
+
+**Breaking down the route:**
+
+```javascript
+app.get('/user/:id', (req, res, next) => {
+```
+- **Point 1**: Route with URL parameter `:id`
+- **Point 2**: Three parameters: `req`, `res`, `next`
+- **Point 3**: `next` is needed to pass errors to error handler
+
+```javascript
+    const user = getUserById(req.params.id);
+```
+- **Point 1**: Calls function to fetch user from database (example)
+- **Point 2**: `getUserById()` would query database for user with this ID
+- **Point 3**: Returns user object if found, `null` or `undefined` if not
+- **Point 4**: This is a simplified example - real code would be async
+
+```javascript
+    if (!user) {
+```
+- **Point 1**: Checks if user was NOT found
+- **Point 2**: `!user` = true if user is `null`, `undefined`, or `false`
+- **Point 3**: Meaning: user doesn't exist in database
+
+```javascript
+        const error = new Error('User not found');
+```
+- **Point 1**: Creates new Error object
+- **Point 2**: Message: `'User not found'`
+- **Point 3**: This message will be sent to client
+
+```javascript
+        error.status = 404;
+```
+- **Point 1**: Adds `status` property to error
+- **Point 2**: Sets to 404 (Not Found)
+- **Point 3**: Error handler will use this status code
+
+```javascript
+        next(error);
+```
+- **Point 1**: Passes error to error-handling middleware
+- **Point 2**: Skips remaining code in this route
+- **Point 3**: Skips all regular middleware
+- **Point 4**: Goes directly to error handler (the one with 4 parameters)
+
+```javascript
+    } else {
+        res.json(user);
+    }
+```
+- **Point 1**: Runs if user WAS found
+- **Point 2**: `res.json()` sends JSON response
+- **Point 3**: Converts JavaScript object to JSON string
+- **Point 4**: Example response: `{"id": "123", "name": "Harry"}`
+
+**Breaking down the error handler:**
+
+```javascript
+app.use((err, req, res, next) => {
+```
+- **Point 1**: Error-handling middleware - identified by **4 parameters**
+- **Point 2**: **MUST have 4 parameters**, even if you don't use all of them
+- **Point 3**: First parameter `err` = the error object
+- **Point 4**: Must be defined LAST (after all routes and middleware)
+- **Point 5**: Only runs when `next(error)` is called somewhere
+
+**Why 4 parameters?**
+- **Point 1**: Express identifies error handlers by parameter count
+- **Point 2**: Regular middleware = 3 parameters `(req, res, next)`
+- **Point 3**: Error middleware = 4 parameters `(err, req, res, next)`
+- **Point 4**: Even if you don't use `next`, you MUST include it
+
+```javascript
+    console.error(err.stack);
+```
+- **Point 1**: Logs error details to console/terminal
+- **Point 2**: `err.stack` = Stack trace (shows where error occurred)
+- **Point 3**: Example stack trace:
+  ```
+  Error: User not found
+      at /app/routes/user.js:15:20
+      at Layer.handle [as handle_request]
+      at next (/node_modules/express/lib/router/route.js:137:13)
+  ```
+- **Point 4**: Helps developers debug the problem
+- **Point 5**: NOT sent to client (security risk)
+
+```javascript
+    res.status(err.status || 500)
+```
+- **Point 1**: Sets HTTP status code for response
+- **Point 2**: `err.status` = Use status from error object (e.g., 404)
+- **Point 3**: `|| 500` = If no status set, default to 500
+- **Point 4**: 500 = Internal Server Error
+- **Point 5**: Logical OR: uses first truthy value
+
+```javascript
+    .json({
+        error: err.message || 'Internal Server Error'
+    });
+```
+- **Point 1**: Sends JSON response to client
+- **Point 2**: `err.message` = Error message (e.g., "User not found")
+- **Point 3**: `|| 'Internal Server Error'` = Fallback if no message
+- **Point 4**: Response format: `{"error": "User not found"}`
+- **Point 5**: Client-friendly error message
+
+**Complete Error Flow Example:**
+
+```
+1. Client requests: GET /user/999
+
+2. Route handler runs:
+   - Calls: getUserById("999")
+   - Result: null (user doesn't exist)
+   - Condition: !user → true
+   - Creates: error = new Error('User not found')
+   - Sets: error.status = 404
+   - Calls: next(error)
+
+3. Express skips all regular middleware
+
+4. Error handler runs (4-parameter middleware):
+   - Receives: err object
+   - Logs: err.stack to console
+   - Status: err.status (404)
+   - Response: {"error": "User not found"}
+
+5. Client receives:
+   - Status: 404
+   - Body: {"error": "User not found"}
+```
+
+**Without Error Handler (BAD):**
+```javascript
+app.get('/user/:id', (req, res) => {
+    const user = getUserById(req.params.id);
+    // If user is null, this will crash!
+    res.json(user.name); // Error: Cannot read property 'name' of null
+});
+// Server crashes! 💥
+```
+
+**With Error Handler (GOOD):**
+```javascript
+app.get('/user/:id', (req, res, next) => {
+    try {
+        const user = getUserById(req.params.id);
+        if (!user) {
+            throw new Error('User not found');
+        }
+        res.json(user);
+    } catch (error) {
+        error.status = 404;
+        next(error); // Error handled gracefully ✅
+    }
+});
+```
+
+**Real-World Error Handler:**
+```javascript
+app.use((err, req, res, next) => {
+    // Log detailed error for developers
+    console.error('Error occurred:', {
+        message: err.message,
+        stack: err.stack,
+        url: req.url,
+        method: req.method,
+        timestamp: new Date().toISOString()
+    });
+    
+    // Send user-friendly response
+    res.status(err.status || 500).json({
+        success: false,
+        error: err.message || 'Something went wrong',
+        // Only show stack trace in development
+        ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
+    });
+});
+```
+
+**Common Error Types:**
+- **Validation errors**: User input is invalid → 400
+- **Authentication errors**: User not logged in → 401
+- **Authorization errors**: User lacks permission → 403
+- **Not found errors**: Resource doesn't exist → 404
+- **Server errors**: Database down, code bug → 500
+
+---
+
