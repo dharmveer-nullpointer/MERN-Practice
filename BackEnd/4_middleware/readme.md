@@ -789,3 +789,44 @@ app.get('/about', (req, res, next) => {
 
 ---
 
+### 2. **Router-Level Middleware**
+
+Works like application-level but bound to `express.Router()`:
+
+**File: routes/blog.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+
+// Middleware specific to this router
+router.use((req, res, next) => {
+    console.log('Blog router - Time:', Date.now());
+    next();
+});
+
+// Define routes
+router.get('/', (req, res) => {
+    res.send('Blog home page');
+});
+
+router.get('/about', (req, res) => {
+    res.send('About this blog');
+});
+
+module.exports = router;
+```
+
+**File: main.js**
+```javascript
+const express = require('express');
+const app = express();
+const blog = require('./routes/blog');
+
+// Use blog router for /blog paths
+app.use('/blog', blog);
+
+// Now /blog and /blog/about are available
+```
+
+---
+
