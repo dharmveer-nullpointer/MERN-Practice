@@ -758,3 +758,34 @@ app.use((err, req, res, next) => {
 
 ---
 
+## 🔧 Types of Middleware
+
+### 1. **Application-Level Middleware**
+
+Bound to the app object using `app.use()` or `app.METHOD()`:
+
+```javascript
+const express = require('express');
+const app = express();
+
+// Applies to ALL routes
+app.use((req, res, next) => {
+    console.log('Time:', Date.now());
+    next();
+});
+
+// Applies only to specific path
+app.use('/user', (req, res, next) => {
+    console.log('User route accessed');
+    next();
+});
+
+// Applies to specific HTTP method
+app.get('/about', (req, res, next) => {
+    console.log('About page accessed');
+    next();
+});
+```
+
+---
+
