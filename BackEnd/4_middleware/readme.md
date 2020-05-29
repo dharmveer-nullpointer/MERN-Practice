@@ -830,3 +830,48 @@ app.use('/blog', blog);
 
 ---
 
+### 3. **Error-Handling Middleware**
+
+Must have **four arguments**: `(err, req, res, next)`
+
+```javascript
+// Error-handling middleware
+app.use((err, req, res, next) => {
+    console.error('Error occurred:', err.message);
+    
+    res.status(err.status || 500).json({
+        success: false,
+        message: err.message,
+        stack: process.env.NODE_ENV === 'development' ? err.stack : undefined
+    });
+});
+```
+
+---
+
+### 4. **Built-in Middleware**
+
+Express provides several built-in middleware functions:
+
+```javascript
+// Serve static files from 'public' directory
+app.use(express.static('public'));
+
+// Parse JSON request bodies
+app.use(express.json());
+
+// Parse URL-encoded request bodies
+app.use(express.urlencoded({ extended: true }));
+```
+
+**Usage Example:**
+```javascript
+// After using express.json()
+app.post('/api/user', (req, res) => {
+    console.log(req.body); // JSON parsed automatically
+    res.json({ success: true, data: req.body });
+});
+```
+
+---
+
