@@ -963,3 +963,271 @@ app.listen(port, () => {
 
 ---
 
+### 🔍 **main.js - Line by Line Explanation**
+
+#### **1. Import and Setup**
+
+```javascript
+const express = require('express');
+```
+- **Explanation**: Imports the Express.js framework
+- **Purpose**: Gives us access to all Express functionality
+
+```javascript
+const app = express();
+```
+- **Explanation**: Creates an Express application instance
+- **Purpose**: `app` object will be used to configure routes, middleware, and start the server
+
+```javascript
+const port = 3000;
+```
+- **Explanation**: Defines the port number where server will listen
+- **Purpose**: Server will be accessible at `http://localhost:3000`
+
+```javascript
+const blog = require('./routes/blog');
+```
+- **Explanation**: Imports the blog router from `routes/blog.js` file
+- **Purpose**: Modular routing - keeps blog-related routes separate
+
+```javascript
+const fs = require('fs');
+```
+- **Explanation**: Imports Node.js File System module
+- **Purpose**: Used to write logs to a file
+
+---
+
+#### **2. Built-in Middleware**
+
+```javascript
+app.use(express.json());
+```
+- **Explanation**: Parses incoming requests with JSON payloads
+- **Purpose**: When client sends JSON data (like `{"name": "Harry"}`), this middleware automatically converts it to JavaScript object in `req.body`
+- **Example**:
+  ```javascript
+  // Client sends: {"name": "Harry", "age": 25}
+  // In your route: req.body.name → "Harry"
+  ```
+
+```javascript
+app.use(express.static('public'));
+```
+- **Explanation**: Serves static files (HTML, CSS, JS, images) from the `public` folder
+- **Purpose**: Files in `public/` folder can be accessed directly via URL
+- **Example**:
+  ```
+  public/style.css → accessible at http://localhost:3000/style.css
+  public/images/logo.png → accessible at http://localhost:3000/images/logo.png
+  ```
+
+---
+
+#### **3. Router-Level Middleware**
+
+```javascript
+app.use('/blog', blog);
+```
+- **Explanation**: Mounts the blog router at the `/blog` path
+- **Purpose**: All routes defined in `blog` router will be prefixed with `/blog`
+- **How it works**:
+  - Route in blog.js: `router.get('/')` → Accessible at `/blog/`
+  - Route in blog.js: `router.get('/about')` → Accessible at `/blog/about`
+
+---
+
+#### **4. Custom Middleware 1 - Logger**
+
+```javascript
+app.use((req, res, next) => {
+    console.log(req.headers);
+    req.harry = "I am harry bhai";
+    
+    fs.appendFileSync('logs.txt', `${Date.now()} is a ${req.method}\n`);
+    console.log(`${Date.now()} is a ${req.method}`);
+    
+    next();
+});
+```
+
+**Line-by-line breakdown:**
+
+```javascript
+app.use((req, res, next) => {
+```
+- **Explanation**: Defines a middleware that runs on **every request** to any route
+- **Parameters**: 
+  - `req` = Request object (contains request info)
+  - `res` = Response object (used to send response)
+  - `next` = Function to pass control to next middleware
+
+```javascript
+    console.log(req.headers);
+```
+- **Explanation**: Prints all HTTP headers to console
+- **Example Output**:
+  ```javascript
+  {
+    host: 'localhost:3000',
+    'user-agent': 'Mozilla/5.0...',
+    accept: 'text/html',
+    ...
+  }
+  ```
+
+```javascript
+    req.harry = "I am harry bhai";
+```
+- **Explanation**: Adds a **custom property** `harry` to the request object
+- **Purpose**: This property will be available in all subsequent middleware and routes
+- **Important**: You can add any property name (not just `harry`)
+
+```javascript
+    fs.appendFileSync('logs.txt', `${Date.now()} is a ${req.method}\n`);
+```
+- **Explanation**: Writes a log entry to `logs.txt` file
+- **Breakdown**:
+  - `fs.appendFileSync()` = Adds text to end of file (creates file if doesn't exist)
+  - `Date.now()` = Current timestamp in milliseconds (e.g., 1738396800000)
+  - `req.method` = HTTP method used (GET, POST, PUT, DELETE, etc.)
+  - `\n` = Newline character
+- **Example logs.txt**:
+  ```
+  1738396800000 is a GET
+  1738396801234 is a POST
+  1738396802567 is a GET
+  ```
+
+```javascript
+    console.log(`${Date.now()} is a ${req.method}`);
+```
+- **Explanation**: Prints the same log to console
+- **Example Output**: `1738396800000 is a GET`
+
+```javascript
+    next();
+```
+- **Explanation**: Passes control to the **next middleware** in the chain
+- **Critical**: Without this, request will hang and timeout!
+
+---
+
+#### **5. Custom Middleware 2 - Request Modifier**
+
+```javascript
+app.use((req, res, next) => {
+    console.log('Middleware 2 executed');
+    req.harry = "I am Rohan bhai"; // Overwrites previous value
+    next();
+});
+```
+
+**Line-by-line breakdown:**
+
+```javascript
+    console.log('Middleware 2 executed');
+```
+- **Explanation**: Logs to console to show this middleware ran
+- **Purpose**: Helps debug and understand execution order
+
+```javascript
+    req.harry = "I am Rohan bhai";
+```
+- **Explanation**: **Overwrites** the `req.harry` property set by Middleware 1
+- **Important**: The value from the **last middleware** will be available in routes
+- **Execution Flow**:
+  ```
+  Middleware 1: req.harry = "I am harry bhai"
+  Middleware 2: req.harry = "I am Rohan bhai" (overwrites)
+  Route gets: "I am Rohan bhai"
+  ```
+
+---
+
+#### **6. Route Handlers**
+
+```javascript
+app.get('/', (req, res) => {
+    res.send('Hello World!');
+});
+```
+- **Explanation**: Defines a route for GET requests to `/` (homepage)
+- **Purpose**: When user visits `http://localhost:3000/`, they see "Hello World!"
+- **Note**: `req.harry` is available here but not used
+
+```javascript
+app.get('/about', (req, res) => {
+    res.send('Hello about! ' + req.harry);
+});
+```
+- **Explanation**: Route for `/about` page
+- **Purpose**: Demonstrates using the custom property added by middleware
+- **Output**: `Hello about! I am Rohan bhai`
+- **Why "Rohan bhai"?**: Because Middleware 2 (which runs last) set it to that value
+
+```javascript
+app.get('/contact', (req, res) => {
+    res.send('Hello contact!');
+});
+```
+- **Explanation**: Simple route for contact page
+- **Purpose**: Just returns a static message
+
+---
+
+#### **7. Error Handling Middleware**
+
+```javascript
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).send('Something broke!');
+});
+```
+
+**Line-by-line breakdown:**
+
+```javascript
+app.use((err, req, res, next) => {
+```
+- **Explanation**: Error-handling middleware (identified by **4 parameters**, first being `err`)
+- **Purpose**: Catches any errors that occur in routes or middleware
+- **Important**: Must be defined **LAST**, after all routes
+
+```javascript
+    console.error(err.stack);
+```
+- **Explanation**: Prints error details to console
+- **Purpose**: Helps developers see what went wrong
+- **Example Output**:
+  ```
+  Error: User not found
+      at /app/routes/user.js:15:11
+      at Layer.handle [as handle_request]...
+  ```
+
+```javascript
+    res.status(500).send('Something broke!');
+```
+- **Explanation**: Sends 500 (Internal Server Error) response to client
+- **Purpose**: User sees a friendly error message instead of server crashing
+
+---
+
+#### **8. Start Server**
+
+```javascript
+app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`);
+});
+```
+- **Explanation**: Starts the server and listens for incoming requests
+- **Parameters**:
+  - `port` = 3000 (the port number)
+  - Callback function = Runs once server starts successfully
+- **Output**: `Example app listening on port 3000`
+- **Purpose**: Server is now running at `http://localhost:3000`
+
+---
+
