@@ -875,3 +875,91 @@ app.post('/api/user', (req, res) => {
 
 ---
 
+### 5. **Third-Party Middleware**
+
+Install and use middleware from npm:
+
+```bash
+npm install morgan cookie-parser cors
+```
+
+```javascript
+const morgan = require('morgan');
+const cookieParser = require('cookie-parser');
+const cors = require('cors');
+
+// HTTP request logger
+app.use(morgan('dev'));
+
+// Parse cookies
+app.use(cookieParser());
+
+// Enable CORS
+app.use(cors());
+```
+
+---
+
+## 📋 Complete Working Example with Detailed Explanation
+
+### **File: main.js** (Full Code)
+
+```javascript
+const express = require('express');
+const app = express();
+const port = 3000;
+const blog = require('./routes/blog');
+const fs = require('fs');
+
+// Built-in middleware
+app.use(express.json());
+app.use(express.static('public'));
+
+// Use blog router
+app.use('/blog', blog);
+
+// Middleware 1 - Logger
+app.use((req, res, next) => {
+    console.log(req.headers);
+    req.harry = "I am harry bhai";
+    
+    // Log to file
+    fs.appendFileSync('logs.txt', `${Date.now()} is a ${req.method}\n`);
+    console.log(`${Date.now()} is a ${req.method}`);
+    
+    next();
+});
+
+// Middleware 2 - Modify request
+app.use((req, res, next) => {
+    console.log('Middleware 2 executed');
+    req.harry = "I am Rohan bhai"; // Overwrites previous value
+    next();
+});
+
+// Routes
+app.get('/', (req, res) => {
+    res.send('Hello World!');
+});
+
+app.get('/about', (req, res) => {
+    res.send('Hello about! ' + req.harry); // Output: Hello about! I am Rohan bhai
+});
+
+app.get('/contact', (req, res) => {
+    res.send('Hello contact!');
+});
+
+// Error handling middleware (must be last)
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).send('Something broke!');
+});
+
+app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`);
+});
+```
+
+---
+
