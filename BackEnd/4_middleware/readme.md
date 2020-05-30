@@ -1231,3 +1231,116 @@ app.listen(port, () => {
 
 ---
 
+### **File: routes/blog.js** (Full Code)
+
+```javascript
+const express = require('express');
+const router = express.Router();
+
+// Middleware specific to this router
+router.use((req, res, next) => {
+    console.log('Time:', Date.now());
+    next();
+});
+
+// Define the home page route
+router.get('/', (req, res) => {
+    res.send('Blog home page');
+});
+
+// Define the about route
+router.get('/about', (req, res) => {
+    res.send('About this blog');
+});
+
+module.exports = router;
+```
+
+---
+
+### 🔍 **blog.js - Line by Line Explanation**
+
+#### **1. Setup Router**
+
+```javascript
+const express = require('express');
+```
+- **Explanation**: Imports Express framework
+- **Purpose**: Needed to create a router
+
+```javascript
+const router = express.Router();
+```
+- **Explanation**: Creates a new router object
+- **Purpose**: This router will handle routes separately from the main app
+- **Benefit**: Keeps code modular and organized
+
+---
+
+#### **2. Router-Specific Middleware**
+
+```javascript
+router.use((req, res, next) => {
+    console.log('Time:', Date.now());
+    next();
+});
+```
+
+**Line-by-line breakdown:**
+
+```javascript
+router.use((req, res, next) => {
+```
+- **Explanation**: Middleware that runs **only for routes in this router** (blog routes)
+- **Scope**: Only executes when `/blog` or `/blog/*` is accessed
+- **Does NOT run**: When accessing `/`, `/about`, `/contact` (main app routes)
+
+```javascript
+    console.log('Time:', Date.now());
+```
+- **Explanation**: Logs current timestamp when blog routes are accessed
+- **Example Output**: `Time: 1738396800000`
+- **Purpose**: Track when blog routes are being used
+
+```javascript
+    next();
+```
+- **Explanation**: Pass control to the next middleware or route in the blog router
+- **Flow**: Middleware → Blog route handler
+
+---
+
+#### **3. Blog Routes**
+
+```javascript
+router.get('/', (req, res) => {
+    res.send('Blog home page');
+});
+```
+- **Explanation**: Defines route for blog homepage
+- **URL**: `http://localhost:3000/blog/` (note the `/blog` prefix from main.js)
+- **Output**: "Blog home page"
+- **Important**: The `/` here is **relative** to `/blog` mount point
+
+```javascript
+router.get('/about', (req, res) => {
+    res.send('About this blog');
+});
+```
+- **Explanation**: Defines route for blog about page
+- **URL**: `http://localhost:3000/blog/about`
+- **Output**: "About this blog"
+
+---
+
+#### **4. Export Router**
+
+```javascript
+module.exports = router;
+```
+- **Explanation**: Makes this router available to other files
+- **Purpose**: main.js can import and use this router
+- **How it's used**: In main.js → `const blog = require('./routes/blog');`
+
+---
+
