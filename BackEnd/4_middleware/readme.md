@@ -1344,3 +1344,45 @@ module.exports = router;
 
 ---
 
+## 🔄 Complete Request Flow Example
+
+Let's trace a request to `/blog/about`:
+
+```
+1. Client makes request: GET http://localhost:3000/blog/about
+
+2. Express receives request
+
+3. Built-in Middleware:
+   ✓ express.json() → Parses JSON (no JSON in this request, so does nothing)
+   ✓ express.static('public') → Checks if file exists in public/ (no, so continues)
+
+4. Router Mount Check:
+   ✓ app.use('/blog', blog) → Path matches! Execute blog router
+
+5. Blog Router Middleware:
+   ✓ Logs: "Time: 1738396800000"
+   ✓ Calls next()
+
+6. Custom Middleware 1 (Logger):
+   ✓ Logs request headers to console
+   ✓ Sets: req.harry = "I am harry bhai"
+   ✓ Writes to logs.txt: "1738396800000 is a GET"
+   ✓ Calls next()
+
+7. Custom Middleware 2:
+   ✓ Logs: "Middleware 2 executed"
+   ✓ Overwrites: req.harry = "I am Rohan bhai"
+   ✓ Calls next()
+
+8. Blog Route Handler:
+   ✓ router.get('/about') executes
+   ✓ Sends response: "About this blog"
+
+9. Response sent to client
+
+10. Request complete ✓
+```
+
+---
+
