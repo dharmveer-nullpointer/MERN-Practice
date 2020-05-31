@@ -1386,3 +1386,42 @@ Let's trace a request to `/blog/about`:
 
 ---
 
+## 🎯 Key Points About the Code
+
+### Why Middleware 2's Value Wins
+
+```javascript
+// Middleware 1
+req.harry = "I am harry bhai";
+
+// Middleware 2 (runs after Middleware 1)
+req.harry = "I am Rohan bhai"; // OVERWRITES
+
+// In route
+res.send(req.harry); // Gets: "I am Rohan bhai"
+```
+
+### Why Order Matters
+
+```javascript
+// ❌ WRONG ORDER
+app.get('/about', (req, res) => {
+    res.send(req.harry); // undefined! Middleware hasn't run yet
+});
+
+app.use((req, res, next) => {
+    req.harry = "I am harry bhai";
+    next();
+});
+
+// ✅ CORRECT ORDER
+app.use((req, res, next) => {
+    req.harry = "I am harry bhai";
+    next();
+});
+
+app.get('/about', (req, res) => {
+    res.send(req.harry); // "I am harry bhai" ✓
+});
+```
+
