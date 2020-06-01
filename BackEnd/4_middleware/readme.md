@@ -1425,3 +1425,46 @@ app.get('/about', (req, res) => {
 });
 ```
 
+### Router vs App Routes
+
+```javascript
+// Main app route
+app.get('/about', ...); // URL: http://localhost:3000/about
+
+// Blog router route
+router.get('/about', ...); // URL: http://localhost:3000/blog/about
+// (Because router is mounted at '/blog')
+```
+
+---
+
+## 🎓 Important Concepts
+
+### Order Matters!
+
+Middlewares are executed in the **order they are defined**:
+
+```javascript
+// ❌ WRONG - Route defined before middleware
+app.get('/test', (req, res) => {
+    res.send(req.customProp); // undefined!
+});
+
+app.use((req, res, next) => {
+    req.customProp = "Hello";
+    next();
+});
+
+// ✅ CORRECT - Middleware before route
+app.use((req, res, next) => {
+    req.customProp = "Hello";
+    next();
+});
+
+app.get('/test', (req, res) => {
+    res.send(req.customProp); // "Hello"
+});
+```
+
+---
+
