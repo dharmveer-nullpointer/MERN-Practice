@@ -1468,3 +1468,32 @@ app.get('/test', (req, res) => {
 
 ---
 
+### Multiple Middlewares in Single Route
+
+```javascript
+// Authentication middleware
+const authenticate = (req, res, next) => {
+    if (req.headers.token === 'secret') {
+        next();
+    } else {
+        res.status(401).send('Unauthorized');
+    }
+};
+
+// Authorization middleware
+const authorize = (req, res, next) => {
+    if (req.headers.role === 'admin') {
+        next();
+    } else {
+        res.status(403).send('Forbidden');
+    }
+};
+
+// Protected route with multiple middlewares
+app.get('/admin', authenticate, authorize, (req, res) => {
+    res.send('Welcome Admin!');
+});
+```
+
+---
+
