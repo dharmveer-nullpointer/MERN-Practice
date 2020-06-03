@@ -1541,3 +1541,43 @@ app.post('/user', validateUser, (req, res) => {
 
 ---
 
+### 2. **CORS Handler**
+
+```javascript
+app.use((req, res, next) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+    res.header('Access-Control-Allow-Headers', 'Content-Type');
+    next();
+});
+```
+
+---
+
+### 3. **Rate Limiting**
+
+```javascript
+const rateLimit = {};
+
+app.use((req, res, next) => {
+    const ip = req.ip;
+    const now = Date.now();
+    
+    if (!rateLimit[ip]) {
+        rateLimit[ip] = { count: 1, resetTime: now + 60000 };
+    } else if (now > rateLimit[ip].resetTime) {
+        rateLimit[ip] = { count: 1, resetTime: now + 60000 };
+    } else {
+        rateLimit[ip].count++;
+    }
+    
+    if (rateLimit[ip].count > 100) {
+        return res.status(429).send('Too many requests');
+    }
+    
+    next();
+});
+```
+
+---
+
