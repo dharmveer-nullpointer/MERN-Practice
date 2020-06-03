@@ -1497,3 +1497,47 @@ app.get('/admin', authenticate, authorize, (req, res) => {
 
 ---
 
+### Conditional Middleware
+
+```javascript
+app.use((req, res, next) => {
+    // Only log POST requests
+    if (req.method === 'POST') {
+        console.log('POST request made');
+    }
+    next();
+});
+
+// Path-specific middleware
+app.use('/api', (req, res, next) => {
+    console.log('API route accessed');
+    next();
+});
+```
+
+---
+
+## 🛠️ Common Middleware Patterns
+
+### 1. **Request Validation**
+
+```javascript
+const validateUser = (req, res, next) => {
+    const { name, email } = req.body;
+    
+    if (!name || !email) {
+        return res.status(400).json({
+            error: 'Name and email are required'
+        });
+    }
+    
+    next();
+};
+
+app.post('/user', validateUser, (req, res) => {
+    res.json({ success: true, user: req.body });
+});
+```
+
+---
+
