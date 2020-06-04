@@ -1581,3 +1581,33 @@ app.use((req, res, next) => {
 
 ---
 
+## 📊 Middleware Execution Flow
+
+```
+Request arrives
+    ↓
+Middleware 1 (Logger)
+    ↓ next()
+Middleware 2 (Authentication)
+    ↓ next()
+Middleware 3 (Custom)
+    ↓ next()
+Route Handler
+    ↓
+Send Response
+```
+
+---
+
+## ✅ Best Practices
+
+1. **Always call `next()`** if not sending a response
+2. **Order matters** - define middlewares before routes
+3. **Error handling middleware last** - catches all errors
+4. **Keep middleware focused** - one responsibility per middleware
+5. **Use router-level middleware** for modular code
+6. **Don't modify `res` and `req`** unnecessarily
+7. **Handle errors properly** - don't let requests hang
+
+---
+
