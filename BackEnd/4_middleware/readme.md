@@ -1641,3 +1641,51 @@ app.get('/protected', authenticateToken, (req, res) => {
 
 ---
 
+### Body Parser for File Uploads
+
+```javascript
+const multer = require('multer');
+const upload = multer({ dest: 'uploads/' });
+
+app.post('/upload', upload.single('file'), (req, res) => {
+    console.log(req.file); // File information
+    res.send('File uploaded successfully');
+});
+```
+
+---
+
+## 📚 Summary
+
+| Middleware Type | Use Case | Example |
+|----------------|----------|---------|
+| **Application-level** | Global operations | Logging, parsing |
+| **Router-level** | Modular routes | Blog router, API router |
+| **Error-handling** | Catch errors | 404 handler, 500 handler |
+| **Built-in** | Common tasks | `express.json()`, `express.static()` |
+| **Third-party** | Extended functionality | `morgan`, `cors`, `helmet` |
+
+---
+
+## 🎯 Key Takeaways
+
+- ✅ Middleware intercepts **every request** entering your server
+- ✅ Use `next()` to pass control to the next middleware
+- ✅ Order of middleware definitions is **critical**
+- ✅ Can modify `req` and `res` objects for later use
+- ✅ Essential for authentication, logging, validation, and error handling
+
+---
+
+## 📚 Video Reference
+
+**Source**: Middlewares in Express Js | Sigma Web Development Course  
+**Instructor**: CodeWithHarry
+
+---
+
+**Next Topics**: Error Handling, Custom Middleware Creation, Third-party Middleware Deep Dive
+
+---
+
+*Last Updated: February 2026*
