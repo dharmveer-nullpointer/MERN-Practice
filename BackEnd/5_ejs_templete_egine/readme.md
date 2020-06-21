@@ -72,3 +72,36 @@ Think of Amazon - they don't create separate HTML files for each of the millions
 - Impossible to manage data from databases
 - No way to show user-specific content
 
+### **✅ Dynamic EJS Approach (Scalable):**
+
+```ejs
+<!-- product.ejs - ONE template for ALL products -->
+<!DOCTYPE html>
+<html>
+<head><title><%= productName %></title></head>
+<body>
+    <h1><%= productName %></h1>
+    <p>Price: $<%= productPrice %></p>
+</body>
+</html>
+```
+
+```javascript
+// Server sends different data for each product
+app.get('/product/:id', (req, res) => {
+    let product = database.getProduct(req.params.id);
+    res.render('product', { 
+        productName: product.name, 
+        productPrice: product.price 
+    });
+});
+```
+
+**Benefits:**
+- ONE template handles unlimited products
+- Data comes from database/API
+- Easy to update layout once for all pages
+- User-specific content is simple
+
+---
+
