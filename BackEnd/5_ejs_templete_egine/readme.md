@@ -1,0 +1,74 @@
+# EJS Template Engine - Complete Revision Notes
+
+> **Author:** Harry's Web Development Tutorial  
+> **Topic:** EJS (Embedded JavaScript) with Express.js  
+> **Purpose:** Server-side templating for dynamic web pages
+
+---
+
+## Table of Contents
+1. [Introduction - What is EJS?](#1-introduction---what-is-ejs)
+2. [The Problem: Static vs Dynamic HTML](#2-the-problem-static-vs-dynamic-html)
+3. [Installation and Setup](#3-installation-and-setup)
+4. [Configuring Express for EJS](#4-configuring-express-for-ejs)
+5. [EJS Syntax - The Three Tags](#5-ejs-syntax---the-three-tags)
+6. [Passing Data from Server to Template](#6-passing-data-from-server-to-template)
+7. [Partials - Reusable Components](#7-partials---reusable-components)
+8. [Working with Arrays and Loops](#8-working-with-arrays-and-loops)
+9. [Conditional Rendering](#9-conditional-rendering)
+10. [Dynamic Routes with EJS](#10-dynamic-routes-with-ejs)
+11. [Best Practices](#11-best-practices)
+12. [Common Errors and Solutions](#12-common-errors-and-solutions)
+
+---
+
+## 1. Introduction - What is EJS?
+
+### **Definition:**
+EJS stands for **Embedded JavaScript**. It's a simple templating language that lets you generate HTML markup with plain JavaScript.
+
+### **Why Use Template Engines?**
+- **Dynamic Content:** Inject data from databases or APIs into HTML
+- **Code Reusability:** Create reusable components (like navbars, footers)
+- **Maintainability:** Update one template instead of thousands of HTML files
+- **Logic in Templates:** Use loops, conditionals, and variables in HTML
+
+### **Real-World Example:**
+Think of Amazon - they don't create separate HTML files for each of the millions of products. They use ONE product template and inject different product data (name, price, image) dynamically.
+
+---
+
+## 2. The Problem: Static vs Dynamic HTML
+
+### **❌ Static HTML Approach (Bad for Large Sites):**
+
+```html
+<!-- product1.html -->
+<!DOCTYPE html>
+<html>
+<head><title>Nike Air Max</title></head>
+<body>
+    <h1>Nike Air Max</h1>
+    <p>Price: $120</p>
+</body>
+</html>
+```
+
+```html
+<!-- product2.html -->
+<!DOCTYPE html>
+<html>
+<head><title>Adidas Superstar</title></head>
+<body>
+    <h1>Adidas Superstar</h1>
+    <p>Price: $85</p>
+</body>
+</html>
+```
+
+**Problems:**
+- If you have 10,000 products → 10,000 separate HTML files
+- Want to update header/footer? Edit 10,000 files manually
+- Impossible to manage data from databases
+- No way to show user-specific content
+
