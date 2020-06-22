@@ -202,3 +202,89 @@ app.listen(port, () => {
 });
 ```
 
+### **Key Methods:**
+
+| Method | Purpose | When to Use |
+|--------|---------|-------------|
+| `app.set('view engine', 'ejs')` | Configures EJS | Once at the start |
+| `res.sendFile('index.html')` | Sends static HTML | For plain HTML files |
+| `res.render('index')` | Renders EJS template | For dynamic EJS files |
+| `res.render('index', {data})` | Renders with data | Most common usage |
+
+---
+
+## 5. EJS Syntax - The Three Tags
+
+### **🔷 Tag 1: Output Tag `<%= %>`**
+
+**Purpose:** Print/display a variable's value (HTML-escaped for security)
+
+**Syntax:**
+```ejs
+<%= variableName %>
+```
+
+**Example 1: Simple Text**
+```javascript
+// index.js
+app.get('/', (req, res) => {
+    res.render('index', { userName: 'John Doe' });
+});
+```
+
+```ejs
+<!-- index.ejs -->
+<h1>Welcome, <%= userName %>!</h1>
+```
+
+**Browser Output:**
+```html
+<h1>Welcome, John Doe!</h1>
+```
+
+**Example 2: Using in Attributes**
+```ejs
+<input type="text" placeholder="<%= searchText %>" />
+<img src="<%= imageURL %>" alt="<%= imageAlt %>">
+<a href="/user/<%= userId %>">Profile</a>
+```
+
+**Example 3: Accessing Object Properties**
+```javascript
+res.render('index', { 
+    user: { name: 'Alice', age: 25, city: 'NYC' } 
+});
+```
+
+```ejs
+<p>Name: <%= user.name %></p>
+<p>Age: <%= user.age %></p>
+<p>City: <%= user.city %></p>
+```
+
+**Example 4: Array Access**
+```javascript
+res.render('index', { colors: ['red', 'green', 'blue'] });
+```
+
+```ejs
+<p>First color: <%= colors[0] %></p>
+<p>Second color: <%= colors[1] %></p>
+```
+
+**⚠️ Security Note:** `<%= %>` automatically escapes HTML, preventing XSS attacks:
+```javascript
+res.render('index', { userInput: '<script>alert("hack")</script>' });
+```
+
+```ejs
+<p><%= userInput %></p>
+```
+
+**Safe Output:**
+```html
+<p>&lt;script&gt;alert("hack")&lt;/script&gt;</p>
+```
+
+---
+
