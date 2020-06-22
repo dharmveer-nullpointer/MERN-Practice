@@ -172,3 +172,33 @@ blog.html  → views/blogpost.ejs
 
 ---
 
+## 4. Configuring Express for EJS
+
+### **Complete index.js Setup:**
+
+```javascript
+// Step 1: Import Express
+const express = require('express');
+const app = express();
+const port = 3000;
+
+// Step 2: Tell Express to use EJS as the template engine
+app.set('view engine', 'ejs');
+
+// Step 3: (Optional) Tell Express where templates are located
+// Not needed if using default 'views' folder
+// app.set('views', './my-custom-folder');
+
+// Step 4: Create routes
+app.get('/', (req, res) => {
+    // res.sendFile() ❌ Don't use this anymore for templates
+    // res.render() ✅ Use this for EJS files
+    res.render('index');
+});
+
+// Step 5: Start the server
+app.listen(port, () => {
+    console.log(`Server running at http://localhost:${port}`);
+});
+```
+
