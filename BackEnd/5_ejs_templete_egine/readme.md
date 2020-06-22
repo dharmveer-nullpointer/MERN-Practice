@@ -382,3 +382,59 @@ else grade = 'F';
 
 ---
 
+### **🔷 Tag 3: Unescaped Output Tag `<%- %>`**
+
+**Purpose:** Render raw HTML without escaping (used for including partials or trusted HTML)
+
+**Syntax:**
+```ejs
+<%- variableName %>
+```
+
+**⚠️ Danger:** This does NOT escape HTML, so only use with trusted content!
+
+**Example 1: Including Partials (Most Common Use)**
+```ejs
+<!DOCTYPE html>
+<html>
+<body>
+    <%- include('partials/navbar') %>
+    <h1>Main Content</h1>
+    <%- include('partials/footer') %>
+</body>
+</html>
+```
+
+**Example 2: Rendering HTML from Database**
+```javascript
+res.render('blog', { 
+    content: '<p>This is <strong>bold</strong> text</p>' 
+});
+```
+
+```ejs
+<!-- ❌ With <%= %> (escaped - shows HTML code) -->
+<div><%= content %></div>
+<!-- Output: &lt;p&gt;This is &lt;strong&gt;bold&lt;/strong&gt; text&lt;/p&gt; -->
+
+<!-- ✅ With <%- %> (unescaped - renders HTML) -->
+<div><%- content %></div>
+<!-- Output: <p>This is <strong>bold</strong> text</p> -->
+```
+
+**Security Warning:**
+```javascript
+// ⚠️ DANGEROUS - User input could contain malicious scripts
+res.render('page', { userComment: req.body.comment });
+```
+
+```ejs
+<!-- ❌ NEVER DO THIS - Opens XSS vulnerability -->
+<div><%- userComment %></div>
+
+<!-- ✅ SAFE - Escapes malicious code -->
+<div><%= userComment %></div>
+```
+
+---
+
