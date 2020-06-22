@@ -105,3 +105,70 @@ app.get('/product/:id', (req, res) => {
 
 ---
 
+## 3. Installation and Setup
+
+### **Step 1: Initialize Node.js Project**
+
+```bash
+npm init -y
+```
+
+**What this does:**
+- Creates `package.json` file
+- `-y` flag accepts all default settings automatically
+
+### **Step 2: Install Express Framework**
+
+```bash
+npm install express
+```
+
+**What this does:**
+- Installs Express.js (web framework for Node.js)
+- Allows you to create routes, handle requests, serve pages
+
+### **Step 3: Install EJS Template Engine**
+
+```bash
+npm install ejs
+```
+
+**What this does:**
+- Adds EJS package to your project
+- Enables template rendering capabilities
+
+### **Step 4: Create Project Structure**
+
+```
+your-project/
+│
+├── node_modules/          # Installed packages (auto-generated)
+├── views/                 # ⭐ EJS templates go here (MUST be named 'views')
+│   ├── index.ejs         # Homepage template
+│   ├── blogpost.ejs      # Blog post template
+│   ├── navbar.ejs        # Navbar partial (reusable)
+│   └── footer.ejs        # Footer partial (reusable)
+│
+├── public/               # Static files (CSS, images, JS - optional)
+│   ├── css/
+│   └── images/
+│
+├── index.js              # Main server file
+├── package.json          # Project dependencies
+└── package-lock.json     # Locked versions (auto-generated)
+```
+
+**⚠️ Critical Rule:** EJS files MUST be in a folder named `views/` (Express default). You can change this, but `views/` is standard.
+
+### **Step 5: Rename HTML Files to .ejs**
+
+```bash
+# Before
+index.html → views/index.ejs
+blog.html  → views/blogpost.ejs
+```
+
+**Why?** EJS files use `.ejs` extension so Express knows to process them as templates.
+
+---
+
