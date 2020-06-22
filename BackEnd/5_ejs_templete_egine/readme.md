@@ -288,3 +288,97 @@ res.render('index', { userInput: '<script>alert("hack")</script>' });
 
 ---
 
+### **🔷 Tag 2: Scriptlet Tag `<% %>`**
+
+**Purpose:** Execute JavaScript code WITHOUT printing anything (for logic like loops, conditionals)
+
+**Syntax:**
+```ejs
+<% JavaScript code here %>
+```
+
+**Example 1: Simple Loop**
+```ejs
+<ul>
+    <% for(let i = 1; i <= 5; i++) { %>
+        <li>Item number <%= i %></li>
+    <% } %>
+</ul>
+```
+
+**Browser Output:**
+```html
+<ul>
+    <li>Item number 1</li>
+    <li>Item number 2</li>
+    <li>Item number 3</li>
+    <li>Item number 4</li>
+    <li>Item number 5</li>
+</ul>
+```
+
+**Example 2: Loop Through Array**
+```javascript
+res.render('index', { 
+    fruits: ['Apple', 'Banana', 'Orange'] 
+});
+```
+
+```ejs
+<ul>
+    <% fruits.forEach(function(fruit) { %>
+        <li><%= fruit %></li>
+    <% }); %>
+</ul>
+```
+
+**Modern ES6 Syntax:**
+```ejs
+<ul>
+    <% fruits.forEach(fruit => { %>
+        <li><%= fruit %></li>
+    <% }) %>
+</ul>
+```
+
+**Example 3: If-Else Statements**
+```javascript
+res.render('index', { isLoggedIn: true, userName: 'Alice' });
+```
+
+```ejs
+<% if(isLoggedIn) { %>
+    <p>Welcome back, <%= userName %>!</p>
+    <a href="/logout">Logout</a>
+<% } else { %>
+    <p>Please log in</p>
+    <a href="/login">Login</a>
+<% } %>
+```
+
+**Example 4: Complex Logic**
+```javascript
+res.render('index', { 
+    score: 85,
+    items: ['Book', 'Pen', 'Notebook']
+});
+```
+
+```ejs
+<% 
+let grade;
+if(score >= 90) grade = 'A';
+else if(score >= 80) grade = 'B';
+else if(score >= 70) grade = 'C';
+else grade = 'F';
+%>
+
+<p>Your grade is: <%= grade %></p>
+
+<% if(items.length > 0) { %>
+    <p>You have <%= items.length %> items</p>
+<% } %>
+```
+
+---
+
