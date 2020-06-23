@@ -438,3 +438,85 @@ res.render('page', { userComment: req.body.comment });
 
 ---
 
+### **📋 Quick Reference Table:**
+
+| Tag | Syntax | Purpose | Output? | Escapes HTML? |
+|-----|--------|---------|---------|---------------|
+| Output | `<%= var %>` | Display variable value | ✅ Yes | ✅ Yes (safe) |
+| Scriptlet | `<% code %>` | Run JavaScript logic | ❌ No | N/A |
+| Unescaped | `<%- html %>` | Render raw HTML | ✅ Yes | ❌ No (dangerous) |
+
+---
+
+## 6. Passing Data from Server to Template
+
+### **Basic Concept:**
+The server (index.js) sends data → EJS template receives it → Browser displays final HTML
+
+### **Step-by-Step Example:**
+
+**Step 1: Server Sends Data (index.js)**
+```javascript
+app.get('/', (req, res) => {
+    // Create variables with data
+    let siteName = "Adidas";
+    let searchText = "Search Now";
+    let arr = ["Hey", 54, 65];
+    
+    // Send to template as object
+    res.render("index", { 
+        siteName: siteName,      // Long form
+        searchText: searchText,
+        arr: arr
+    });
+});
+```
+
+**ES6 Shorthand (when variable name = key name):**
+```javascript
+app.get('/', (req, res) => {
+    let siteName = "Adidas";
+    let searchText = "Search Now";
+    let arr = ["Hey", 54, 65];
+    
+    // Shorthand syntax (more modern)
+    res.render("index", { siteName, searchText, arr });
+});
+```
+
+**Step 2: Template Receives Data (index.ejs)**
+```ejs
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= siteName %> - Official Site</title>
+</head>
+<body>
+    <h1>Welcome to <%= siteName %></h1>
+    <input type="text" placeholder="<%= searchText %>">
+    
+    <p>First array item: <%= arr[0] %></p>
+    <p>Second array item: <%= arr[1] %></p>
+    <p>Third array item: <%= arr[2] %></p>
+</body>
+</html>
+```
+
+**Step 3: Browser Receives Final HTML**
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adidas - Official Site</title>
+</head>
+<body>
+    <h1>Welcome to Adidas</h1>
+    <input type="text" placeholder="Search Now">
+    
+    <p>First array item: Hey</p>
+    <p>Second array item: 54</p>
+    <p>Third array item: 65</p>
+</body>
+</html>
+```
+
