@@ -520,3 +520,101 @@ app.get('/', (req, res) => {
 </html>
 ```
 
+### **Advanced Examples:**
+
+**Example 1: Passing Objects**
+```javascript
+app.get('/profile', (req, res) => {
+    let user = {
+        name: 'John Smith',
+        email: 'john@example.com',
+        age: 28,
+        isAdmin: false
+    };
+    
+    res.render('profile', { user });
+});
+```
+
+```ejs
+<!-- profile.ejs -->
+<h1><%= user.name %></h1>
+<p>Email: <%= user.email %></p>
+<p>Age: <%= user.age %></p>
+
+<% if(user.isAdmin) { %>
+    <button>Admin Panel</button>
+<% } %>
+```
+
+**Example 2: Passing Arrays of Objects**
+```javascript
+app.get('/products', (req, res) => {
+    let products = [
+        { id: 1, name: 'Laptop', price: 999 },
+        { id: 2, name: 'Phone', price: 699 },
+        { id: 3, name: 'Tablet', price: 399 }
+    ];
+    
+    res.render('products', { products });
+});
+```
+
+```ejs
+<!-- products.ejs -->
+<h1>Our Products</h1>
+<div class="product-list">
+    <% products.forEach(product => { %>
+        <div class="product-card">
+            <h2><%= product.name %></h2>
+            <p>$<%= product.price %></p>
+            <a href="/product/<%= product.id %>">View Details</a>
+        </div>
+    <% }) %>
+</div>
+```
+
+**Example 3: Multiple Data Types**
+```javascript
+app.get('/dashboard', (req, res) => {
+    res.render('dashboard', {
+        pageTitle: 'Dashboard',
+        userName: 'Alice',
+        notifications: 5,
+        tasks: ['Buy milk', 'Call John', 'Finish report'],
+        stats: { views: 1200, likes: 85, comments: 23 },
+        isOnline: true
+    });
+});
+```
+
+```ejs
+<!-- dashboard.ejs -->
+<title><%= pageTitle %></title>
+
+<h1>Welcome, <%= userName %>!</h1>
+
+<% if(isOnline) { %>
+    <span class="status online">🟢 Online</span>
+<% } %>
+
+<div class="notifications">
+    You have <%= notifications %> new notifications
+</div>
+
+<div class="stats">
+    <p>Views: <%= stats.views %></p>
+    <p>Likes: <%= stats.likes %></p>
+    <p>Comments: <%= stats.comments %></p>
+</div>
+
+<h2>Your Tasks (<%= tasks.length %>)</h2>
+<ul>
+    <% tasks.forEach((task, index) => { %>
+        <li>Task <%= index + 1 %>: <%= task %></li>
+    <% }) %>
+</ul>
+```
+
+---
+
