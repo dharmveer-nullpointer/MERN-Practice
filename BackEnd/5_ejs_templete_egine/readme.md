@@ -618,3 +618,61 @@ app.get('/dashboard', (req, res) => {
 
 ---
 
+## 7. Partials - Reusable Components
+
+### **What Are Partials?**
+Partials are small, reusable pieces of EJS code (like navbar, footer, sidebar) that you include in multiple pages.
+
+### **Why Use Partials?**
+
+**❌ Without Partials (Bad):**
+```ejs
+<!-- page1.ejs - 200 lines -->
+<nav>
+    <!-- 50 lines of navbar code -->
+</nav>
+<main>Page 1 content</main>
+<footer>
+    <!-- 30 lines of footer code -->
+</footer>
+```
+
+```ejs
+<!-- page2.ejs - 200 lines -->
+<nav>
+    <!-- Same 50 lines COPIED AGAIN -->
+</nav>
+<main>Page 2 content</main>
+<footer>
+    <!-- Same 30 lines COPIED AGAIN -->
+</footer>
+```
+
+**Problem:** If you have 100 pages and need to update navbar → edit 100 files! 😱
+
+**✅ With Partials (Good):**
+```ejs
+<!-- views/partials/navbar.ejs - 50 lines -->
+<nav>
+    <!-- navbar code here ONCE -->
+</nav>
+```
+
+```ejs
+<!-- page1.ejs - 10 lines -->
+<%- include('partials/navbar') %>
+<main>Page 1 content</main>
+<%- include('partials/footer') %>
+```
+
+```ejs
+<!-- page2.ejs - 10 lines -->
+<%- include('partials/navbar') %>
+<main>Page 2 content</main>
+<%- include('partials/footer') %>
+```
+
+**Benefit:** Update navbar once → all 100 pages update automatically! 🎉
+
+---
+
