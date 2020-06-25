@@ -676,3 +676,116 @@ Partials are small, reusable pieces of EJS code (like navbar, footer, sidebar) t
 
 ---
 
+### **Creating and Using Partials:**
+
+**Step 1: Create Partials Folder**
+```
+views/
+├── partials/
+│   ├── navbar.ejs
+│   ├── footer.ejs
+│   └── head.ejs
+├── index.ejs
+└── about.ejs
+```
+
+**Step 2: Create navbar.ejs Partial**
+```ejs
+<!-- views/partials/navbar.ejs -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/"><%= siteName %></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/about">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/contact">Contact</a>
+                </li>
+            </ul>
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" 
+                       placeholder="<%= searchText %>" aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+```
+
+**Step 3: Create footer.ejs Partial**
+```ejs
+<!-- views/partials/footer.ejs -->
+<footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+        <p>&copy; 2024 <%= siteName %>. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#" class="text-white mx-2">Facebook</a>
+            <a href="#" class="text-white mx-2">Twitter</a>
+            <a href="#" class="text-white mx-2">Instagram</a>
+        </div>
+    </div>
+</footer>
+```
+
+**Step 4: Create head.ejs Partial (for <head> section)**
+```ejs
+<!-- views/partials/head.ejs -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> | <%= siteName %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+          rel="stylesheet">
+</head>
+```
+
+**Step 5: Include Partials in Main Pages**
+```ejs
+<!-- views/index.ejs -->
+<!doctype html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+    <%- include('partials/navbar') %>
+    
+    <div class="container mt-4">
+        <h1>Welcome to the Home Page</h1>
+        <p>This is the main content area.</p>
+    </div>
+    
+    <%- include('partials/footer') %>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+```
+
+**Step 6: Server Code**
+```javascript
+app.get('/', (req, res) => {
+    res.render('index', {
+        siteName: 'Adidas',
+        searchText: 'Search products...',
+        pageTitle: 'Home'
+    });
+});
+
+app.get('/about', (req, res) => {
+    res.render('about', {
+        siteName: 'Adidas',
+        searchText: 'Search products...',
+        pageTitle: 'About Us'
+    });
+});
+```
+
+---
+
