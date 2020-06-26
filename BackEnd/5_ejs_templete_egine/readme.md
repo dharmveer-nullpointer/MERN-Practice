@@ -789,3 +789,43 @@ app.get('/about', (req, res) => {
 
 ---
 
+### **Advanced Partial Techniques:**
+
+**Passing Variables to Partials:**
+
+Partials automatically have access to all variables passed to the parent template!
+
+```javascript
+// index.js
+app.get('/', (req, res) => {
+    res.render('index', {
+        siteName: 'MyStore',
+        userName: 'John',
+        cartItems: 3
+    });
+});
+```
+
+```ejs
+<!-- navbar.ejs - Can access ALL variables from parent -->
+<nav>
+    <span>Welcome, <%= userName %>!</span>
+    <span>Cart (<%= cartItems %>)</span>
+</nav>
+```
+
+**Nested Partials:**
+```ejs
+<!-- views/partials/header.ejs -->
+<%- include('navbar') %>
+<%- include('search-bar') %>
+```
+
+```ejs
+<!-- views/index.ejs -->
+<%- include('partials/header') %>
+<!-- This includes both navbar AND search-bar -->
+```
+
+---
+
