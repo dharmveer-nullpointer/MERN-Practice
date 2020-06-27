@@ -829,3 +829,195 @@ app.get('/', (req, res) => {
 
 ---
 
+## 8. Working with Arrays and Loops
+
+### **Example 1: Simple Array Loop**
+
+```javascript
+// index.js
+app.get('/colors', (req, res) => {
+    let colors = ['Red', 'Green', 'Blue', 'Yellow'];
+    res.render('colors', { colors });
+});
+```
+
+```ejs
+<!-- colors.ejs -->
+<h2>Available Colors:</h2>
+<ul>
+    <% colors.forEach(color => { %>
+        <li><%= color %></li>
+    <% }) %>
+</ul>
+```
+
+**Output:**
+```html
+<ul>
+    <li>Red</li>
+    <li>Green</li>
+    <li>Blue</li>
+    <li>Yellow</li>
+</ul>
+```
+
+---
+
+### **Example 2: Loop with Index**
+
+```javascript
+app.get('/tasks', (req, res) => {
+    let tasks = ['Buy groceries', 'Call mom', 'Finish project'];
+    res.render('tasks', { tasks });
+});
+```
+
+```ejs
+<!-- tasks.ejs -->
+<h2>My Tasks</h2>
+<ol>
+    <% tasks.forEach((task, index) => { %>
+        <li>Task #<%= index + 1 %>: <%= task %></li>
+    <% }) %>
+</ol>
+```
+
+**Output:**
+```html
+<ol>
+    <li>Task #1: Buy groceries</li>
+    <li>Task #2: Call mom</li>
+    <li>Task #3: Finish project</li>
+</ol>
+```
+
+---
+
+### **Example 3: Array of Objects (Most Common)**
+
+```javascript
+app.get('/products', (req, res) => {
+    let products = [
+        { id: 1, name: 'Laptop', price: 999, inStock: true },
+        { id: 2, name: 'Phone', price: 699, inStock: false },
+        { id: 3, name: 'Tablet', price: 399, inStock: true }
+    ];
+    res.render('products', { products });
+});
+```
+
+```ejs
+<!-- products.ejs -->
+<h1>Product Catalog</h1>
+<div class="row">
+    <% products.forEach(product => { %>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><%= product.name %></h5>
+                    <p class="card-text">$<%= product.price %></p>
+                    
+                    <% if(product.inStock) { %>
+                        <span class="badge bg-success">In Stock</span>
+                        <button class="btn btn-primary">Buy Now</button>
+                    <% } else { %>
+                        <span class="badge bg-danger">Out of Stock</span>
+                        <button class="btn btn-secondary" disabled>Unavailable</button>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    <% }) %>
+</div>
+```
+
+---
+
+### **Example 4: Traditional For Loop**
+
+```ejs
+<!-- Generating numbered items -->
+<ul>
+    <% for(let i = 1; i <= 5; i++) { %>
+        <li>Item number <%= i %></li>
+    <% } %>
+</ul>
+```
+
+---
+
+### **Example 5: Handling Empty Arrays**
+
+```javascript
+app.get('/notifications', (req, res) => {
+    let notifications = []; // Empty array
+    res.render('notifications', { notifications });
+});
+```
+
+```ejs
+<!-- notifications.ejs -->
+<h2>Notifications</h2>
+
+<% if(notifications.length > 0) { %>
+    <ul>
+        <% notifications.forEach(notification => { %>
+            <li><%= notification %></li>
+        <% }) %>
+    </ul>
+<% } else { %>
+    <p class="text-muted">No new notifications</p>
+<% } %>
+```
+
+---
+
+### **Example 6: Advanced - Nested Loops**
+
+```javascript
+app.get('/menu', (req, res) => {
+    let menu = [
+        {
+            category: 'Appetizers',
+            items: ['Spring Rolls', 'Soup', 'Salad']
+        },
+        {
+            category: 'Main Course',
+            items: ['Pasta', 'Steak', 'Fish']
+        }
+    ];
+    res.render('menu', { menu });
+});
+```
+
+```ejs
+<!-- menu.ejs -->
+<% menu.forEach(section => { %>
+    <h3><%= section.category %></h3>
+    <ul>
+        <% section.items.forEach(item => { %>
+            <li><%= item %></li>
+        <% }) %>
+    </ul>
+<% }) %>
+```
+
+**Output:**
+```html
+<h3>Appetizers</h3>
+<ul>
+    <li>Spring Rolls</li>
+    <li>Soup</li>
+    <li>Salad</li>
+</ul>
+
+<h3>Main Course</h3>
+<ul>
+    <li>Pasta</li>
+    <li>Steak</li>
+    <li>Fish</li>
+</ul>
+```
+
+---
+
