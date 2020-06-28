@@ -1021,3 +1021,118 @@ app.get('/menu', (req, res) => {
 
 ---
 
+## 9. Conditional Rendering
+
+### **Example 1: Simple If Statement**
+
+```javascript
+app.get('/profile', (req, res) => {
+    res.render('profile', { isLoggedIn: true, userName: 'Alice' });
+});
+```
+
+```ejs
+<!-- profile.ejs -->
+<% if(isLoggedIn) { %>
+    <h1>Welcome back, <%= userName %>!</h1>
+    <a href="/logout">Logout</a>
+<% } else { %>
+    <h1>Please log in</h1>
+    <a href="/login">Login</a>
+<% } %>
+```
+
+---
+
+### **Example 2: If-Else-If Chain**
+
+```javascript
+app.get('/status', (req, res) => {
+    res.render('status', { userRole: 'admin' });
+});
+```
+
+```ejs
+<!-- status.ejs -->
+<% if(userRole === 'admin') { %>
+    <div class="alert alert-danger">
+        <strong>Admin Access Granted</strong>
+        <a href="/admin">Go to Admin Panel</a>
+    </div>
+<% } else if(userRole === 'moderator') { %>
+    <div class="alert alert-warning">
+        <strong>Moderator Access</strong>
+        <a href="/moderate">Moderate Content</a>
+    </div>
+<% } else { %>
+    <div class="alert alert-info">
+        <strong>Regular User</strong>
+        <a href="/dashboard">My Dashboard</a>
+    </div>
+<% } %>
+```
+
+---
+
+### **Example 3: Combining Conditions**
+
+```javascript
+app.get('/checkout', (req, res) => {
+    res.render('checkout', {
+        cartItems: 3,
+        isLoggedIn: true,
+        hasAddress: false
+    });
+});
+```
+
+```ejs
+<!-- checkout.ejs -->
+<h1>Checkout</h1>
+
+<% if(cartItems === 0) { %>
+    <p>Your cart is empty</p>
+    <a href="/shop">Continue Shopping</a>
+<% } else if(!isLoggedIn) { %>
+    <p>Please log in to checkout</p>
+    <a href="/login">Login</a>
+<% } else if(!hasAddress) { %>
+    <p>Please add a delivery address</p>
+    <a href="/add-address">Add Address</a>
+<% } else { %>
+    <p>You have <%= cartItems %> items</p>
+    <button class="btn btn-success">Place Order</button>
+<% } %>
+```
+
+---
+
+### **Example 4: Ternary Operator**
+
+```ejs
+<!-- Short conditional rendering -->
+<span class="status <%= isOnline ? 'online' : 'offline' %>">
+    <%= isOnline ? '🟢 Online' : '🔴 Offline' %>
+</span>
+
+<button class="btn <%= isPremium ? 'btn-gold' : 'btn-primary' %>">
+    <%= isPremium ? 'Premium User' : 'Upgrade to Premium' %>
+</button>
+```
+
+---
+
+### **Example 5: Checking Array Length**
+
+```ejs
+<% if(notifications.length > 0) { %>
+    <span class="badge bg-danger"><%= notifications.length %></span>
+<% } %>
+
+<% if(products.length === 0) { %>
+    <p>No products found</p>
+<% } %>
+```
+
+---
+
