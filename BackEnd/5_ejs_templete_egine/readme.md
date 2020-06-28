@@ -1136,3 +1136,125 @@ app.get('/checkout', (req, res) => {
 
 ---
 
+## 10. Dynamic Routes with EJS
+
+### **Concept: URL Parameters**
+
+Dynamic routes allow you to create one template that handles multiple URLs.
+
+**Example URL Structure:**
+- `/blog/how-to-learn-javascript`
+- `/blog/best-programming-books`
+- `/blog/web-development-tips`
+
+Instead of creating 3 separate routes and files, use ONE dynamic route.
+
+---
+
+### **Example: Blog Post Route**
+
+```javascript
+// index.js
+app.get('/blog/:slug', (req, res) => {
+    // :slug is a URL parameter (can be anything)
+    let slug = req.params.slug;
+    
+    // In real app, fetch from database using slug
+    // For now, using dummy data
+    let blogPosts = {
+        'how-to-learn-javascript': {
+            title: 'How to Learn JavaScript',
+            content: 'JavaScript is a powerful language...',
+            author: 'John Doe',
+            date: '2024-01-15'
+        },
+        'best-programming-books': {
+            title: 'Best Programming Books',
+            content: 'Here are my top 10 books...',
+            author: 'Jane Smith',
+            date: '2024-02-01'
+        }
+    };
+    
+    let post = blogPosts[slug];
+    
+    if(post) {
+        res.render('blogpost', {
+            blogTitle: post.title,
+            blogContent: post.content,
+            blogAuthor: post.author,
+            blogDate: post.date
+        });
+    } else {
+        res.status(404).send('Blog post not found');
+    }
+});
+```
+
+```ejs
+<!-- views/blogpost.ejs -->
+<!doctype html>
+<html lang="en">
+<head>
+    <title><%= blogTitle %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+          rel="stylesheet">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    
+    <div class="container mt-5">
+        <article>
+            <h1><%= blogTitle %></h1>
+            <p class="text-muted">
+                By <%= blogAuthor %> | <%= blogDate %>
+            </p>
+            <hr>
+            <div class="content">
+                <%= blogContent %>
+            </div>
+        </article>
+    </div>
+    
+    <%- include('partials/footer') %>
+</body>
+</html>
+```
+
+**How it Works:**
+1. User visits: `/blog/how-to-learn-javascript`
+2. Express captures `slug = "how-to-learn-javascript"`
+3. Server finds matching blog post
+4. Renders `blogpost.ejs` with that post's data
+5. User sees the blog post page
+
+---
+
+### **Example: Product Page**
+
+```javascript
+app.get('/product/:id', (req, res) => {
+    let productId = req.params.id;
+    
+    // Simulating database fetch
+    let products = {
+        '1': { name: 'Laptop', price: 999, description: 'High-performance laptop' },
+        '2': { name: 'Phone', price: 699, description: 'Latest smartphone' }
+    };
+    
+    let product = products[productId];
+    
+    if(product) {
+        res.render('product', {
+            productName: product.name,
+            productPrice: product.price,
+            productDescription: product.description
+        });
+    } else {
+        res.status(404).send('Product not found');
+    }
+});
+```
+
+---
+
