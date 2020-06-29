@@ -1258,3 +1258,89 @@ app.get('/product/:id', (req, res) => {
 
 ---
 
+### **Multiple Parameters:**
+
+```javascript
+app.get('/user/:userId/post/:postId', (req, res) => {
+    let userId = req.params.userId;
+    let postId = req.params.postId;
+    
+    res.render('userpost', { userId, postId });
+});
+```
+
+**URL:** `/user/123/post/456`
+- `userId = "123"`
+- `postId = "456"`
+
+---
+
+## 11. Best Practices
+
+### **✅ DO:**
+
+1. **Use Descriptive Variable Names**
+```javascript
+// ✅ Good
+res.render('index', { userName, productList, isAuthenticated });
+
+// ❌ Bad
+res.render('index', { u, p, a });
+```
+
+2. **Keep Logic Minimal in Templates**
+```ejs
+<!-- ❌ Bad - Complex logic in template -->
+<% 
+let total = 0;
+items.forEach(item => {
+    total += item.price * item.quantity;
+});
+let tax = total * 0.1;
+let finalPrice = total + tax;
+%>
+<p>Total: $<%= finalPrice %></p>
+
+<!-- ✅ Good - Calculate in server -->
+<p>Total: $<%= finalPrice %></p>
+```
+
+```javascript
+// Server calculates everything
+app.get('/cart', (req, res) => {
+    let total = calculateTotal(items);
+    let tax = total * 0.1;
+    let finalPrice = total + tax;
+    
+    res.render('cart', { finalPrice });
+});
+```
+
+3. **Use Partials for Repeated Code**
+```ejs
+<!-- ✅ Good -->
+<%- include('partials/product-card', { product }) %>
+
+<!-- ❌ Bad - Copying same code everywhere -->
+```
+
+4. **Handle Missing Data Gracefully**
+```ejs
+<!-- ✅ Good -->
+<h1><%= userName || 'Guest' %></h1>
+
+<% if(products && products.length > 0) { %>
+    <!-- Show products -->
+<% } else { %>
+    <p>No products available</p>
+<% } %>
+```
+
+5. **Use Comments for Complex Logic**
+```ejs
+<% // Calculate user's tier based on points %>
+<% let tier = userPoints > 1000 ? 'Gold' : 'Silver'; %>
+```
+
+---
+
