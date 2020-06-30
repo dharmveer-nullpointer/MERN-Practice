@@ -1344,3 +1344,47 @@ app.get('/cart', (req, res) => {
 
 ---
 
+### **❌ DON'T:**
+
+1. **Don't Put Business Logic in Templates**
+```ejs
+<!-- ❌ Bad - Database queries in template -->
+<% let users = database.getUsers(); %>
+
+<!-- ✅ Good - Do this in server -->
+```
+
+2. **Don't Hardcode Values**
+```ejs
+<!-- ❌ Bad -->
+<title>Adidas Store</title>
+
+<!-- ✅ Good -->
+<title><%= siteName %></title>
+```
+
+3. **Don't Use <%- %> for User Input**
+```ejs
+<!-- ❌ DANGEROUS - XSS vulnerability -->
+<div><%- userComment %></div>
+
+<!-- ✅ SAFE -->
+<div><%= userComment %></div>
+```
+
+4. **Don't Create Deeply Nested Loops**
+```ejs
+<!-- ❌ Bad - Hard to read -->
+<% categories.forEach(cat => { %>
+    <% cat.products.forEach(prod => { %>
+        <% prod.reviews.forEach(review => { %>
+            <!-- Too deep! -->
+        <% }) %>
+    <% }) %>
+<% }) %>
+
+<!-- ✅ Good - Flatten data structure in server -->
+```
+
+---
+
