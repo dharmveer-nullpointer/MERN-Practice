@@ -1388,3 +1388,57 @@ app.get('/cart', (req, res) => {
 
 ---
 
+## 12. Common Errors and Solutions
+
+### **Error 1: "Cannot find module 'ejs'"**
+
+**Cause:** EJS not installed
+
+**Solution:**
+```bash
+npm install ejs
+```
+
+---
+
+### **Error 2: "Failed to lookup view 'index' in views directory"**
+
+**Cause:** Template file not in `views/` folder or wrong name
+
+**Solution:**
+- Make sure file is `views/index.ejs` (not `index.ejs` in root)
+- Check exact spelling (case-sensitive on Linux)
+- Restart server after creating new files
+
+---
+
+### **Error 3: "variableName is not defined"**
+
+**Cause:** Template uses a variable that wasn't passed from server
+
+```ejs
+<!-- template.ejs -->
+<h1><%= userName %></h1>
+```
+
+```javascript
+// ❌ Server didn't send userName
+app.get('/', (req, res) => {
+    res.render('template'); // Missing data!
+});
+
+// ✅ Fixed
+app.get('/', (req, res) => {
+    res.render('template', { userName: 'Alice' });
+});
+```
+
+**Alternative Solution (Default Values):**
+```ejs
+<h1><%= typeof userName !== 'undefined' ? userName : 'Guest' %></h1>
+<!-- OR -->
+<h1><%= userName || 'Guest' %></h1>
+```
+
+---
+
