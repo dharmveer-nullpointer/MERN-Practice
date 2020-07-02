@@ -1442,3 +1442,49 @@ app.get('/', (req, res) => {
 
 ---
 
+### **Error 4: "Unexpected token" in EJS**
+
+**Cause:** Syntax error in EJS tags
+
+```ejs
+<!-- ❌ Wrong -->
+<% if(isLoggedIn) %>
+    <p>Welcome</p>
+<% } %>
+
+<!-- ✅ Correct -->
+<% if(isLoggedIn) { %>
+    <p>Welcome</p>
+<% } %>
+```
+
+---
+
+### **Error 5: HTML Shows Literal `<%= userName %>`**
+
+**Cause:** File has `.html` extension instead of `.ejs`
+
+**Solution:**
+```bash
+# Rename file
+mv views/index.html views/index.ejs
+```
+
+---
+
+### **Error 6: "Cannot GET /route"**
+
+**Cause:** No route defined in server
+
+```javascript
+// ❌ Missing route
+app.listen(3000);
+
+// ✅ Add route
+app.get('/about', (req, res) => {
+    res.render('about');
+});
+```
+
+---
+
