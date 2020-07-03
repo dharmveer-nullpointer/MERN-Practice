@@ -1488,3 +1488,70 @@ app.get('/about', (req, res) => {
 
 ---
 
+## 📚 Complete Working Example
+
+### **Final Project Structure:**
+```
+my-ejs-project/
+│
+├── views/
+│   ├── partials/
+│   │   ├── navbar.ejs
+│   │   └── footer.ejs
+│   ├── index.ejs
+│   ├── about.ejs
+│   └── blogpost.ejs
+│
+├── index.js
+├── package.json
+└── package-lock.json
+```
+
+### **Complete index.js:**
+```javascript
+const express = require('express');
+const app = express();
+const port = 3000;
+
+app.set('view engine', 'ejs');
+
+// Homepage Route
+app.get('/', (req, res) => {
+    res.render('index', {
+        siteName: 'Adidas',
+        searchText: 'Search products...',
+        pageTitle: 'Home',
+        products: [
+            { id: 1, name: 'Sneakers', price: 120 },
+            { id: 2, name: 'T-Shirt', price: 35 },
+            { id: 3, name: 'Backpack', price: 80 }
+        ]
+    });
+});
+
+// About Page Route
+app.get('/about', (req, res) => {
+    res.render('about', {
+        siteName: 'Adidas',
+        searchText: 'Search products...',
+        pageTitle: 'About Us'
+    });
+});
+
+// Dynamic Blog Route
+app.get('/blog/:slug', (req, res) => {
+    res.render('blogpost', {
+        siteName: 'Adidas',
+        searchText: 'Search products...',
+        blogTitle: 'Adidas: Why and When?',
+        blogContent: 'It\'s a very good brand with rich history...',
+        blogAuthor: 'Harry',
+        blogDate: '2024-01-15'
+    });
+});
+
+app.listen(port, () => {
+    console.log(`Server running at http://localhost:${port}`);
+});
+```
+
