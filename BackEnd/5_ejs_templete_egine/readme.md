@@ -1555,3 +1555,95 @@ app.listen(port, () => {
 });
 ```
 
+### **views/index.ejs:**
+```ejs
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> | <%= siteName %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+          rel="stylesheet">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    
+    <div class="container mt-5">
+        <h1>Welcome to <%= siteName %></h1>
+        
+        <h2 class="mt-4">Featured Products</h2>
+        <div class="row">
+            <% products.forEach(product => { %>
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title"><%= product.name %></h5>
+                            <p class="card-text">$<%= product.price %></p>
+                            <a href="/product/<%= product.id %>" class="btn btn-primary">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+    
+    <%- include('partials/footer') %>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+```
+
+---
+
+## 🎯 Quick Reference Cheat Sheet
+
+| Task | Code |
+|------|------|
+| Install EJS | `npm install ejs` |
+| Set view engine | `app.set('view engine', 'ejs')` |
+| Render template | `res.render('filename', { data })` |
+| Output variable | `<%= variableName %>` |
+| Run JavaScript | `<% code %>` |
+| Include partial | `<%- include('partials/name') %>` |
+| Loop array | `<% arr.forEach(item => { %>...<% }) %>` |
+| If statement | `<% if(condition) { %>...<% } %>` |
+| Access URL param | `req.params.paramName` |
+
+---
+
+## 🎓 Practice Exercises
+
+1. **Exercise 1:** Create a website with navbar, footer, and 3 pages (home, about, contact)
+2. **Exercise 2:** Build a product listing page that loops through 10 products
+3. **Exercise 3:** Create a blog with dynamic routes (`/blog/:slug`)
+4. **Exercise 4:** Make a user dashboard showing different content for admin vs regular users
+5. **Exercise 5:** Build a todo list that renders tasks from an array
+
+---
+
+## 📖 Summary
+
+**What You Learned:**
+- ✅ EJS allows dynamic HTML generation
+- ✅ Templates live in `views/` folder
+- ✅ Three main EJS tags: `<%= %>`, `<% %>`, `<%- %>`
+- ✅ Pass data using `res.render('file', { data })`
+- ✅ Partials make code reusable
+- ✅ Loops and conditionals work in templates
+- ✅ Dynamic routes use `:paramName` syntax
+
+**Why EJS Matters:**
+- Scales to thousands of pages with one template
+- Separates data from presentation
+- Makes websites maintainable
+- Industry-standard for Node.js templating
+
+---
+
+**Happy Coding! 🚀**
+
+*Last Updated: February 2024*
