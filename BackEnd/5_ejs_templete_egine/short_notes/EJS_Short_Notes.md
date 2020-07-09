@@ -152,3 +152,103 @@ res.render('shop', { products });
 
 ---
 
+## Common Errors & Fixes
+
+| Error | Fix |
+|-------|-----|
+| "Cannot find module 'ejs'" | `npm install ejs` |
+| "Failed to lookup view" | File must be in `views/` folder |
+| "variable is not defined" | Pass it in `res.render()` |
+| HTML shows `<%= code %>` | Change `.html` to `.ejs` |
+
+---
+
+## Complete Mini Example
+
+**index.js:**
+```javascript
+const express = require('express');
+const app = express();
+
+app.set('view engine', 'ejs');
+
+app.get('/', (req, res) => {
+    res.render('index', {
+        siteName: 'MyStore',
+        products: ['Laptop', 'Phone', 'Tablet']
+    });
+});
+
+app.listen(3000);
+```
+
+**views/index.ejs:**
+```ejs
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= siteName %></title>
+</head>
+<body>
+    <h1>Welcome to <%= siteName %></h1>
+    
+    <ul>
+        <% products.forEach(product => { %>
+            <li><%= product %></li>
+        <% }) %>
+    </ul>
+</body>
+</html>
+```
+
+---
+
+## Cheat Sheet
+
+```ejs
+<!-- Output -->
+<%= variable %>
+
+<!-- Loop -->
+<% array.forEach(item => { %>
+    <%= item %>
+<% }) %>
+
+<!-- Conditional -->
+<% if(condition) { %>
+    ...
+<% } else { %>
+    ...
+<% } %>
+
+<!-- Include Partial -->
+<%- include('partials/header') %>
+
+<!-- Access Object -->
+<%= user.name %>
+
+<!-- Access Array -->
+<%= colors[0] %>
+
+<!-- Default Value -->
+<%= value || 'default' %>
+```
+
+---
+
+## Why Use EJS?
+
+✅ **One template** → Thousands of pages  
+✅ **Dynamic data** from databases/APIs  
+✅ **Reusable components** (navbar, footer)  
+✅ **Easy maintenance** - update once, applies everywhere  
+✅ **Simple syntax** - just HTML + JavaScript  
+
+---
+
+**Remember:** 
+- `<%= %>` = Print value
+- `<% %>` = Run code
+- `<%- %>` = Include partial
+
+**Happy Coding! 🚀**
