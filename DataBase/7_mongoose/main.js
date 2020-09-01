@@ -17,3 +17,11 @@ app.get('/', async(req, res)=>{
     await todo.save()
     res.send("hello")
 })
+app.get('/todos', async (req, res) => {
+    const todos = await Todo.find()
+    res.json(todos)
+})
+
+app.listen(port, ()=>{
+    console.log(`app is listening at port ${port}`)
+})
