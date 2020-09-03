@@ -53,3 +53,26 @@ const todo = new Todo({
 })
 ```
 
+### 2. **Automatic Validation**
+- Checks data types before saving
+- Validates required fields
+- Supports custom validators
+- Prevents database corruption
+
+### 3. **Type Casting**
+Automatically converts compatible types:
+```javascript
+title: 1           →  "1"        (Number to String)
+isDone: "yes"      →  true       (String to Boolean)
+age: "25"          →  25         (String to Number)
+```
+
+### 4. **Built-in Features**
+- Default values
+- Required fields
+- Unique constraints
+- Timestamps (createdAt, updatedAt)
+- Middleware/Hooks
+- Query helpers
+- Virtual properties
+
