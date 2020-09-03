@@ -232,3 +232,29 @@ const TodoSchema = new mongoose.Schema({
 export const Todo = mongoose.model('Todo', TodoSchema);
 ```
 
+### Common Schema Types
+| Type | Example | Description |
+|------|---------|-------------|
+| `String` | `"Hello"` | Text data |
+| `Number` | `42`, `3.14` | Integers or decimals |
+| `Boolean` | `true`, `false` | True/False values |
+| `Date` | `new Date()` | Date and time |
+| `Array` | `[1, 2, 3]` | Arrays of any type |
+| `ObjectId` | `mongoose.Types.ObjectId` | Reference to other documents |
+| `Mixed` | `{ any: 'data' }` | Any data type |
+| `Buffer` | Binary data | For files/images |
+
+### Schema Options
+```javascript
+const schema = new mongoose.Schema({
+    // fields...
+}, {
+    timestamps: true,        // Adds createdAt, updatedAt
+    collection: 'my_todos',  // Custom collection name
+    strict: true,            // Ignore fields not in schema
+    versionKey: false        // Removes __v field
+});
+```
+
+---
+
