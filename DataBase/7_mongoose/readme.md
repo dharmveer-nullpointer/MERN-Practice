@@ -877,3 +877,57 @@ console.log(todo.createdBy.name);  // Access user data
 
 ---
 
+## 🚨 Error Handling
+
+### Basic Error Handling
+```javascript
+app.get('/create', async (req, res) => {
+    try {
+        const todo = new Todo({ title: "Test" });
+        await todo.save();
+        res.json({ message: "Success", todo });
+    } catch (error) {
+        res.status(500).json({ 
+            message: "Error creating todo",
+            error: error.message 
+        });
+    }
+});
+```
+
+### Validation Error Handling
+```javascript
+app.get('/create', async (req, res) => {
+    try {
+        const todo = new Todo({ 
+            title: "AB",  // Too short (min: 3)
+            priority: "urgent"  // Not in enum
+        });
+        await todo.save();
+        res.json({ message: "Success" });
+    } catch (error) {
+        if (error.name === 'ValidationError') {
+            // Extract validation errors
+            const errors = {};
+            for (let field in error.errors) {
+                errors[field] = error.errors[field].message;
+            }
+            return res.status(400).json({ 
+                message: "Validation failed",
+                errors 
+            });
+        }
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// Response:
+{
+    "message": "Validation failed",
+    "errors": {
+        "title": "Title must be at least 3 characters long",
+        "priority": "priority is not a valid enum value"
+    }
+}
+```
+
