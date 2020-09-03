@@ -617,3 +617,32 @@ const todo = new Todo({
 }
 ```
 
+### Type Casting Rules
+
+| Original → Target | Result | Example |
+|-------------------|--------|---------|
+| Number → String | ✅ Converts | `1` → `"1"` |
+| String → Number | ✅ If valid | `"25"` → `25` |
+| String → Number | ❌ If invalid | `"abc"` → Error |
+| Any → Boolean | ✅ Truthy/Falsy | `"hello"` → `true`, `""` → `false` |
+| String → Date | ✅ If valid | `"2024-01-01"` → Date object |
+
+### Testing Type Casting
+
+```javascript
+// This will SUCCEED (type casting works)
+app.get('/test-casting', async (req, res) => {
+    try {
+        const todo = new Todo({
+            title: 123,              // → "123"
+            isDone: "yes",           // → true
+            days: "30"               // → 30
+        });
+        await todo.save();
+        res.json({ message: "Saved!", todo });
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+```
+
