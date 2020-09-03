@@ -781,3 +781,41 @@ const TodoSchema = new mongoose.Schema({
 });
 ```
 
+### Pattern 3: Virtual Properties
+```javascript
+const UserSchema = new mongoose.Schema({
+    firstName: String,
+    lastName: String
+});
+
+// Create virtual property (not saved in DB)
+UserSchema.virtual('fullName').get(function() {
+    return `${this.firstName} ${this.lastName}`;
+});
+
+// Usage
+const user = await User.findOne();
+console.log(user.fullName);  // "John Doe"
+```
+
+### Pattern 4: Middleware/Hooks
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: String,
+    slug: String
+});
+
+// Pre-save hook (runs before saving)
+TodoSchema.pre('save', function(next) {
+    // Create slug from title
+    this.slug = this.title.toLowerCase().replace(/\s+/g, '-');
+    next();
+});
+
+// Post-save hook (runs after saving)
+TodoSchema.post('save', function(doc, next) {
+    console.log(`Todo ${doc.title} has been saved!`);
+    next();
+});
+```
+
