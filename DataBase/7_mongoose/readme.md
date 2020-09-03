@@ -646,3 +646,27 @@ app.get('/test-casting', async (req, res) => {
 });
 ```
 
+### When Type Casting FAILS
+
+```javascript
+// This will FAIL (cannot convert)
+app.get('/test-fail', async (req, res) => {
+    try {
+        const todo = new Todo({
+            title: "Valid Title",
+            isDone: false,
+            days: "not-a-number"     // ❌ Cannot convert to Number
+        });
+        await todo.save();
+        res.send("Saved");
+    } catch (error) {
+        res.status(400).json({ 
+            message: "Validation failed!",
+            error: error.message 
+        });
+    }
+});
+
+// Error: Cast to Number failed for value "not-a-number"
+```
+
