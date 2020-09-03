@@ -441,3 +441,97 @@ app.get('/todos/search', async (req, res) => {
 
 ---
 
+### UPDATE - Modifying Documents
+
+#### Update One Document
+```javascript
+app.get('/update/:title', async (req, res) => {
+    try {
+        const result = await Todo.updateOne(
+            { title: req.params.title },      // Filter: Find this
+            { isDone: true }                   // Update: Change to this
+        );
+        
+        res.json({ 
+            message: "Updated", 
+            matchedCount: result.matchedCount,
+            modifiedCount: result.modifiedCount
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Update Multiple Documents
+```javascript
+app.get('/update/mark-all-done', async (req, res) => {
+    try {
+        const result = await Todo.updateMany(
+            { isDone: false },          // Update all incomplete todos
+            { isDone: true }            // Mark them as done
+        );
+        
+        res.json({ 
+            message: "All todos marked as done",
+            modifiedCount: result.modifiedCount
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Find and Update (Returns Updated Document)
+```javascript
+app.get('/update-and-return/:id', async (req, res) => {
+    try {
+        const todo = await Todo.findByIdAndUpdate(
+            req.params.id,
+            { isDone: true },
+            { new: true }  // Return updated document (not old one)
+        );
+        
+        if (!todo) {
+            return res.status(404).json({ message: "Todo not found" });
+        }
+        
+        res.json(todo);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Advanced Updates
+```javascript
+app.get('/increment-days/:id', async (req, res) => {
+    try {
+        const todo = await Todo.findByIdAndUpdate(
+            req.params.id,
+            { 
+                $inc: { days: 1 },              // Increment days by 1
+                $push: { tags: 'important' },   // Add to array
+                $set: { isDone: false }         // Set value
+            },
+            { new: true }
+        );
+        
+        res.json(todo);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+**Update Operators:**
+| Operator | Action | Example |
+|----------|--------|---------|
+| `$set` | Set value | `{ $set: { title: "New" } }` |
+| `$inc` | Increment | `{ $inc: { count: 1 } }` |
+| `$push` | Add to array | `{ $push: { tags: 'new' } }` |
+| `$pull` | Remove from array | `{ $pull: { tags: 'old' } }` |
+| `$unset` | Remove field | `{ $unset: { desc: "" } }` |
+
+---
+
