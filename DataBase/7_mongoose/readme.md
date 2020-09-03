@@ -954,3 +954,30 @@ app.get('/todo/:id', async (req, res) => {
 });
 ```
 
+### Duplicate Key Error
+```javascript
+const UserSchema = new mongoose.Schema({
+    email: {
+        type: String,
+        unique: true  // Email must be unique
+    }
+});
+
+app.post('/register', async (req, res) => {
+    try {
+        const user = await User.create({ email: req.body.email });
+        res.json({ message: "User created", user });
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(400).json({ 
+                message: "Email already exists",
+                field: Object.keys(error.keyPattern)[0]
+            });
+        }
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+---
+
