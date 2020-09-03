@@ -931,3 +931,26 @@ app.get('/create', async (req, res) => {
 }
 ```
 
+### Cast Error Handling
+```javascript
+app.get('/todo/:id', async (req, res) => {
+    try {
+        const todo = await Todo.findById(req.params.id);
+        
+        if (!todo) {
+            return res.status(404).json({ message: "Todo not found" });
+        }
+        
+        res.json(todo);
+    } catch (error) {
+        if (error.name === 'CastError') {
+            return res.status(400).json({ 
+                message: "Invalid ID format",
+                error: error.message 
+            });
+        }
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
