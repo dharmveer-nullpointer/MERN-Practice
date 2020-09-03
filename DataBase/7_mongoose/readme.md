@@ -258,3 +258,35 @@ const schema = new mongoose.Schema({
 
 ---
 
+## 🎨 Models
+
+### Creating a Model
+```javascript
+// Syntax: mongoose.model(ModelName, Schema)
+export const Todo = mongoose.model('Todo', TodoSchema);
+```
+
+### Model Naming Convention
+```javascript
+mongoose.model('Todo', schema)      →  Collection: 'todos'
+mongoose.model('User', schema)      →  Collection: 'users'
+mongoose.model('Category', schema)  →  Collection: 'categories'
+```
+
+### Using Models
+```javascript
+import { Todo } from "./models/Todo.js";
+
+// Create instance
+const todo = new Todo({ title: "Buy groceries" });
+
+// Save to database
+await todo.save();
+
+// Query database
+const allTodos = await Todo.find();
+const oneTodo = await Todo.findOne({ title: "Buy groceries" });
+```
+
+---
+
