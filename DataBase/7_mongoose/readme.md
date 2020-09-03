@@ -670,3 +670,74 @@ app.get('/test-fail', async (req, res) => {
 // Error: Cast to Number failed for value "not-a-number"
 ```
 
+### Making Validation Strict
+
+#### Option 1: Required Fields
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: {
+        type: String,
+        required: true  // Must be provided
+    },
+    isDone: {
+        type: Boolean,
+        required: true  // Must be provided
+    }
+});
+
+// This will FAIL
+const todo = new Todo({ title: "Only Title" });
+// Error: isDone is required
+```
+
+#### Option 2: Custom Validators
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: {
+        type: String,
+        validate: {
+            validator: function(v) {
+                return v.length >= 3;  // Minimum 3 characters
+            },
+            message: 'Title must be at least 3 characters long'
+        }
+    }
+});
+
+// This will FAIL
+const todo = new Todo({ title: "Hi" });
+// Error: Title must be at least 3 characters long
+```
+
+#### Option 3: Enum (Allowed Values)
+```javascript
+const TodoSchema = new mongoose.Schema({
+    priority: {
+        type: String,
+        enum: ['low', 'medium', 'high'],  // Only these values
+        required: true
+    }
+});
+
+// This will FAIL
+const todo = new Todo({ priority: "urgent" });
+// Error: priority is not a valid enum value
+```
+
+#### Option 4: Min/Max Values
+```javascript
+const TodoSchema = new mongoose.Schema({
+    days: {
+        type: Number,
+        min: [1, 'Days must be at least 1'],
+        max: [365, 'Days cannot exceed 365']
+    }
+});
+
+// This will FAIL
+const todo = new Todo({ days: 500 });
+// Error: Days cannot exceed 365
+```
+
+---
+
