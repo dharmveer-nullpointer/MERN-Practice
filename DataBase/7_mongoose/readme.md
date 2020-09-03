@@ -346,3 +346,98 @@ app.get('/create-many', async (req, res) => {
 
 ---
 
+### READ - Fetching Documents
+
+#### Find All
+```javascript
+app.get('/todos', async (req, res) => {
+    try {
+        const todos = await Todo.find();
+        res.json(todos);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Find with Conditions
+```javascript
+app.get('/todos/incomplete', async (req, res) => {
+    try {
+        // Find todos where isDone is false
+        const todos = await Todo.find({ isDone: false });
+        res.json(todos);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Find One
+```javascript
+app.get('/todos/:title', async (req, res) => {
+    try {
+        // Find first matching document
+        const todo = await Todo.findOne({ title: req.params.title });
+        
+        if (!todo) {
+            return res.status(404).json({ message: "Todo not found" });
+        }
+        
+        res.json(todo);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Find by ID
+```javascript
+app.get('/todos/id/:id', async (req, res) => {
+    try {
+        const todo = await Todo.findById(req.params.id);
+        
+        if (!todo) {
+            return res.status(404).json({ message: "Todo not found" });
+        }
+        
+        res.json(todo);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Advanced Queries
+```javascript
+app.get('/todos/search', async (req, res) => {
+    try {
+        const todos = await Todo.find({
+            isDone: false,                    // Where isDone is false
+            days: { $gt: 5, $lt: 30 }        // Where days > 5 AND days < 30
+        })
+        .sort({ createdAt: -1 })             // Sort by newest first
+        .limit(10)                            // Limit to 10 results
+        .select('title desc isDone')          // Only return these fields
+        .exec();
+        
+        res.json(todos);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+**Query Operators:**
+| Operator | Meaning | Example |
+|----------|---------|---------|
+| `$gt` | Greater than | `{ age: { $gt: 18 } }` |
+| `$gte` | Greater than or equal | `{ age: { $gte: 18 } }` |
+| `$lt` | Less than | `{ age: { $lt: 65 } }` |
+| `$lte` | Less than or equal | `{ age: { $lte: 65 } }` |
+| `$ne` | Not equal | `{ status: { $ne: 'deleted' } }` |
+| `$in` | In array | `{ role: { $in: ['admin', 'user'] } }` |
+| `$nin` | Not in array | `{ role: { $nin: ['guest'] } }` |
+
+---
+
