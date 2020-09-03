@@ -137,3 +137,33 @@ mongodb://[host]:[port]/[database_name]
 
 ---
 
+## 📖 Core Concepts
+
+### 1. **Schema**
+A blueprint that defines the structure of documents:
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: String,
+    desc: String,
+    isDone: Boolean,
+    days: Number
+});
+```
+
+### 2. **Model**
+A compiled version of the schema - your interface to the database:
+```javascript
+const Todo = mongoose.model('Todo', TodoSchema);
+```
+- Model name: `'Todo'` (singular, capitalized)
+- Collection name: `'todos'` (plural, lowercase) - **auto-generated**
+
+### 3. **Document**
+An instance of a Model - represents one record:
+```javascript
+const todo = new Todo({ title: "Learn Mongoose" });
+await todo.save(); // Saves this document to database
+```
+
+---
+
