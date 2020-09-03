@@ -819,3 +819,61 @@ TodoSchema.post('save', function(doc, next) {
 });
 ```
 
+### Pattern 5: Instance Methods
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: String,
+    isDone: Boolean
+});
+
+// Add custom method to all documents
+TodoSchema.methods.markComplete = function() {
+    this.isDone = true;
+    return this.save();
+};
+
+// Usage
+const todo = await Todo.findOne();
+await todo.markComplete();  // Custom method
+```
+
+### Pattern 6: Static Methods
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: String,
+    isDone: Boolean
+});
+
+// Add custom method to the Model
+TodoSchema.statics.findIncomplete = function() {
+    return this.find({ isDone: false });
+};
+
+// Usage
+const incompleteTodos = await Todo.findIncomplete();  // Custom static method
+```
+
+### Pattern 7: References (Relationships)
+```javascript
+// User Schema
+const UserSchema = new mongoose.Schema({
+    name: String,
+    email: String
+});
+
+// Todo Schema with reference
+const TodoSchema = new mongoose.Schema({
+    title: String,
+    createdBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'  // Reference to User model
+    }
+});
+
+// Usage - Populate reference
+const todo = await Todo.findOne().populate('createdBy');
+console.log(todo.createdBy.name);  // Access user data
+```
+
+---
+
