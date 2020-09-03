@@ -76,3 +76,64 @@ age: "25"          →  25         (String to Number)
 - Query helpers
 - Virtual properties
 
+### 5. **Boilerplate Reduction**
+Simplifies complex MongoDB operations:
+```javascript
+// MongoDB Driver (Complex)
+const result = await db.collection('todos')
+    .find({ isDone: false })
+    .sort({ createdAt: -1 })
+    .limit(10)
+    .toArray()
+
+// Mongoose (Simple)
+const todos = await Todo.find({ isDone: false })
+    .sort('-createdAt')
+    .limit(10)
+```
+
+---
+
+## 🔧 Installation & Setup
+
+### Step 1: Install Dependencies
+```bash
+npm install mongoose express
+```
+
+### Step 2: Project Structure
+```
+project/
+│
+├── models/
+│   └── Todo.js          # Schema definitions
+│
+├── main.js              # Main application file
+├── package.json
+└── README.md
+```
+
+### Step 3: Connect to MongoDB
+```javascript
+import mongoose from "mongoose";
+
+// Connect to local MongoDB
+const conn = await mongoose.connect("mongodb://localhost:27017/todo");
+
+// Or with options
+const conn = await mongoose.connect("mongodb://localhost:27017/todo", {
+    useNewUrlParser: true,
+    useUnifiedTopology: true
+});
+```
+
+**Connection String Format:**
+```
+mongodb://[host]:[port]/[database_name]
+```
+- **host**: `localhost` (local) or remote server IP
+- **port**: `27017` (default MongoDB port)
+- **database_name**: Your database name (auto-created if doesn't exist)
+
+---
+
