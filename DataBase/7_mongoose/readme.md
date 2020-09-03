@@ -290,3 +290,59 @@ const oneTodo = await Todo.findOne({ title: "Buy groceries" });
 
 ---
 
+## 🔄 CRUD Operations
+
+### CREATE - Adding Documents
+
+#### Method 1: Using `new` + `save()`
+```javascript
+app.get('/create', async (req, res) => {
+    try {
+        const todo = new Todo({
+            title: "Learn Mongoose",
+            desc: "Complete the tutorial",
+            isDone: false,
+            days: 7
+        });
+        await todo.save();
+        res.json({ message: "Todo created!", todo });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Method 2: Using `create()`
+```javascript
+app.get('/create-direct', async (req, res) => {
+    try {
+        const todo = await Todo.create({
+            title: "Learn Mongoose",
+            desc: "Complete the tutorial",
+            isDone: false
+        });
+        res.json({ message: "Todo created!", todo });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Method 3: Insert Multiple
+```javascript
+app.get('/create-many', async (req, res) => {
+    try {
+        const todos = await Todo.insertMany([
+            { title: "Task 1", desc: "First task", isDone: false },
+            { title: "Task 2", desc: "Second task", isDone: true },
+            { title: "Task 3", desc: "Third task", isDone: false }
+        ]);
+        res.json({ message: "Todos created!", count: todos.length });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+---
+
