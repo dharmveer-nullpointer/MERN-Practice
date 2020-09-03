@@ -535,3 +535,56 @@ app.get('/increment-days/:id', async (req, res) => {
 
 ---
 
+### DELETE - Removing Documents
+
+#### Delete One
+```javascript
+app.get('/delete/:title', async (req, res) => {
+    try {
+        const result = await Todo.deleteOne({ title: req.params.title });
+        
+        res.json({ 
+            message: "Deleted",
+            deletedCount: result.deletedCount
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Delete Many
+```javascript
+app.get('/delete/completed', async (req, res) => {
+    try {
+        const result = await Todo.deleteMany({ isDone: true });
+        
+        res.json({ 
+            message: "All completed todos deleted",
+            deletedCount: result.deletedCount
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+#### Find and Delete (Returns Deleted Document)
+```javascript
+app.get('/delete-and-return/:id', async (req, res) => {
+    try {
+        const todo = await Todo.findByIdAndDelete(req.params.id);
+        
+        if (!todo) {
+            return res.status(404).json({ message: "Todo not found" });
+        }
+        
+        res.json({ message: "Deleted", todo });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+---
+
