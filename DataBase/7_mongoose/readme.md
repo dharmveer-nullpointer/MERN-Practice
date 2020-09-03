@@ -588,3 +588,32 @@ app.get('/delete-and-return/:id', async (req, res) => {
 
 ---
 
+## ⚖️ Type Casting vs Validation
+
+### What is Type Casting?
+
+Type casting is Mongoose's automatic conversion of compatible data types.
+
+```javascript
+// Your Schema
+const TodoSchema = new mongoose.Schema({
+    title: String,
+    isDone: Boolean,
+    days: Number
+});
+
+// You provide
+const todo = new Todo({
+    title: 1,           // Number
+    isDone: "harry",    // String
+    days: "25"          // String
+});
+
+// Mongoose converts to
+{
+    title: "1",         // Converted to String
+    isDone: true,       // "harry" is truthy → true
+    days: 25            // Converted to Number
+}
+```
+
