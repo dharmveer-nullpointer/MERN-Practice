@@ -741,3 +741,43 @@ const todo = new Todo({ days: 500 });
 
 ---
 
+## 🎯 Common Patterns
+
+### Pattern 1: Timestamps
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: String,
+    desc: String
+}, {
+    timestamps: true  // Adds createdAt and updatedAt
+});
+
+// Result in database:
+{
+    title: "My Todo",
+    desc: "Description",
+    createdAt: "2024-02-13T10:30:00.000Z",
+    updatedAt: "2024-02-13T10:30:00.000Z"
+}
+```
+
+### Pattern 2: Default Values
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: {
+        type: String,
+        default: "Untitled Todo"
+    },
+    isDone: {
+        type: Boolean,
+        default: false
+    },
+    createdBy: {
+        type: String,
+        default: function() {
+            return `user_${Date.now()}`;  // Dynamic default
+        }
+    }
+});
+```
+
