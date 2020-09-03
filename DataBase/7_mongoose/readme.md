@@ -167,3 +167,68 @@ await todo.save(); // Saves this document to database
 
 ---
 
+## 🏗️ Schema Definition
+
+### Basic Schema
+```javascript
+import mongoose from "mongoose";
+
+const TodoSchema = new mongoose.Schema({
+    title: String,      // Simple type definition
+    desc: String,
+    isDone: Boolean,
+    days: Number
+});
+```
+
+### Advanced Schema with Options
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: {
+        type: String,
+        required: true,              // Must be provided
+        default: "Untitled",         // Default value if not provided
+        trim: true,                  // Removes whitespace
+        lowercase: true,             // Converts to lowercase
+        maxlength: 100,              // Maximum length
+        minlength: 3                 // Minimum length
+    },
+    desc: {
+        type: String,
+        required: [true, 'Description is required'],  // Custom error message
+        maxlength: 500
+    },
+    isDone: {
+        type: Boolean,
+        default: false
+    },
+    priority: {
+        type: String,
+        enum: ['low', 'medium', 'high'],  // Only these values allowed
+        default: 'medium'
+    },
+    tags: {
+        type: [String],              // Array of strings
+        default: []
+    },
+    dueDate: {
+        type: Date,
+        validate: {
+            validator: function(v) {
+                return v > new Date();  // Must be future date
+            },
+            message: 'Due date must be in the future'
+        }
+    },
+    createdBy: {
+        type: mongoose.Schema.Types.ObjectId,  // Reference to another collection
+        ref: 'User',
+        required: true
+    }
+}, {
+    timestamps: true  // Adds createdAt and updatedAt automatically
+});
+
+export const Todo = mongoose.model('Todo', TodoSchema);
+```
+
