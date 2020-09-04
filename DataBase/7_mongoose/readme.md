@@ -981,3 +981,45 @@ app.post('/register', async (req, res) => {
 
 ---
 
+## ✅ Best Practices
+
+### 1. Always Use Try-Catch
+```javascript
+// ❌ BAD - No error handling
+app.get('/todos', async (req, res) => {
+    const todos = await Todo.find();
+    res.json(todos);
+});
+
+// ✅ GOOD - Proper error handling
+app.get('/todos', async (req, res) => {
+    try {
+        const todos = await Todo.find();
+        res.json(todos);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
+### 2. Use Async/Await Consistently
+```javascript
+// ❌ BAD - Mixing callbacks and promises
+app.get('/todo', (req, res) => {
+    Todo.findOne({}, function(err, todo) {
+        if (err) return res.status(500).send(err);
+        res.json(todo);
+    });
+});
+
+// ✅ GOOD - Clean async/await
+app.get('/todo', async (req, res) => {
+    try {
+        const todo = await Todo.findOne({});
+        res.json(todo);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
