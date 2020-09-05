@@ -1023,3 +1023,23 @@ app.get('/todo', async (req, res) => {
 });
 ```
 
+### 3. Validate User Input
+```javascript
+// ✅ GOOD - Validate before creating
+app.post('/create', async (req, res) => {
+    try {
+        // Check if required fields exist
+        if (!req.body.title || !req.body.desc) {
+            return res.status(400).json({ 
+                message: "Title and description are required" 
+            });
+        }
+        
+        const todo = await Todo.create(req.body);
+        res.json({ message: "Created", todo });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
