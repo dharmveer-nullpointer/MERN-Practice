@@ -1043,3 +1043,37 @@ app.post('/create', async (req, res) => {
 });
 ```
 
+### 4. Use Meaningful Schema Constraints
+```javascript
+// ✅ GOOD - Clear constraints
+const UserSchema = new mongoose.Schema({
+    email: {
+        type: String,
+        required: [true, 'Email is required'],
+        unique: true,
+        lowercase: true,
+        trim: true,
+        match: [/^\S+@\S+\.\S+$/, 'Please enter a valid email']
+    },
+    age: {
+        type: Number,
+        min: [13, 'Must be at least 13 years old'],
+        max: [120, 'Invalid age']
+    }
+});
+```
+
+### 5. Keep Schemas in Separate Files
+```javascript
+// ✅ GOOD - Organized structure
+// models/Todo.js
+export const Todo = mongoose.model('Todo', TodoSchema);
+
+// models/User.js
+export const User = mongoose.model('User', UserSchema);
+
+// main.js
+import { Todo } from './models/Todo.js';
+import { User } from './models/User.js';
+```
+
