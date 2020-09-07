@@ -1077,3 +1077,29 @@ import { Todo } from './models/Todo.js';
 import { User } from './models/User.js';
 ```
 
+### 6. Use Environment Variables
+```javascript
+// ✅ GOOD - Configurable connection
+import dotenv from 'dotenv';
+dotenv.config();
+
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/todo';
+await mongoose.connect(MONGO_URI);
+```
+
+### 7. Handle Connection Errors
+```javascript
+// ✅ GOOD - Monitor connection
+mongoose.connect('mongodb://localhost:27017/todo')
+    .then(() => console.log('✅ Connected to MongoDB'))
+    .catch(err => console.error('❌ Connection error:', err));
+
+mongoose.connection.on('error', err => {
+    console.error('MongoDB error:', err);
+});
+
+mongoose.connection.on('disconnected', () => {
+    console.log('MongoDB disconnected');
+});
+```
+
