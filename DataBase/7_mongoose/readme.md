@@ -1103,3 +1103,48 @@ mongoose.connection.on('disconnected', () => {
 });
 ```
 
+### 8. Use Indexes for Performance
+```javascript
+const TodoSchema = new mongoose.Schema({
+    title: {
+        type: String,
+        index: true  // Creates index for faster queries
+    },
+    email: {
+        type: String,
+        unique: true  // Automatically creates unique index
+    }
+});
+
+// Compound index
+TodoSchema.index({ createdBy: 1, isDone: 1 });
+```
+
+### 9. Limit Query Results
+```javascript
+// ✅ GOOD - Prevent overload
+app.get('/todos', async (req, res) => {
+    try {
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+        const skip = (page - 1) * limit;
+        
+        const todos = await Todo.find()
+            .limit(limit)
+            .skip(skip)
+            .sort('-createdAt');
+            
+        const total = await Todo.countDocuments();
+        
+        res.json({
+            todos,
+            currentPage: page,
+            totalPages: Math.ceil(total / limit),
+            total
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+
