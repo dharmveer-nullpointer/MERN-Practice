@@ -1148,3 +1148,49 @@ app.get('/todos', async (req, res) => {
 });
 ```
 
+### 10. Use Lean for Read-Only Queries
+```javascript
+// Regular query (returns Mongoose document)
+const todos = await Todo.find({});  // Slower, more memory
+
+// Lean query (returns plain JavaScript object)
+const todos = await Todo.find({}).lean();  // Faster, less memory
+
+// Use lean() when you only need to read data, not modify it
+```
+
+---
+
+## 🎓 Summary
+
+### Key Takeaways
+
+1. **Mongoose = Structure + Safety**
+   - Adds schema to schema-less MongoDB
+   - Validates data before saving
+   - Prevents database corruption
+
+2. **Type Casting is Powerful but Can Hide Bugs**
+   - Mongoose converts compatible types automatically
+   - Use validation to enforce strict rules
+   - Test edge cases thoroughly
+
+3. **Always Handle Errors**
+   - Use try-catch blocks
+   - Return meaningful error messages
+   - Don't let your app crash
+
+4. **CRUD Operations are Simple**
+   - Create: `new Model()` + `save()` or `create()`
+   - Read: `find()`, `findOne()`, `findById()`
+   - Update: `updateOne()`, `updateMany()`, `findByIdAndUpdate()`
+   - Delete: `deleteOne()`, `deleteMany()`, `findByIdAndDelete()`
+
+5. **Schema Design Matters**
+   - Define clear constraints
+   - Use appropriate data types
+   - Add validation rules
+   - Think about relationships
+
+---
+
