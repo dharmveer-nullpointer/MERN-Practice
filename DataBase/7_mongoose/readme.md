@@ -1194,3 +1194,31 @@ const todos = await Todo.find({}).lean();  // Faster, less memory
 
 ---
 
+## 🔗 Quick Reference
+
+### Common Mongoose Methods
+```javascript
+// CREATE
+await Model.create({ data })
+const doc = new Model({ data }); await doc.save()
+await Model.insertMany([{ data1 }, { data2 }])
+
+// READ
+await Model.find({ conditions })
+await Model.findOne({ conditions })
+await Model.findById(id)
+await Model.countDocuments({ conditions })
+
+// UPDATE
+await Model.updateOne({ filter }, { update })
+await Model.updateMany({ filter }, { update })
+await Model.findByIdAndUpdate(id, { update }, { new: true })
+await Model.findOneAndUpdate({ filter }, { update }, { new: true })
+
+// DELETE
+await Model.deleteOne({ filter })
+await Model.deleteMany({ filter })
+await Model.findByIdAndDelete(id)
+await Model.findOneAndDelete({ filter })
+```
+
