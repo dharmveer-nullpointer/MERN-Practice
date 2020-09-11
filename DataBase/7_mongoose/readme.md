@@ -1222,3 +1222,57 @@ await Model.findByIdAndDelete(id)
 await Model.findOneAndDelete({ filter })
 ```
 
+### Schema Type Shortcuts
+```javascript
+const schema = new mongoose.Schema({
+    name: String,                    // type: String
+    age: Number,                     // type: Number
+    isActive: Boolean,               // type: Boolean
+    createdAt: Date,                 // type: Date
+    tags: [String],                  // array of strings
+    meta: {                          // nested object
+        likes: Number,
+        views: Number
+    }
+});
+```
+
+---
+
+## 📚 Next Steps
+
+1. **Learn About:**
+   - Mongoose middleware (pre/post hooks)
+   - Population (working with references)
+   - Aggregation pipeline
+   - Transactions
+   - Mongoose plugins
+
+2. **Practice Projects:**
+   - Build a complete Todo API with user authentication
+   - Create a blog with posts, comments, and users
+   - Build an e-commerce product catalog
+   - Create a social media app with followers/following
+
+3. **Advanced Topics:**
+   - Query optimization
+   - Indexing strategies
+   - Schema design patterns
+   - Testing with Mongoose
+   - Deployment considerations
+
+---
+
+## 📖 Resources
+
+- **Official Docs:** https://mongoosejs.com/docs/
+- **MongoDB Docs:** https://www.mongodb.com/docs/
+- **NPM Package:** https://www.npmjs.com/package/mongoose
+- **Tutorial Video:** https://youtu.be/wgwo5hbY7SY
+
+---
+
+**Happy Coding! 🚀**
+
+*Last Updated: February 2024*
+*Tutorial: CodeWithHarry - Sigma Web Development Course #96*
