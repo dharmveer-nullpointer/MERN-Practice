@@ -78,3 +78,31 @@ Write once, use everywhere
 ### 4. **Better Performance (Virtual DOM)**
 React only updates what changed, not the entire page
 
+### 5. **Large Ecosystem**
+- Tons of libraries and tools
+- Huge community support
+- React Native (mobile apps)
+- Next.js (full-stack framework)
+
+### 6. **Declarative Code**
+Easier to read and maintain
+```jsx
+// You describe WHAT the UI should look like
+{isLoggedIn ? <Dashboard /> : <Login />}
+```
+
+---
+
+## Core Concepts
+
+### The React Mental Model
+1. **UI = f(state)** - Your UI is a function of your state
+2. **Data flows down** - Parent → Child (via props)
+3. **Events flow up** - Child → Parent (via callback functions)
+
+---
+
+## Components
+
+Components are the building blocks of React apps. Think of them as custom HTML elements.
+
