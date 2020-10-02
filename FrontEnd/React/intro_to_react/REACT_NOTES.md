@@ -49,3 +49,32 @@ const [count, setCount] = useState(0);
 
 ---
 
+## Why Use React?
+
+### 1. **Component-Based Architecture**
+Break your UI into small, reusable pieces (like LEGO blocks)
+```jsx
+<App>
+  <Navbar />
+  <MainContent />
+  <Footer />
+</App>
+```
+
+### 2. **Automatic UI Updates (Reactive)**
+Change data → UI updates automatically
+```jsx
+setState(newValue) // React handles the rest!
+```
+
+### 3. **Reusability**
+Write once, use everywhere
+```jsx
+<Button text="Login" />
+<Button text="Sign Up" />
+<Button text="Submit" />
+```
+
+### 4. **Better Performance (Virtual DOM)**
+React only updates what changed, not the entire page
+
