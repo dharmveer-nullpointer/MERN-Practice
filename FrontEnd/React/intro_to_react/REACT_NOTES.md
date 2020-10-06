@@ -176,3 +176,45 @@ const AlsoCorrect = () => {
 
 ---
 
+## Props
+
+**Props** (Properties) are how you pass data from parent to child components. Think of them like function arguments.
+
+### Basic Props
+```jsx
+// Parent Component
+const App = () => {
+  return <Navbar logoText="My Website" color="blue" />
+}
+
+// Child Component
+const Navbar = (props) => {
+  return (
+    <div style={{ color: props.color }}>
+      <h1>{props.logoText}</h1>
+    </div>
+  )
+}
+```
+
+### Props with Destructuring (Recommended)
+```jsx
+const Navbar = ({ logoText, color, links }) => {
+  return (
+    <div style={{ color }}>
+      <h1>{logoText}</h1>
+      <ul>
+        {links.map(link => <li key={link}>{link}</li>)}
+      </ul>
+    </div>
+  )
+}
+
+// Usage
+<Navbar 
+  logoText="My Site" 
+  color="red" 
+  links={['Home', 'About', 'Contact']} 
+/>
+```
+
