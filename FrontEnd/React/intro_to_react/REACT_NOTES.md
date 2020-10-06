@@ -106,3 +106,73 @@ Easier to read and maintain
 
 Components are the building blocks of React apps. Think of them as custom HTML elements.
 
+### Types of Components
+
+#### 1. Functional Components (Modern Way)
+```jsx
+const Welcome = () => {
+  return <h1>Hello, World!</h1>
+}
+
+export default Welcome
+```
+
+#### 2. Functional Components with Props
+```jsx
+const Greeting = (props) => {
+  return <h1>Hello, {props.name}!</h1>
+}
+
+// Usage
+<Greeting name="Dhami" />
+```
+
+#### 3. Component with Destructuring (Cleaner)
+```jsx
+const Greeting = ({ name, age }) => {
+  return (
+    <div>
+      <h1>Hello, {name}!</h1>
+      <p>You are {age} years old</p>
+    </div>
+  )
+}
+```
+
+### Component Rules
+- ✅ Component names MUST start with a capital letter
+- ✅ Must return JSX (or null)
+- ✅ Can only return ONE parent element
+
+```jsx
+// ❌ Wrong - Multiple parents
+const Wrong = () => {
+  return (
+    <h1>Title</h1>
+    <p>Paragraph</p>
+  )
+}
+
+// ✅ Correct - Single parent
+const Correct = () => {
+  return (
+    <div>
+      <h1>Title</h1>
+      <p>Paragraph</p>
+    </div>
+  )
+}
+
+// ✅ Also Correct - React Fragment
+const AlsoCorrect = () => {
+  return (
+    <>
+      <h1>Title</h1>
+      <p>Paragraph</p>
+    </>
+  )
+}
+```
+
+---
+
