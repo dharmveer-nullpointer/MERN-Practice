@@ -218,3 +218,40 @@ const Navbar = ({ logoText, color, links }) => {
 />
 ```
 
+### Default Props
+```jsx
+const Button = ({ text = "Click Me", color = "blue" }) => {
+  return <button style={{ backgroundColor: color }}>{text}</button>
+}
+
+// If no props passed, uses defaults
+<Button /> // Shows "Click Me" with blue background
+```
+
+### Props are Read-Only
+```jsx
+// ❌ NEVER do this
+const Navbar = (props) => {
+  props.logoText = "New Text" // ERROR! Props are immutable
+}
+```
+
+### Passing Functions as Props
+```jsx
+// Parent
+const App = () => {
+  const handleClick = () => {
+    alert('Button clicked!')
+  }
+  
+  return <Button onClick={handleClick} />
+}
+
+// Child
+const Button = ({ onClick }) => {
+  return <button onClick={onClick}>Click Me</button>
+}
+```
+
+---
+
