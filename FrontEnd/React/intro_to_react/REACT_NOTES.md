@@ -255,3 +255,35 @@ const Button = ({ onClick }) => {
 
 ---
 
+## State
+
+**State** is data that can change over time. When state changes, React re-renders the component.
+
+### State vs Props
+| State | Props |
+|-------|-------|
+| Mutable (can change) | Immutable (cannot change) |
+| Managed within component | Passed from parent |
+| Use `useState` hook | Received as function parameter |
+
+### Using useState Hook
+```jsx
+import { useState } from 'react'
+
+const Counter = () => {
+  // Declare state
+  const [count, setCount] = useState(0)
+  //     ↑         ↑            ↑
+  //   value   setter    initial value
+  
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>+</button>
+      <button onClick={() => setCount(count - 1)}>-</button>
+      <button onClick={() => setCount(0)}>Reset</button>
+    </div>
+  )
+}
+```
+
