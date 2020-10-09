@@ -287,3 +287,32 @@ const Counter = () => {
 }
 ```
 
+### Multiple State Variables
+```jsx
+const Form = () => {
+  const [name, setName] = useState('')
+  const [age, setAge] = useState(0)
+  const [email, setEmail] = useState('')
+  
+  return (
+    <form>
+      <input 
+        value={name} 
+        onChange={(e) => setName(e.target.value)} 
+        placeholder="Name"
+      />
+      <input 
+        value={age} 
+        onChange={(e) => setAge(e.target.value)} 
+        placeholder="Age"
+      />
+      <input 
+        value={email} 
+        onChange={(e) => setEmail(e.target.value)} 
+        placeholder="Email"
+      />
+    </form>
+  )
+}
+```
+
