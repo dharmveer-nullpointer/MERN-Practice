@@ -316,3 +316,49 @@ const Form = () => {
 }
 ```
 
+### State with Objects
+```jsx
+const Profile = () => {
+  const [user, setUser] = useState({
+    name: 'Dhami',
+    age: 25,
+    email: 'dhami@example.com'
+  })
+  
+  const updateName = (newName) => {
+    setUser({
+      ...user,        // Spread existing properties
+      name: newName   // Update only name
+    })
+  }
+  
+  return <div>{user.name}</div>
+}
+```
+
+### State with Arrays
+```jsx
+const TodoList = () => {
+  const [todos, setTodos] = useState(['Learn React', 'Build Project'])
+  
+  const addTodo = (newTodo) => {
+    setTodos([...todos, newTodo]) // Add to end
+  }
+  
+  const removeTodo = (index) => {
+    setTodos(todos.filter((_, i) => i !== index))
+  }
+  
+  return (
+    <ul>
+      {todos.map((todo, index) => (
+        <li key={index}>
+          {todo}
+          <button onClick={() => removeTodo(index)}>Delete</button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+```
+
