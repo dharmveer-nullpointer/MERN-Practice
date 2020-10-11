@@ -362,3 +362,38 @@ const TodoList = () => {
 }
 ```
 
+### Important State Rules
+1. **Never mutate state directly**
+```jsx
+// ❌ Wrong
+count = count + 1
+
+// ✅ Correct
+setCount(count + 1)
+```
+
+2. **State updates are asynchronous**
+```jsx
+setCount(count + 1)
+console.log(count) // Still shows old value!
+```
+
+3. **Use functional updates when new state depends on old state**
+```jsx
+// ❌ Can cause bugs
+setCount(count + 1)
+
+// ✅ Better
+setCount(prevCount => prevCount + 1)
+```
+
+---
+
+## Hooks
+
+Hooks are special functions that let you "hook into" React features.
+
+### Rules of Hooks
+1. ✅ Only call hooks at the **top level** (not inside loops, conditions, or nested functions)
+2. ✅ Only call hooks in **React functional components** or **custom hooks**
+
