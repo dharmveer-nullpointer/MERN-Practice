@@ -397,3 +397,59 @@ Hooks are special functions that let you "hook into" React features.
 1. ✅ Only call hooks at the **top level** (not inside loops, conditions, or nested functions)
 2. ✅ Only call hooks in **React functional components** or **custom hooks**
 
+### Common Hooks
+
+#### 1. useState - Manage State
+```jsx
+const [value, setValue] = useState(initialValue)
+```
+
+#### 2. useEffect - Side Effects
+Run code after render (API calls, timers, subscriptions)
+```jsx
+import { useEffect } from 'react'
+
+const App = () => {
+  const [data, setData] = useState(null)
+  
+  // Runs after every render
+  useEffect(() => {
+    console.log('Component rendered')
+  })
+  
+  // Runs only once (on mount)
+  useEffect(() => {
+    fetchData()
+  }, []) // Empty dependency array
+  
+  // Runs when 'count' changes
+  useEffect(() => {
+    console.log('Count changed!')
+  }, [count]) // Dependency array
+  
+  return <div>{data}</div>
+}
+```
+
+#### 3. useRef - Access DOM Elements
+```jsx
+import { useRef } from 'react'
+
+const InputFocus = () => {
+  const inputRef = useRef(null)
+  
+  const focusInput = () => {
+    inputRef.current.focus()
+  }
+  
+  return (
+    <>
+      <input ref={inputRef} />
+      <button onClick={focusInput}>Focus Input</button>
+    </>
+  )
+}
+```
+
+---
+
