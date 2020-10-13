@@ -453,3 +453,94 @@ const InputFocus = () => {
 
 ---
 
+## JSX
+
+**JSX** (JavaScript XML) is a syntax extension that looks like HTML but is actually JavaScript.
+
+### JSX Rules
+
+#### 1. All tags must close
+```jsx
+// ❌ Wrong
+<input type="text">
+<img src="logo.png">
+
+// ✅ Correct
+<input type="text" />
+<img src="logo.png" />
+```
+
+#### 2. Use className instead of class
+```jsx
+// ❌ Wrong
+<div class="container"></div>
+
+// ✅ Correct
+<div className="container"></div>
+```
+
+#### 3. Use camelCase for attributes
+```jsx
+// ❌ Wrong
+<button onclick={handleClick}>Click</button>
+
+// ✅ Correct
+<button onClick={handleClick}>Click</button>
+```
+
+#### 4. JavaScript expressions in curly braces
+```jsx
+const name = 'Dhami'
+const age = 25
+
+<div>
+  <h1>Hello, {name}!</h1>
+  <p>You are {age} years old</p>
+  <p>Next year you'll be {age + 1}</p>
+</div>
+```
+
+#### 5. Conditional Rendering
+```jsx
+// Ternary operator
+{isLoggedIn ? <Dashboard /> : <Login />}
+
+// Logical AND
+{isLoggedIn && <Dashboard />}
+
+// If-else with variable
+let content
+if (isLoggedIn) {
+  content = <Dashboard />
+} else {
+  content = <Login />
+}
+
+return <div>{content}</div>
+```
+
+#### 6. Lists and Keys
+```jsx
+const fruits = ['Apple', 'Banana', 'Orange']
+
+<ul>
+  {fruits.map((fruit, index) => (
+    <li key={index}>{fruit}</li>
+  ))}
+</ul>
+
+// Better: Use unique IDs as keys
+const todos = [
+  { id: 1, text: 'Learn React' },
+  { id: 2, text: 'Build Project' }
+]
+
+<ul>
+  {todos.map(todo => (
+    <li key={todo.id}>{todo.text}</li>
+  ))}
+</ul>
+```
+
+---
+
