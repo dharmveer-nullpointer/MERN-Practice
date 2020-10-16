@@ -544,3 +544,49 @@ const todos = [
 
 ---
 
+## Virtual DOM
+
+### What is the DOM?
+**DOM** (Document Object Model) is a tree structure representing your webpage.
+
+### The Problem with Real DOM
+Updating the real DOM is **slow** because:
+1. Browser has to recalculate styles
+2. Browser has to repaint the screen
+3. Updating entire elements is expensive
+
+### How Virtual DOM Works
+
+1. **Initial Render**: React creates a Virtual DOM (lightweight copy)
+2. **State Changes**: React creates a NEW Virtual DOM
+3. **Diffing**: React compares old vs new Virtual DOM
+4. **Reconciliation**: React updates ONLY what changed in the real DOM
+
+```
+State Changes
+     ↓
+New Virtual DOM created
+     ↓
+Compare with old Virtual DOM (Diffing)
+     ↓
+Calculate minimum changes needed
+     ↓
+Update only changed parts in Real DOM
+```
+
+### Example
+```jsx
+// State changes from 5 to 6
+const [count, setCount] = useState(5)
+
+<div>
+  <h1>Counter App</h1>
+  <p>Count: {count}</p>  {/* Only this line changes */}
+  <button>Click</button>
+</div>
+
+// React only updates the <p> tag, not the entire <div>
+```
+
+---
+
