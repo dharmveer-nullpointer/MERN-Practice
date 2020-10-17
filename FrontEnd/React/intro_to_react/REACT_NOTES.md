@@ -590,3 +590,24 @@ const [count, setCount] = useState(5)
 
 ---
 
+## Project Structure
+
+### Basic React App Structure
+```
+my-app/
+├── node_modules/        # Dependencies (don't touch)
+├── public/
+│   ├── index.html      # Main HTML file
+│   └── favicon.ico     # Website icon
+├── src/
+│   ├── components/     # Reusable components
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   └── Button.jsx
+│   ├── App.jsx         # Main app component
+│   ├── App.css         # Styles
+│   └── index.js        # Entry point
+├── package.json        # Project dependencies
+└── README.md
+```
+
