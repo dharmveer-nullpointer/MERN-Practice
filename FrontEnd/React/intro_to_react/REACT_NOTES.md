@@ -611,3 +611,43 @@ my-app/
 └── README.md
 ```
 
+### Component File Naming
+```
+// ✅ Good naming
+Navbar.jsx
+UserProfile.jsx
+TodoList.jsx
+
+// ❌ Bad naming
+navbar.jsx
+userprofile.jsx
+todo-list.jsx
+```
+
+---
+
+## Best Practices
+
+### 1. Component Organization
+```jsx
+// ✅ One component per file
+// Navbar.jsx
+const Navbar = () => { /* ... */ }
+export default Navbar
+
+// ❌ Multiple components in one file (avoid)
+```
+
+### 2. Destructure Props
+```jsx
+// ✅ Clean
+const User = ({ name, age, email }) => {
+  return <div>{name}</div>
+}
+
+// ❌ Verbose
+const User = (props) => {
+  return <div>{props.name}</div>
+}
+```
+
