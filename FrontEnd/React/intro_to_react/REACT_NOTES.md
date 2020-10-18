@@ -651,3 +651,52 @@ const User = (props) => {
 }
 ```
 
+### 3. Use Fragments to Avoid Extra Divs
+```jsx
+// ✅ No extra DOM node
+const App = () => {
+  return (
+    <>
+      <Header />
+      <Main />
+    </>
+  )
+}
+
+// ❌ Unnecessary div
+const App = () => {
+  return (
+    <div>
+      <Header />
+      <Main />
+    </div>
+  )
+}
+```
+
+### 4. Keep Components Small
+```jsx
+// ✅ Good - Single responsibility
+const LoginButton = ({ onClick }) => {
+  return <button onClick={onClick}>Login</button>
+}
+
+// ❌ Too big - Does too much
+const Navbar = () => {
+  // 200 lines of code...
+}
+```
+
+### 5. Use Meaningful Names
+```jsx
+// ✅ Clear purpose
+const isLoggedIn = true
+const handleSubmit = () => {}
+const userData = {}
+
+// ❌ Unclear
+const flag = true
+const func = () => {}
+const data = {}
+```
+
