@@ -700,3 +700,42 @@ const func = () => {}
 const data = {}
 ```
 
+### 6. Avoid Inline Functions in JSX (for performance)
+```jsx
+// ❌ Creates new function on every render
+<button onClick={() => console.log('clicked')}>Click</button>
+
+// ✅ Define once
+const handleClick = () => console.log('clicked')
+<button onClick={handleClick}>Click</button>
+```
+
+---
+
+## Common Patterns
+
+### 1. Conditional Styling
+```jsx
+const Button = ({ isPrimary }) => {
+  return (
+    <button 
+      className={isPrimary ? 'btn-primary' : 'btn-secondary'}
+    >
+      Click Me
+    </button>
+  )
+}
+
+// Dynamic styles
+const Box = ({ isActive }) => {
+  return (
+    <div style={{
+      backgroundColor: isActive ? 'green' : 'gray',
+      padding: '20px'
+    }}>
+      Content
+    </div>
+  )
+}
+```
+
