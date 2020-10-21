@@ -797,3 +797,46 @@ const DataFetcher = () => {
 }
 ```
 
+### 4. Lifting State Up (Child to Parent Communication)
+```jsx
+// Parent
+const App = () => {
+  const [searchTerm, setSearchTerm] = useState('')
+  
+  return (
+    <>
+      <SearchBar onSearch={setSearchTerm} />
+      <Results searchTerm={searchTerm} />
+    </>
+  )
+}
+
+// Child
+const SearchBar = ({ onSearch }) => {
+  return (
+    <input 
+      onChange={(e) => onSearch(e.target.value)}
+      placeholder="Search..."
+    />
+  )
+}
+```
+
+---
+
+## Quick Reference
+
+### Creating a React App
+```bash
+# Using Vite (recommended - faster)
+npm create vite@latest my-app -- --template react
+cd my-app
+npm install
+npm run dev
+
+# Using Create React App (older method)
+npx create-react-app my-app
+cd my-app
+npm start
+```
+
