@@ -840,3 +840,41 @@ cd my-app
 npm start
 ```
 
+### Essential Commands
+```bash
+npm install          # Install dependencies
+npm run dev          # Start development server (Vite)
+npm start            # Start development server (CRA)
+npm run build        # Build for production
+```
+
+### Import/Export Syntax
+```jsx
+// Named export
+export const Button = () => {}
+import { Button } from './Button'
+
+// Default export
+export default Button
+import Button from './Button'
+
+// Import CSS
+import './App.css'
+
+// Import image
+import logo from './logo.png'
+```
+
+---
+
+## Common Mistakes to Avoid
+
+1. ❌ Modifying state directly
+2. ❌ Forgetting keys in lists
+3. ❌ Not using functional updates for state
+4. ❌ Infinite loops in useEffect
+5. ❌ Using wrong attribute names (class vs className)
+6. ❌ Not closing self-closing tags
+
+---
+
