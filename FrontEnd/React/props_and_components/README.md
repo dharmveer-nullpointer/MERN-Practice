@@ -35,3 +35,29 @@ npm install
 npm run dev
 ```
 
+### Folder Structure After Setup
+
+```
+my-app/
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Navbar.css
+│   │   ├── Card.jsx
+│   │   ├── Card.css
+│   │   └── Footer.jsx
+│   ├── App.jsx       ← Main entry point
+│   └── main.jsx
+├── index.html
+└── package.json
+```
+
+---
+
+## 2. Understanding Components
+
+### What is a Component?
+- A **component** is just a **JavaScript function** that returns JSX
+- They are the building blocks of every React app
+- Each component handles one specific piece of the UI (e.g., Navbar, Card, Footer)
+
