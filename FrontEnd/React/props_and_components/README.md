@@ -61,3 +61,47 @@ my-app/
 - They are the building blocks of every React app
 - Each component handles one specific piece of the UI (e.g., Navbar, Card, Footer)
 
+### Rules for Components
+- Function name must start with a **Capital Letter** (e.g., `Card`, not `card`)
+- Must return **JSX**
+- Must be **exported** so other files can use it
+
+### Example — Navbar Component
+
+```jsx
+import React from 'react'
+import "./Navbar.css"
+
+const Navbar = () => {
+  return (
+    <div>
+      <nav>
+        <ul>
+          <li>Home</li>
+          <li>About</li>
+          <li>Contact</li>
+        </ul>
+      </nav>
+    </div>
+  )
+}
+
+export default Navbar
+```
+
+### Using a Component in App.jsx
+
+```jsx
+import Navbar from "./components/Navbar"
+
+function App() {
+  return (
+    <>
+      <Navbar />   {/* Use like a custom HTML tag */}
+    </>
+  )
+}
+```
+
+---
+
