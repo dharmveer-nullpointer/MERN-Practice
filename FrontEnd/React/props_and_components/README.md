@@ -105,3 +105,71 @@ function App() {
 
 ---
 
+## 3. JSX — JavaScript XML
+
+### What is JSX?
+- JSX lets you write **HTML-like syntax inside JavaScript**
+- It is NOT real HTML — it compiles to `React.createElement()` calls behind the scenes
+- Files using JSX should have the `.jsx` extension
+
+### ⚠️ JSX Rules (Very Important!)
+
+#### Rule 1 — Single Root Element
+Every component must return only **one top-level element**. Use an empty Fragment `<>...</>` to wrap multiple elements.
+
+```jsx
+// ❌ WRONG — two siblings at the top level
+return (
+  <Navbar />
+  <div>Content</div>
+)
+
+// ✅ CORRECT — wrapped in a Fragment
+return (
+  <>
+    <Navbar />
+    <div>Content</div>
+  </>
+)
+```
+
+#### Rule 2 — Self-Closing Tags
+All tags must be properly closed.
+
+```jsx
+// ❌ WRONG
+<img>
+<input>
+<br>
+
+// ✅ CORRECT
+<img />
+<input />
+<br />
+```
+
+#### Rule 3 — `className` not `class`
+`class` is a reserved word in JavaScript (used for ES6 classes), so JSX uses `className`.
+
+```jsx
+// ❌ WRONG
+<div class="card">
+
+// ✅ CORRECT
+<div className="card">
+```
+
+#### Rule 4 — Curly Braces `{}` for JavaScript
+To run any JavaScript expression inside JSX, wrap it in `{}`.
+
+```jsx
+const name = "Harry"
+
+return <h1>Hello, {name}!</h1>          // Variables
+return <p>{2 + 2}</p>                   // Math
+return <p>{props.description}</p>       // Props
+return <img width={333} />              // Numbers (not strings)
+```
+
+---
+
