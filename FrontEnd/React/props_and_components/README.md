@@ -173,3 +173,55 @@ return <img width={333} />              // Numbers (not strings)
 
 ---
 
+## 4. Props — Passing Data
+
+### What are Props?
+- **Props (Properties)** allow you to pass data **from a parent to a child component**
+- They make components **reusable** — same component, different data
+- Props are **read-only** — a child cannot modify props it receives
+
+### How Props Work — 3 Steps
+
+#### Step 1 — Pass props from the Parent (`App.jsx`)
+
+```jsx
+<Card title="card 1" description="card 1 desc" />
+<Card title="card 2" description="card 2 desc" />
+<Card title="card 3" description="card 3 desc" />
+<Card title="card 4" description="card 4 desc" />
+```
+
+Here, `title` and `description` are the props you are passing.
+
+#### Step 2 — Receive props in the Child (`Card.jsx`)
+
+```jsx
+const Card = (props) => {
+  return (
+    <div className='card'>
+      <h1>{props.title}</h1>
+      <p>{props.description}</p>
+    </div>
+  )
+}
+```
+
+Behind the scenes, `props` is just a JavaScript object:
+
+```js
+// What React passes to Card when you write:
+// <Card title="card 1" description="card 1 desc" />
+
+props = {
+  title: "card 1",
+  description: "card 1 desc"
+}
+```
+
+#### Step 3 — Access with `props.propertyName`
+
+```jsx
+props.title        // "card 1"
+props.description  // "card 1 desc"
+```
+
