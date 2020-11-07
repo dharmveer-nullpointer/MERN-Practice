@@ -225,3 +225,51 @@ props.title        // "card 1"
 props.description  // "card 1 desc"
 ```
 
+### Full Card Component Example
+
+```jsx
+import React from 'react'
+import "./Card.css"
+
+const Card = (props) => {
+  return (
+    <div className='card' style={{ overflow: "hidden" }}>
+      <img
+        src="https://cdn.shopify.com/..."
+        alt=""
+        width={333}
+        style={{ border: "2px solid black" }}
+      />
+      <h1>{props.title}</h1>
+      <p>{props.description}</p>
+    </div>
+  )
+}
+
+export default Card
+```
+
+---
+
+## 5. Styling in React
+
+### Method 1 — External CSS File (Recommended)
+Create a `.css` file for each component and import it.
+
+```jsx
+// In Card.jsx
+import "./Card.css"
+
+// Then use className as normal
+<div className="card">
+```
+
+```css
+/* In Card.css */
+.card {
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 8px;
+}
+```
+
