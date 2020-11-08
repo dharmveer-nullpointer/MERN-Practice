@@ -273,3 +273,26 @@ import "./Card.css"
 }
 ```
 
+### Method 2 — Inline Styles
+Pass styles as a **JavaScript object** directly in JSX.
+
+```jsx
+// Double curly braces: outer {} = JSX expression, inner {} = JS object
+<div style={{ overflow: "hidden", backgroundColor: "lightblue" }}>
+
+<img style={{ border: "2px solid black" }} />
+```
+
+### ⚠️ Inline Style Rules
+- Properties are written in **camelCase** (not kebab-case like CSS)
+- Values are **strings** (or numbers for unitless values like `width`)
+
+| CSS Property     | JSX Inline Style     |
+|------------------|----------------------|
+| `background-color` | `backgroundColor`  |
+| `font-size`        | `fontSize`         |
+| `border-radius`    | `borderRadius`     |
+| `padding-top`      | `paddingTop`       |
+
+---
+
