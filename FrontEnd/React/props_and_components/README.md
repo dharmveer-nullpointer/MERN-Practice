@@ -323,3 +323,50 @@ function App() {
 export default App
 ```
 
+### Data Flow Diagram
+
+```
+App.jsx (Parent)
+│
+├──  <Navbar />          → No props (static content)
+│
+├──  <Card title="card 1" description="card 1 desc" />
+├──  <Card title="card 2" description="card 2 desc" />   → Same component,
+├──  <Card title="card 3" description="card 3 desc" />      different props
+├──  <Card title="card 4" description="card 4 desc" />
+│
+└──  <Footer />          → No props (static content)
+```
+
+### Workflow to Build a New Component
+
+```
+1. Create the file      →  Card.jsx
+2. Write the JSX        →  Define the UI structure
+3. Accept props         →  const Card = (props) => { ... }
+4. Use props in JSX     →  {props.title}
+5. Export it            →  export default Card
+6. Import in App.jsx    →  import Card from "./components/Card"
+7. Use with data        →  <Card title="..." description="..." />
+```
+
+---
+
+## 7. Quick Cheat Sheet
+
+| Concept | Key Point |
+|---|---|
+| **Vite setup** | `npm create vite@latest` → `npm install` → `npm run dev` |
+| **Component** | A function that returns JSX, name must start with Capital |
+| **JSX root** | Must have ONE root element — use `<>...</>` Fragment |
+| **Self-close** | All tags must close: `<img />`, `<br />`, `<input />` |
+| **CSS class** | Use `className`, not `class` |
+| **JS in JSX** | Wrap in curly braces: `{expression}` |
+| **Props** | Pass: `<Card title="x" />` — Receive: `props.title` |
+| **Inline style** | `style={{ backgroundColor: "red" }}` (camelCase!) |
+| **Export** | `export default ComponentName` at bottom of file |
+| **Import** | `import Card from "./components/Card"` |
+
+---
+
+> 💡 **Revision Tip:** The core idea of React is — build small reusable components, pass data via props, and compose everything together in `App.jsx`.
