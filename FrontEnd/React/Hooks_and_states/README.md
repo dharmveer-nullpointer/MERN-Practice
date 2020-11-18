@@ -45,3 +45,25 @@ This uses **array destructuring** — `useState` returns a pair `[value, setter]
 
 ---
 
+## ❓ Why Not Just Use a Regular Variable?
+
+This is the core "aha!" moment.
+
+```js
+// ❌ Regular variable — React doesn't know this changed
+let count = 0;
+count = count + 1; // UI never updates
+
+// ✅ State variable — React knows, and re-renders the UI
+const [count, setCount] = useState(0);
+setCount(count + 1); // UI updates automatically
+```
+
+| | Regular Variable (`let`) | React State (`useState`) |
+|---|---|---|
+| Updates in memory | ✅ Yes | ✅ Yes |
+| Triggers re-render | ❌ No | ✅ Yes |
+| UI updates | ❌ Manual only | ✅ Automatic |
+
+---
+
