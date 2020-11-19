@@ -67,3 +67,74 @@ setCount(count + 1); // UI updates automatically
 
 ---
 
+## 🔄 How React Re-rendering Works
+
+1. You call `setCount(newValue)`
+2. React is **notified** of the change
+3. React **re-renders** the component — recalculates the JSX
+4. React updates **only the changed parts** of the DOM (no full page reload)
+
+> **YouTube analogy from the video:** You can browse comments while a video plays because React only updates the part of the UI that changed — not the whole page.
+
+---
+
+## 💻 The Code from the Tutorial
+
+```jsx
+import { useState } from 'react'
+import './App.css'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <>
+      <div>the value of count is {count}</div>
+      <button onClick={() => { setCount(count + 1) }}>
+        update count
+      </button>
+    </>
+  )
+}
+
+export default App
+```
+
+### What's happening line by line:
+
+- `import { useState } from 'react'` — import the hook from React
+- `const [count, setCount] = useState(0)` — create a state variable starting at `0`
+- `{count}` — display the current value inside JSX (curly braces = JS expression)
+- `onClick={() => { setCount(count + 1) }}` — when the button is clicked, update state by adding 1
+- React detects the state change → re-renders → displays the new count
+
+---
+
+## 🛠️ Vite (Build Tool Used)
+
+The tutorial uses **Vite** instead of the older `create-react-app`.
+
+| | Vite | create-react-app |
+|---|---|---|
+| Speed | ⚡ Much faster | 🐢 Slower |
+| Modern tooling | ✅ Yes | ❌ Outdated |
+
+---
+
+## 🧠 Declarative UI — The React Philosophy
+
+React is **declarative**: you describe *what* the UI should look like based on state.
+
+> "When `count` is 3, show `the value of count is 3`"
+
+React handles *how* to update the browser DOM efficiently. You never manually touch the DOM like in vanilla JS (`document.getElementById(...).innerText = ...`).
+
+---
+
+## 📌 Quick Summary
+
+- **Hooks** = functions that give functional components React superpowers
+- **`useState`** = hook for managing data that changes over time
+- **Setter function** (`setCount`) = the only correct way to update state
+- **Re-render** = React automatically re-runs your component and updates the UI when state changes
+- **No page reload** = React surgically updates only what changed in the DOM
