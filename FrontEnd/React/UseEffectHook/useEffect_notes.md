@@ -66,3 +66,48 @@ useEffect(() => {
 
 ---
 
+### Case 3 — Array with Values `[count]` → Runs when VALUE changes
+
+```jsx
+const [count, setCount] = useState(0)
+const [color, setColor] = useState(0)
+
+useEffect(() => {
+  alert("Count changed!")
+  setColor(color + 1)   // also update color when count changes
+}, [count]) // only watches count
+```
+
+- Fires after first render AND whenever `count` changes
+- If `color` changes → effect does NOT run (not in the array)
+- Best for: **search filters, reactions to state changes**
+
+---
+
+## 🧹 Cleanup Function
+
+```jsx
+useEffect(() => {
+  alert("Navbar mounted! Timer started.")
+
+  const timer = setInterval(() => {
+    console.log("tick")
+  }, 1000)
+
+  return () => {
+    alert("Navbar removed! Timer stopped.")
+    clearInterval(timer) // stops the timer
+  }
+}, []) // runs once, cleans up on unmount
+```
+
+- The `return () => {}` part is the **cleanup**
+- Runs when the component is **removed from the UI (unmounted)**
+- Without cleanup → timer keeps running even after component disappears = **memory leak** ❌
+
+**When does cleanup run?**
+1. When the component unmounts (removed from screen)
+2. Before the effect runs again (for effects with dependencies)
+
+---
+
