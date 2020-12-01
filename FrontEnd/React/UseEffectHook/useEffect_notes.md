@@ -111,3 +111,54 @@ useEffect(() => {
 
 ---
 
+## 🏠 Your App.jsx Code Explained
+
+```jsx
+const [count, setCount] = useState(0)
+const [color, setColor] = useState(0)
+
+useEffect(() => {
+  alert("Count was changed")
+  setColor(color + 1)
+}, [count])
+```
+
+**Flow:**
+1. Click button → `count` increases
+2. `count` is in dependency array → effect fires
+3. Alert shows → `color` also increments
+4. `color` changes → but `color` is NOT in the array → no extra effect
+
+---
+
+## 🧭 Your Navbar.jsx Code Explained
+
+```jsx
+// Case 1 - every render
+useEffect(() => {
+  alert("I run on every render")
+})
+
+// Case 2 - only once on mount
+useEffect(() => {
+  alert("Welcome! First render only")
+}, [])
+
+// Case 3 - when color prop changes
+useEffect(() => {
+  alert("Color changed to: " + color)
+}, [color])
+
+// Cleanup example
+useEffect(() => {
+  alert("First render of Navbar")
+  return () => {
+    alert("Navbar was removed from screen")
+  }
+}, [])
+```
+
+You can have **multiple useEffect hooks** in one component — React runs them all in order.
+
+---
+
