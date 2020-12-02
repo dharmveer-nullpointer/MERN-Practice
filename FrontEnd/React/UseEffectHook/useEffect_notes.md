@@ -162,3 +162,30 @@ You can have **multiple useEffect hooks** in one component — React runs them a
 
 ---
 
+## ⚠️ Common Mistake — Stale Closure
+
+```jsx
+// ❌ Bug — color is used but not listed as dependency
+useEffect(() => {
+  document.title = "Color is " + color
+}, [count]) // color might be stale/outdated!
+
+// ✅ Correct — list everything you use inside the effect
+useEffect(() => {
+  document.title = "Color is " + color
+}, [color])
+```
+
+**Rule:** Every variable from the component that you use inside `useEffect` should be in the dependency array.
+
+---
+
+## 🔁 Why Alert Fires Twice in Development
+
+- `<React.StrictMode>` in `main.jsx` intentionally mounts components **twice** in development
+- Purpose: helps you catch bugs in effects that aren't properly cleaned up
+- **This only happens in development** — production builds behave normally
+- Fix: don't remove StrictMode, just write proper cleanup functions
+
+---
+
