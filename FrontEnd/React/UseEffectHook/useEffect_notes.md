@@ -189,3 +189,27 @@ useEffect(() => {
 
 ---
 
+## 📊 Quick Reference Table
+
+| Dependency Array | When Effect Runs |
+|---|---|
+| Missing (no array) | After **every** render |
+| `[]` empty | Once after **first** render only |
+| `[count]` | After first render + when `count` changes |
+| `[count, color]` | After first render + when `count` OR `color` changes |
+
+---
+
+## 📚 Related Topics (Study These Next)
+
+### 1. `useCallback` Hook
+- Problem: functions are re-created on every render, causing child components to re-render unnecessarily
+- Solution: `useCallback` memoizes a function so it only changes when its dependencies change
+```jsx
+const handleClick = useCallback(() => {
+  setCount(count + 1)
+}, [count])
+```
+
+---
+
