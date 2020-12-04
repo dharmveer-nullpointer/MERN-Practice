@@ -213,3 +213,39 @@ const handleClick = useCallback(() => {
 
 ---
 
+### 2. `useMemo` Hook
+- Similar to `useCallback` but for **values**, not functions
+- Caches the result of an expensive calculation
+```jsx
+const expensiveResult = useMemo(() => {
+  return items.filter(item => item.active) // only recalculates when items changes
+}, [items])
+```
+
+---
+
+### 3. Custom Hooks
+- You can extract `useEffect` logic into your own reusable hook
+```jsx
+// useFetch.js — custom hook
+function useFetch(url) {
+  const [data, setData] = useState(null)
+
+  useEffect(() => {
+    fetch(url)
+      .then(res => res.json())
+      .then(data => setData(data))
+  }, [url])
+
+  return data
+}
+
+// Using it in a component
+function App() {
+  const users = useFetch("https://jsonplaceholder.typicode.com/users")
+  return <div>{users?.length} users loaded</div>
+}
+```
+
+---
+
