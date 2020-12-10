@@ -249,3 +249,30 @@ function App() {
 
 ---
 
+### 4. React Component Lifecycle (What `useEffect` Replaces)
+In old class components, there were lifecycle methods. `useEffect` replaces all of them:
+
+| Old Class Method | `useEffect` Equivalent |
+|---|---|
+| `componentDidMount` | `useEffect(() => {}, [])` |
+| `componentDidUpdate` | `useEffect(() => {}, [value])` |
+| `componentWillUnmount` | `return () => {}` inside useEffect |
+
+---
+
+### 5. `useRef` Hook
+- Often used alongside `useEffect` to store a value that persists between renders WITHOUT causing a re-render
+```jsx
+const timerRef = useRef(null)
+
+useEffect(() => {
+  timerRef.current = setInterval(() => {
+    console.log("tick")
+  }, 1000)
+
+  return () => clearInterval(timerRef.current)
+}, [])
+```
+
+---
+
