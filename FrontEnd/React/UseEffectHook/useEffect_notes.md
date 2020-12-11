@@ -313,3 +313,46 @@ function App() {
 
 ---
 
+### 7. Race Condition Fix with Cleanup (Advanced)
+When user types fast and multiple API calls fire, old responses can arrive after newer ones. Fix using a cleanup flag:
+
+```jsx
+useEffect(() => {
+  let cancelled = false  // flag
+
+  fetch(`/api/search?q=${query}`)
+    .then(res => res.json())
+    .then(data => {
+      if (!cancelled) setResults(data)  // only update if still relevant
+    })
+
+  return () => {
+    cancelled = true  // cancel old calls when query changes again
+  }
+}, [query])
+```
+
+---
+
+## 🧠 Mental Model
+
+Think of `useEffect` as:
+
+> *"After React finishes rendering, run this code. And optionally, clean up before running it again."*
+
+1. React renders the component ✅
+2. React updates the DOM ✅
+3. **useEffect fires** ✅
+4. (Next render) cleanup runs first → then effect fires again
+
+---
+
+## ✅ Checklist Before Moving On
+
+- [ ] I understand what a "side effect" is
+- [ ] I know the 3 cases of the dependency array
+- [ ] I know when and why to write a cleanup function
+- [ ] I understand why alerts fire twice in development (StrictMode)
+- [ ] I know NOT to use variables inside useEffect without adding them to the dependency array
+- [ ] I've read about `useCallback`, `useMemo`, and `useRef` (related hooks)
+- [ ] I know the data fetching pattern with loading + error states
