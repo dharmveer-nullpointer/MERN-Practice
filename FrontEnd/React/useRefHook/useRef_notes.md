@@ -28,3 +28,32 @@ let a = 0
 
 ---
 
+### The Normal Variable Problem (From Harry's Video)
+
+```jsx
+function App() {
+  const [count, setCount] = useState(0)
+  let a = 0  // normal variable
+
+  useEffect(() => {
+    a = a + 1
+    console.log("value of a is: " + a) // ALWAYS prints 1 — never 2, 3, 4...
+  })
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      count is {count}
+    </button>
+  )
+}
+```
+
+**Why it fails:**
+1. Click button → `count` changes → component re-renders
+2. Re-render means the entire function runs again
+3. `let a = 0` runs again → a resets back to 0
+4. `useEffect` runs → a becomes 1 again
+5. This repeats forever — value never grows beyond 1
+
+---
+
