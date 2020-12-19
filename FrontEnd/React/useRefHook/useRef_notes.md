@@ -57,3 +57,33 @@ function App() {
 
 ---
 
+## ✅ The Solution — `useRef`
+
+`useRef` fills the exact gap between `useState` and normal variables:
+
+```
+useState    → persists + causes re-render
+normal var  → no re-render + does NOT persist
+useRef      → persists + does NOT cause re-render ✅
+```
+
+---
+
+## 📦 Syntax
+
+```jsx
+import { useRef } from 'react'
+
+const myRef = useRef(initialValue)
+
+// Reading the value
+console.log(myRef.current)
+
+// Updating the value
+myRef.current = "new value"
+```
+
+**Always use `.current`** — this is how you read and update a ref. The ref object itself never changes, only `.current` changes.
+
+---
+
