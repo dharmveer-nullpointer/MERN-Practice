@@ -87,3 +87,52 @@ myRef.current = "new value"
 
 ---
 
+## 🔁 How It Works Internally
+
+When you write `const a = useRef(0)`, React creates an object like this:
+
+```js
+{ current: 0 }
+```
+
+This object is stored outside the normal render cycle. So when the component re-renders and the function runs again — React returns the SAME object with the SAME `.current` value instead of creating a new one.
+
+This is the "magic" Harry talks about in the video — React internally keeps a reference to this object across all renders.
+
+---
+
+## 📍 Two Main Use Cases
+
+---
+
+### Use Case 1 — Persisting a Value Without Re-render
+
+**When to use:** You want to track or store a value across renders but you DON'T want the UI to update when it changes.
+
+```jsx
+function App() {
+  const [count, setCount] = useState(0)
+  const renderCount = useRef(0)
+
+  useEffect(() => {
+    renderCount.current = renderCount.current + 1
+    console.log("Component rendered " + renderCount.current + " times")
+  })
+  // if useState was used here — every update would trigger
+  // another re-render — causing an INFINITE LOOP ❌
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      count is {count}
+    </button>
+  )
+}
+```
+
+**Real world examples:**
+- Counting how many times a component rendered
+- Storing a previous value to compare with current
+- Storing a timer ID (`setInterval` / `setTimeout`)
+
+---
+
