@@ -136,3 +136,34 @@ function App() {
 
 ---
 
+### Use Case 2 — Accessing DOM Elements Directly
+
+**When to use:** You need to directly touch a DOM element — focus it, change its style, hide it, scroll it etc.
+
+In plain JavaScript you would do:
+```js
+// ❌ Avoid this in React — this is DOM manipulation the old way
+document.getElementById("myBtn").style.backgroundColor = "red"
+```
+
+In React, use `useRef` instead:
+
+```jsx
+// ✅ React way — 3 steps
+
+// Step 1: Create the ref
+const btnRef = useRef()
+
+// Step 2: Attach ref to the element in JSX
+<button ref={btnRef}>Click me</button>
+
+// Step 3: Use it anywhere
+useEffect(() => {
+  btnRef.current.style.backgroundColor = "red"
+}, [])
+```
+
+`btnRef.current` IS the actual DOM element — same as what `document.getElementById` returns.
+
+---
+
