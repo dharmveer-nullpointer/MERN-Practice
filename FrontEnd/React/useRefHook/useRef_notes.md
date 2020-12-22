@@ -167,3 +167,38 @@ useEffect(() => {
 
 ---
 
+## 🧑‍💻 Your Code From the Video Explained
+
+```jsx
+function App() {
+  const [count, setCount] = useState(0)
+  const btnRef = useRef()  // ref created, .current is undefined for now
+
+  useEffect(() => {
+    console.log("First rendering..")
+    btnRef.current.style.backgroundColor = "red"  // button turns red on mount
+  }, [])  // runs only once
+
+  return (
+    <>
+      {/* ref is attached here — now btnRef.current = this button */}
+      <button ref={btnRef} onClick={() => setCount((count) => count + 1)}>
+        count is {count}
+      </button>
+
+      {/* clicking this hides the count button */}
+      <button onClick={() => { btnRef.current.style.display = "none" }}>
+        Change me
+      </button>
+    </>
+  )
+}
+```
+
+**Flow:**
+1. Component mounts → `btnRef` gets attached to the count button DOM element
+2. `useEffect` fires once → `btnRef.current` is now the button → background turns red
+3. Click "Change me" → `btnRef.current.style.display = "none"` → count button disappears from screen
+
+---
+
