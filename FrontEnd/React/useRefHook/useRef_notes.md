@@ -202,3 +202,27 @@ function App() {
 
 ---
 
+## ⚠️ Most Important Rule — Never Display `ref.current` in JSX
+
+This is a very common mistake beginners make:
+
+```jsx
+// ❌ WRONG — UI will NOT update when a.current changes
+const a = useRef(0)
+
+return <h1>{a.current}</h1>  // this will always show 0
+```
+
+**Why it fails:** Changing `a.current` does NOT trigger a re-render. So React never knows to update the screen. The displayed value stays frozen.
+
+```jsx
+// ✅ CORRECT — use useState for values you want to DISPLAY
+const [a, setA] = useState(0)
+
+return <h1>{a}</h1>  // updates every time setA is called
+```
+
+**Rule from Harry's video:** Only use `useRef` for values that are NOT shown in the DOM. If the value affects the UI — use `useState`.
+
+---
+
