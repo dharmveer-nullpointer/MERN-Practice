@@ -226,3 +226,29 @@ return <h1>{a}</h1>  // updates every time setA is called
 
 ---
 
+## 🔄 `useRef` vs `useEffect` — They Are NOT the Same
+
+A common confusion — both seem to "run after render". But they solve completely different problems:
+
+| | `useEffect` | `useRef` |
+|---|---|---|
+| **Purpose** | Controls WHEN code runs | STORES a value |
+| **Job** | Side effects, subscriptions, timers | Persisting values, DOM access |
+| **Re-renders?** | No | No |
+| **Persists?** | N/A | Yes |
+
+They are almost always used TOGETHER:
+
+```jsx
+const renderCount = useRef(0)   // useRef STORES the value
+
+useEffect(() => {                // useEffect decides WHEN to update it
+  renderCount.current += 1
+})
+```
+
+`useEffect` = **when** to run code  
+`useRef` = **where** to store a value that survives re-renders
+
+---
+
