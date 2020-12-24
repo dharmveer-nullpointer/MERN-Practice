@@ -252,3 +252,43 @@ useEffect(() => {                // useEffect decides WHEN to update it
 
 ---
 
+## 🧠 useRef with Timers (Very Important Pattern)
+
+This is one of the most common real-world uses of `useRef`. You'll need this for the Stopwatch exercise:
+
+```jsx
+function Stopwatch() {
+  const [seconds, setSeconds] = useState(0)
+  const timerRef = useRef(null)  // stores the interval ID
+
+  const start = () => {
+    timerRef.current = setInterval(() => {
+      setSeconds(s => s + 1)
+    }, 1000)
+  }
+
+  const stop = () => {
+    clearInterval(timerRef.current)  // works because ref persists!
+  }
+
+  const reset = () => {
+    clearInterval(timerRef.current)
+    setSeconds(0)
+  }
+
+  return (
+    <>
+      <h1>{seconds}s</h1>
+      <button onClick={start}>Start</button>
+      <button onClick={stop}>Stop</button>
+      <button onClick={reset}>Reset</button>
+    </>
+  )
+}
+```
+
+**Why `useRef` here and not `useState`?**
+If you stored the interval ID in `useState`, updating it would cause a re-render — which would mess up the timer. `useRef` stores it silently.
+
+---
+
