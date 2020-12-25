@@ -292,3 +292,33 @@ If you stored the interval ID in `useState`, updating it would cause a re-render
 
 ---
 
+## 🎯 Auto Focus Input (Common Real World Pattern)
+
+```jsx
+function App() {
+  const inputRef = useRef()
+
+  useEffect(() => {
+    inputRef.current.focus()  // input is focused automatically on page load
+  }, [])
+
+  return <input ref={inputRef} placeholder="I am auto focused!" />
+}
+```
+
+No need for `document.querySelector("input").focus()` — use refs the React way.
+
+---
+
+## 📊 Full Comparison Table
+
+| | `useState` | `useRef` | Normal Variable |
+|---|---|---|---|
+| Persists across renders | ✅ | ✅ | ❌ |
+| Triggers re-render on change | ✅ | ❌ | ❌ |
+| Can access DOM elements | ❌ | ✅ | ❌ |
+| Safe to display in JSX | ✅ | ❌ | ❌ |
+| Use for timers/intervals | ❌ | ✅ | ❌ |
+
+---
+
