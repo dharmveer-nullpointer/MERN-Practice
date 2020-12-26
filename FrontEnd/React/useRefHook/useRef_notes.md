@@ -322,3 +322,52 @@ No need for `document.querySelector("input").focus()` — use refs the React way
 
 ---
 
+## 📝 Important Points from Harry's Video
+
+- `useRef` is initialized like this: `const a = useRef(0)` — always provide an initial value
+- Access and update ONLY via `.current` — `a.current`
+- React's `<StrictMode>` runs component functions **twice** in development — so you might see logs firing twice. This is normal and won't happen in production. Don't remove StrictMode while developing
+- You can create **multiple refs** in one component — `const btnRef = useRef()`, `const inputRef = useRef()` etc
+- `useRef` is perfect for storing `setInterval` and `setTimeout` IDs because you need them to persist but don't want them to cause re-renders
+- Official React docs have 4 great examples to study: Click counter, Stopwatch, Focus input, Scroll image into view
+
+---
+
+## 🕐 When to Use What — Decision Guide
+
+```
+Do you need to show the value on screen?
+  YES → useState
+  NO  → keep reading...
+
+Does the value need to survive re-renders?
+  YES → useRef
+  NO  → normal variable
+
+Do you need to touch a DOM element directly?
+  YES → useRef with ref attribute
+  NO  → you probably don't need useRef
+```
+
+---
+
+## ✅ Checklist Before Moving On
+
+- [ ] I understand why normal variables fail across re-renders
+- [ ] I know `useRef` persists values WITHOUT causing re-renders
+- [ ] I always use `.current` to read and update a ref
+- [ ] I know NOT to display `ref.current` directly in JSX — use `useState` for that
+- [ ] I can attach a ref to a DOM element using `ref={myRef}` in JSX
+- [ ] I understand `useRef` and `useEffect` solve different problems and work together
+- [ ] I can use `useRef` to store a timer ID for `setInterval`/`clearInterval`
+- [ ] I know the decision guide — when to use `useState` vs `useRef` vs normal variable
+
+---
+
+## 🔗 Related Topics to Study Next
+
+- **Exercise 8 — Stopwatch** → uses `useRef` + `useEffect` together (do this now!)
+- **`useCallback`** → memoizing functions
+- **`useMemo`** → memoizing values  
+- **`useContext`** → sharing data across components without props
+- **`useReducer`** → managing complex state (alternative to useState)
