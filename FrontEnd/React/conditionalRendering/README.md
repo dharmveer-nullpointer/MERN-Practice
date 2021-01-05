@@ -1,0 +1,87 @@
+# Conditional Rendering & Rendering Lists in React
+
+> 📹 Based on Harry's video: [Watch Here](https://youtu.be/96DGjqlAIxs)
+> 
+> Topics covered: Conditional Rendering, List Rendering, key Prop, Tailwind CSS Setup with Vite
+
+---
+
+## 🚀 Project Setup
+
+```bash
+npm create vite@latest
+# Select: React → JavaScript
+npm install
+npm run dev
+```
+
+This exposes your app on `localhost` with hot module replacement (HMR).
+
+---
+
+## 1. State Setup
+
+Before doing any conditional rendering, Harry sets up two states:
+
+```js
+const [showbtn, setshowbtn] = useState(false)   // boolean state
+const [todos, setTodos] = useState([             // array state
+  { title: "Hey", desc: "I am a good todo" },
+  { title: "Hey Another todo", desc: "I am a good todo too" },
+  { title: "Hey I am grocery todo", desc: "I am a good todo but I am grocery todo" },
+])
+```
+
+- `showbtn` is a **boolean** that controls whether a button is visible or not
+- `todos` is an **array of objects** that we will render as a list
+
+---
+
+## 2. Conditional Rendering — `&&` (Logical AND)
+
+**Use when:** You want to show something if a condition is **true**, and show **nothing** if it is **false** (simple `if`, no `else`)
+
+### Syntax
+```jsx
+{condition && <Component />}
+```
+
+### Example from Code
+```jsx
+{showbtn && <button>showbtn is true</button>}
+```
+
+### How it works
+- If `showbtn` is `true` → button renders ✅
+- If `showbtn` is `false` → nothing renders (React ignores it) ❌
+
+### What Harry says
+> *"Agar showbtn true hai toh dikha do, warna kuch mat karo."*
+> 
+> This translates to: **if showbtn is true → show this, otherwise do nothing.**
+
+---
+
+## 3. Conditional Rendering — Ternary Operator (`? :`)
+
+**Use when:** You want to show **one thing** if true, and a **different thing** if false (full `if-else`)
+
+### Syntax
+```jsx
+{condition ? <ComponentIfTrue /> : <ComponentIfFalse />}
+```
+
+### Example from Code
+```jsx
+{showbtn ? <button>showbtn is true</button> : <button>showbtn is false</button>}
+```
+
+### How it works
+- If `showbtn` is `true` → first button renders ✅
+- If `showbtn` is `false` → second button renders ✅
+
+### What Harry says
+> *"Jab aapko if-else dono chahiye, tab ternary use karo."*
+
+---
+
