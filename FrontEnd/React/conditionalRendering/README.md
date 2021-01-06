@@ -111,3 +111,31 @@ Harry wires up a button to flip `showbtn` between `true` and `false`:
 
 ---
 
+## 5. Rendering Lists with `.map()`
+
+**The Problem:** You cannot use a regular `for` loop directly inside JSX templates.
+
+**The Solution:** Use JavaScript's `.map()` method.
+
+### What Harry says
+> *"React mein ek list ko render karne ke liye ek special technique ka istemal hum karte hain — aur woh hai .map() method."*
+
+### Syntax
+```jsx
+{array.map(item => {
+  return <Component key={item.id} />
+})}
+```
+
+### Example from Code
+```jsx
+{todos.map(todo => {
+  return (
+    <div key={todo.title} className="m-4 border border-1 border-purple-400">
+      <div className="todo">{todo.title}</div>
+      <div className="todo">{todo.desc}</div>
+    </div>
+  )
+})}
+```
+
