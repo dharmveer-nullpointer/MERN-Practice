@@ -85,3 +85,29 @@ const [todos, setTodos] = useState([             // array state
 
 ---
 
+## ✅ Quick Comparison — Which one to use?
+
+| Scenario | Use |
+|---|---|
+| Show something **OR nothing** | `condition && <A />` |
+| Show something **OR something else** | `condition ? <A /> : <B />` |
+
+> 💡 Harry says: *"Dono yaad rakhne hain"* — you'll use both constantly in real React apps.
+
+---
+
+## 4. Toggle Button
+
+Harry wires up a button to flip `showbtn` between `true` and `false`:
+
+```jsx
+<button onClick={() => setshowbtn(!showbtn)}>
+  Toggle showbtn
+</button>
+```
+
+- `!showbtn` flips the boolean — `true` becomes `false`, `false` becomes `true`
+- Every click triggers a re-render and switches which button is shown
+
+---
+
