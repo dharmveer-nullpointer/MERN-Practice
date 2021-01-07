@@ -139,3 +139,31 @@ Harry wires up a button to flip `showbtn` between `true` and `false`:
 })}
 ```
 
+### How it works
+- `.map()` loops over every object in `todos`
+- For each `todo`, it returns a JSX `<div>` card
+- 3 todos in array → 3 cards rendered on screen automatically
+
+---
+
+## 6. The `key` Prop
+
+### The Warning
+When you render a list without a `key`, React throws this console warning:
+```
+Each child in a list should have a unique "key" prop
+```
+
+### Why it matters
+React needs a unique `key` on each list item to efficiently track:
+- Which items **changed**
+- Which items were **added**
+- Which items were **removed**
+
+during re-renders.
+
+### Example
+```jsx
+<div key={todo.title}>...</div>
+```
+
