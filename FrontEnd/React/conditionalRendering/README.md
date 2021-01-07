@@ -167,3 +167,44 @@ during re-renders.
 <div key={todo.title}>...</div>
 ```
 
+### Best Practices (what Harry says)
+
+| Option | When to use |
+|---|---|
+| `key={todo.title}` | OK for practice/demo (if titles are unique) |
+| `key={todo.id}` | ✅ Ideal — use a database ID |
+| Generate unique ID | When your data has no unique field |
+
+> 💡 Harry says: *"Agar unique cheez aapke paas nahi hai toh pehle apne data mein unique cheez daalo, phir React ko do."*
+
+---
+
+## 7. Inline Component (inside same file)
+
+Harry shows that you can define a small component inside the same file:
+
+```jsx
+const Todo = ({ todo }) => {
+  return (
+    <>
+      <div className="m-4 border border-1 border-purple-400">
+        <div className="todo">{todo.title}</div>
+        <div className="todo">{todo.desc}</div>
+      </div>
+    </>
+  )
+}
+```
+
+And use it inside `.map()`:
+
+```jsx
+{todos.map(todo => {
+  return <Todo key={todo.title} todo={todo} />
+})}
+```
+
+> ⚠️ Harry says: *"Aideally aisa nahi karte hain hum."* — In real projects, components should have their **own separate files** inside a `components/` folder.
+
+---
+
