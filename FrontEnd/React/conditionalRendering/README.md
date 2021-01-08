@@ -239,3 +239,91 @@ return <div>...</div>
 
 Harry shows a common mistake people make when setting up Tailwind with Vite.
 
+### ❌ Common Mistake
+Following the generic Tailwind installation (not the Vite-specific one).
+
+### ✅ Correct Way
+Always go to **Framework Guides → Vite** on the Tailwind website. This includes installing:
+
+```bash
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+```
+
+> 💡 Harry says: *"Jo bhi framework aap use kar rahe ho, uska Framework Guide zaroor dekho."*
+
+The `postcss` and `autoprefixer` packages are **required** specifically for Vite — without them Tailwind won't work.
+
+---
+
+## 📌 3 Key Takeaways (Harry's Summary)
+
+Harry wraps up the video with exactly 3 points:
+
+### 1️⃣ `&&` for simple if (no else)
+```jsx
+{showbtn && <button>Show only if true</button>}
+```
+
+### 2️⃣ `? :` for if-else
+```jsx
+{showbtn ? <button>True</button> : <button>False</button>}
+```
+
+### 3️⃣ `.map()` with unique `key` for lists
+```jsx
+{todos.map(todo => (
+  <div key={todo.title}>
+    {todo.title}
+  </div>
+))}
+```
+
+> 💡 Harry says these 3 patterns will be used in **almost every big React app you build.**
+
+---
+
+## 📁 Final Code Reference
+
+```jsx
+import { useState } from 'react'
+import './App.css'
+
+function App() {
+  const [showbtn, setshowbtn] = useState(false)
+  const [todos, setTodos] = useState([
+    { title: "Hey", desc: "I am a good todo" },
+    { title: "Hey Another todo", desc: "I am a good todo too" },
+    { title: "Hey I am grocery todo", desc: "I am a good todo but I am grocery todo" },
+  ])
+
+  return (
+    <>
+      {/* Ternary — if-else */}
+      {showbtn ? <button>showbtn is true</button> : <button>showbtn is false</button>}
+
+      {/* && — if only (commented out) */}
+      {/* {showbtn && <button>showbtn is true</button>} */}
+
+      {/* List rendering with .map() */}
+      {todos.map(todo => {
+        return (
+          <div key={todo.title} className="m-4 border border-1 border-purple-400">
+            <div className="todo">{todo.title}</div>
+            <div className="todo">{todo.desc}</div>
+          </div>
+        )
+      })}
+
+      {/* Toggle button */}
+      <div className="card">
+        <button onClick={() => setshowbtn(!showbtn)}>
+          Toggle showbtn
+        </button>
+      </div>
+    </>
+  )
+}
+
+export default App
+```
