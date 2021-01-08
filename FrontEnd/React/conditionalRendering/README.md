@@ -208,3 +208,34 @@ And use it inside `.map()`:
 
 ---
 
+## 8. ⚠️ Common `return` Mistake
+
+This is a **very common beginner error** Harry warns about.
+
+### ❌ WRONG — pressing Enter after `return`
+```jsx
+// JavaScript auto-inserts semicolon here → returns undefined → nothing renders
+return
+  <div>...</div>
+```
+
+### ✅ CORRECT — parenthesis on same line as return
+```jsx
+return (
+  <div>...</div>
+)
+```
+
+### ✅ ALSO CORRECT — tag on same line as return
+```jsx
+return <div>...</div>
+```
+
+> 💡 **Rule:** Always keep the opening tag or `(` on the **same line** as `return`.
+
+---
+
+## 9. Tailwind CSS Setup with Vite
+
+Harry shows a common mistake people make when setting up Tailwind with Vite.
+
