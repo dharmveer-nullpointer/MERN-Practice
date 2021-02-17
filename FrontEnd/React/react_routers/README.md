@@ -31,3 +31,41 @@ const router = createBrowserRouter([
 
 ---
 
+### 2. `RouterProvider`
+Connects your router config to the app. Pass your router as a prop.
+```jsx
+<RouterProvider router={router} />
+```
+
+---
+
+### 3. `<Link>` — Navigate Without Reload
+Replaces the HTML `<a>` tag. Use `to` instead of `href`.
+```jsx
+// ❌ Causes full page reload
+<a href="/about">About</a>
+
+// ✅ No reload — swaps components
+<Link to="/about">About</Link>
+```
+
+> Under the hood `<Link>` still renders as an `<a>` tag — it just intercepts
+> the click to prevent the reload.
+
+---
+
+### 4. Dynamic Routes & `useParams`
+Use `:param` in the path to create dynamic routes, then extract the value
+with `useParams`.
+```jsx
+// Route definition
+{ path: "/user/:username", element: <User /> }
+
+// Inside the User component
+const { username } = useParams()
+// /user/harry  →  username = "harry"
+// /user/rohan  →  username = "rohan"
+```
+
+---
+
