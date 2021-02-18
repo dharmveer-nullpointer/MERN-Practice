@@ -69,3 +69,32 @@ const { username } = useParams()
 
 ---
 
+### 5. `<NavLink>` — Highlight the Active Route
+Used mainly in navbars. Works like `<Link>` but exposes an `isActive` boolean
+so you can style the currently active route.
+```jsx
+<NavLink
+  to="/about"
+  className={({ isActive }) => isActive ? "active" : ""}
+>
+  About
+</NavLink>
+```
+```css
+.active {
+  background-color: red;
+  color: white;
+}
+```
+
+---
+
+## Quick Reference
+
+| Tool                 | Purpose                                      |
+|----------------------|----------------------------------------------|
+| `createBrowserRouter`| Define your route map                        |
+| `RouterProvider`     | Connect the router to your app               |
+| `<Link>`             | Navigate without page reload                 |
+| `<NavLink>`          | Like Link, but highlights when active        |
+| `useParams`          | Read dynamic URL segments (`:id`,`:username`)|
