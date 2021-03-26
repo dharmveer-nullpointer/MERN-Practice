@@ -35,7 +35,14 @@ function App() {
     <>
     {isSubmitting && <div>loading...</div>}
       <div className="container">
-        
+        <form action="" onSubmit={handleSubmit(onSubmit)}>
+          <input {...register("username", {required: { value: true, message: "this field is required"}, minLength: { value: 3, message: "min length is three" }, maxLength: { value: 8, message: "max length is 8" }})} placeholder='username' type ='text' ></input>
+        {errors.username && <div>{errors.username.message}</div>}
+        <input {...register("password")} placeholder='pasword' type='password' ></input>
+        <input {...register("email")} placeholder='email' type='email'></input>
+        <button disabled={isSubmitting}>submit</button>
+        {errors.myform && <div>{errors.myform.message}</div>}
+      </form>
     </div >
     
     </>
