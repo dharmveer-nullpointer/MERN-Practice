@@ -41,3 +41,34 @@ const {
 
 ---
 
+## Connecting Inputs with `register`
+
+`register` connects an input to the library. The `...` (spread operator) is used to pass every key in the returned object as **individual props**, not as one whole object:
+
+```jsx
+<input {...register("username")} />
+
+// Same as writing:
+<input
+  name="username"
+  ref={someFunction}
+  onChange={someFunction}
+  onBlur={someFunction}
+/>
+```
+
+---
+
+## Form Submission Flow
+
+```jsx
+<form onSubmit={handleSubmit(onSubmit)}>
+```
+
+1. User clicks submit
+2. `handleSubmit` (built-in) validates all fields
+3. **If errors** → displays error messages, stops
+4. **If valid** → collects all values and passes to your `onSubmit` function
+
+---
+
