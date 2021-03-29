@@ -72,3 +72,37 @@ const {
 
 ---
 
+## Validation Rules
+
+```jsx
+{...register("username", {
+  required:  { value: true, message: "This field is required" },
+  minLength: { value: 3,    message: "Min length is 3" },
+  maxLength: { value: 8,    message: "Max length is 8" }
+})}
+
+{errors.username && <div>{errors.username.message}</div>}
+```
+
+---
+
+## Sending Data to Backend (Fetch API)
+
+Inside `onSubmit`, we send data to the backend using `fetch`:
+
+```js
+const onSubmit = async (data) => {
+  let r = await fetch("http://localhost:3000/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)   // convert JS object → string
+  })
+  let res = await r.text()       // read response from server
+  console.log(data, res)
+}
+```
+
+> `JSON.stringify` is needed because `fetch` can only send **strings**, not JS objects.
+
+---
+
