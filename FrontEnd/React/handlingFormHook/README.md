@@ -106,3 +106,32 @@ const onSubmit = async (data) => {
 
 ---
 
+## Backend — Express Server (`server.js`)
+
+```js
+import express    from 'express'
+import cors       from 'cors'
+import bodyParser from 'body-parser'
+
+const app  = express()
+const port = 3000
+
+app.use(cors())            // allow requests from different ports
+app.use(bodyParser.json()) // convert incoming string → JS object
+
+app.get('/', (req, res) => {
+  res.send('Hello World!')
+})
+
+app.post('/', (req, res) => {
+  console.log(req.body)  // { username: "...", password: "...", email: "..." }
+  res.send('Hello World!')
+})
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`)
+})
+```
+
+---
+
