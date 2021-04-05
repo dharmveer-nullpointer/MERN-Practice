@@ -135,3 +135,48 @@ app.listen(port, () => {
 
 ---
 
+## Why `cors`?
+
+React runs on port **5173**, Express on port **3000**. Different ports = different origins. The browser **blocks** this by default.
+
+```js
+app.use(cors())
+// Tells browser: "This request is allowed" ✅
+```
+
+---
+
+## Why `bodyParser`?
+
+React sends data as a **string** (via `JSON.stringify`). `bodyParser.json()` converts it back to a JS object so you can use `req.body`.
+
+```
+String arrives  →  bodyParser.json()  →  req.body = { username: "...", ... }
+```
+
+> Both `cors` and `bodyParser` are **middleware** — every request passes through them **before** reaching your route handler.
+
+---
+
+## Complete Data Flow
+
+```
+User fills form
+      ↓
+handleSubmit validates all fields
+      ↓
+onSubmit(data) called
+      ↓
+JSON.stringify converts object → string
+      ↓
+fetch sends POST request to localhost:3000
+      ↓
+cors()       → allows the request
+bodyParser() → converts string back to object
+      ↓
+req.body = form data available in Express
+      ↓
+res.send() sends response back to React
+      ↓
+r.text() reads the response in React
+```
