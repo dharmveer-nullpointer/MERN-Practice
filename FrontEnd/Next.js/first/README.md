@@ -50,3 +50,42 @@ app/
 
 ---
 
+## Components
+
+- Create reusable components inside a `components/` folder at the root
+- Example: `components/Navbar.jsx`
+
+---
+
+## The `@` Import Alias
+
+The `@` symbol points to the **outermost (root) directory** of your project.
+
+```js
+// ❌ Without alias — confusing relative paths
+import Navbar from "../../../components/Navbar";
+
+// ✅ With alias — clean and simple
+import Navbar from "@/components/Navbar";
+```
+
+---
+
+## Useful Imports
+
+```js
+// Client-side navigation
+import { useRouter } from "next/navigation";
+```
+
+---
+
+## Quick Recap
+
+| Concept | What it does |
+|---|---|
+| `app/page.jsx` | Homepage UI |
+| `app/about/page.jsx` | `/about` route |
+| `layout.jsx` | Shared UI (Navbar, Footer) |
+| `@/components/...` | Clean root-level imports |
+| API Routes | Backend inside Next.js |
