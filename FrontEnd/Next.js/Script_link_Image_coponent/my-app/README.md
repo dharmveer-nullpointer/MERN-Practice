@@ -25,3 +25,33 @@ import Link from 'next/link'
 
 ---
 
+## 2. `<Script>` Component
+
+**Replaces:** `<script>` tag
+
+**Import:**
+```jsx
+import Script from 'next/script'
+```
+
+**Usage:**
+```jsx
+<Script src="https://example.com/analytics.js" strategy="lazyOnload" />
+```
+
+**Why use it:**
+- Normal `<script>` tags can block the page from rendering while the script downloads
+- `<Script>` gives you control over **when** the script loads using the `strategy` prop
+
+**Loading Strategies:**
+
+| Strategy | When it loads | Best for |
+|---|---|---|
+| `beforeInteractive` | Before the page is interactive | Critical scripts |
+| `afterInteractive` | After the page hydrates (default) | Most third-party scripts |
+| `lazyOnload` | During browser idle time | Analytics, ads, non-urgent scripts |
+
+**Event props:** `onLoad`, `onReady`, `onError` — run code based on the script's status.
+
+---
+
