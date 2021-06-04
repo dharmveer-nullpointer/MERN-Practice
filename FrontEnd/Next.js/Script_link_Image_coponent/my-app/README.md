@@ -55,3 +55,43 @@ import Script from 'next/script'
 
 ---
 
+## 3. `<Image>` Component
+
+**Replaces:** `<img>` tag
+
+**Import:**
+```jsx
+import Image from 'next/image'
+```
+
+**Usage:**
+```jsx
+<Image src="/photo.jpg" width={800} height={600} alt="A photo" />
+```
+
+**Why use it:**
+- Normal `<img>` serves the original file as-is — a 4MB image on mobile is wasteful
+- `<Image>` automatically:
+  - **Resizes** the image based on the user's screen size (mobile gets smaller, desktop gets larger)
+  - **Converts** to modern formats like WebP (much smaller file size than PNG/JPG)
+  - **Lazy loads** — only fetches the image when it's about to enter the viewport
+
+**For external images** (e.g. from Cloudinary, Unsplash), you must whitelist the domain in `next.config.js`:
+
+```js
+// next.config.js
+module.exports = {
+  images: {
+    remotePatterns: [
+      { hostname: 'images.unsplash.com' }
+    ]
+  }
+}
+```
+
+**Useful props:**
+- `fill` — makes the image fill its parent container
+- `objectFit` — controls how the image fits (like CSS `object-fit`)
+
+---
+
