@@ -95,3 +95,28 @@ module.exports = {
 
 ---
 
+## 4. Page Metadata (Title & Description)
+
+Export a `metadata` object from any `page.js` or `layout.js` to set the SEO title and description for that route.
+
+```js
+// app/about/page.js
+export const metadata = {
+  title: "About Us",
+  description: "Learn more about our team and mission",
+};
+```
+
+- Use in **every page** for good SEO
+- Defined in `layout.js` → applies to all pages in that folder
+- Defined in `page.js` → applies to only that specific route
+
+---
+
+## Summary
+
+| HTML Tag | Next.js Component | What it fixes |
+|---|---|---|
+| `<a>` | `<Link>` | Full page reloads on navigation |
+| `<script>` | `<Script>` | Render-blocking JS loading |
+| `<img>` | `<Image>` | Unoptimized, oversized images |
