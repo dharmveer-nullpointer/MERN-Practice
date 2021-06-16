@@ -45,3 +45,72 @@ export async function DELETE(request) { ... }
 
 ---
 
+## 4. Writing a POST Handler
+
+```js
+// app/api/add/route.js
+import { NextResponse } from "next/server";
+
+export async function POST(request) {
+    let data = await request.json(); // read the incoming body (like req.body in Express)
+    console.log(data);
+
+    return NextResponse.json({
+        success: true,
+        data                          // send data back to the frontend
+    });
+}
+```
+
+---
+
+## 5. Calling the API from the Frontend
+
+```jsx
+"use client"; // required when using onClick or any browser events
+
+export default function MyComponent() {
+    const handleSubmit = async () => {
+        const formData = { num1: 5, num2: 3 };
+
+        let a = await fetch("/api/add", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+        });
+
+        let res = await a.json();
+        console.log(res); // { success: true, data: { num1: 5, num2: 3 } }
+    };
+
+    return <button onClick={handleSubmit}>Submit</button>;
+}
+```
+
+> **Note:** The fetch URL is just `/api/add` — no `localhost:5000` needed since everything is in the same project.
+
+---
+
+## Quick Reference
+
+| Concept | Detail |
+|---|---|
+| API file name | Must be `route.js` |
+| Special import | `NextResponse` from `"next/server"` |
+| Reading request body | `await request.json()` |
+| Sending response | `NextResponse.json({ ... })` |
+| Supported methods | GET, POST, PUT, PATCH, DELETE |
+| Client directive | Add `"use client"` when using browser events |
+
+---
+
+## Comparison with Express
+
+| Express | Next.js `route.js` |
+|---|---|
+| `app.post('/api/add', ...)` | `export async function POST(request) {}` |
+| `req.body` | `await request.json()` |
+| `res.json({ ... })` | `return NextResponse.json({ ... })` |
+| Separate server file | Lives inside `app/api/` folder |
