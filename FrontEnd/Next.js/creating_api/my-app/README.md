@@ -21,3 +21,27 @@ app/
 
 ---
 
+## 2. Import NextResponse
+
+Inside `route.js`, import `NextResponse` to send JSON responses back to the client:
+
+```js
+import { NextResponse } from "next/server";
+```
+
+---
+
+## 3. Handling HTTP Methods
+
+Export functions named after HTTP methods — Next.js automatically routes requests to the correct one:
+
+```js
+export async function GET(request) { ... }
+export async function POST(request) { ... }
+export async function PUT(request) { ... }
+export async function PATCH(request) { ... }
+export async function DELETE(request) { ... }
+```
+
+---
+
