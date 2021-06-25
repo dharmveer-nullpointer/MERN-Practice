@@ -91,3 +91,55 @@ export default function Page() {
 
 ---
 
+## 4. Clearing the Form After Submit (useRef)
+
+Server Actions do **not** auto-clear the form inputs after submission. To reset them, you need client-side JS — so add `"use client"` and use `useRef`:
+
+```jsx
+"use client";
+
+import { useRef } from "react";
+import { submitAction } from "@/actions/form";
+
+export default function Page() {
+  const formRef = useRef(null);
+
+  return (
+    <form
+      ref={formRef}
+      action={async (e) => {
+        await submitAction(e);       // run the server action
+        formRef.current.reset();     // then clear the form
+      }}
+    >
+      <input type="text" name="name" />
+      <input type="text" name="address" />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+```
+
+---
+
+## Server Actions vs API Routes
+
+| | API Routes (`route.js`) | Server Actions |
+|---|---|---|
+| **Setup needed** | Separate file + `fetch()` + headers | Just a function |
+| **Called via** | `fetch('/api/...')` | `action={fn}` on form |
+| **Best for** | Public APIs, mobile apps | Form submissions |
+| **Need `fetch`?** | Yes | No |
+
+---
+
+## Quick Reference
+
+| Concept | Detail |
+|---|---|
+| Directive | `"use server"` inside the function or at top of file |
+| Form data parameter | `FormData` object (called `e` in examples) |
+| Reading values | `e.get("inputName")` — matches `name` attribute on `<input>` |
+| Separate file location | `actions/form.js` |
+| Clearing form | `useRef` + `formRef.current.reset()` |
+| Need `"use client"` for reset? | Yes, because `useRef` is a client-side hook |
