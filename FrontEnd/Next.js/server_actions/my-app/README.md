@@ -37,3 +37,57 @@ export default function Page() {
 
 ---
 
+## 2. The `"use server"` Directive
+
+You **must** write `"use server"` at the top of any Server Action function. This tells Next.js that this function should **only run on the server**, never in the user's browser.
+
+Because it runs on the server, you can safely:
+- Connect to a database (MongoDB, etc.)
+- Read/write files using Node.js `fs`
+- Access environment variables and secrets
+
+---
+
+## 3. Best Practice — Organize in a Separate File
+
+Instead of writing Server Actions inside your component, keep them in a dedicated folder:
+
+```
+app/
+actions/
+└── form.js     ← all your server actions live here
+```
+
+```js
+// actions/form.js
+"use server";   // ← one directive at top means ALL functions in this file are server actions
+
+import fs from "fs";
+
+export async function submitAction(e) {
+  const name = e.get("name");
+  const address = e.get("address");
+
+  fs.writeFileSync("dhami.txt", `${name}, ${address}`);
+}
+```
+
+Then import and use in any page:
+
+```jsx
+// app/page.jsx
+import { submitAction } from "@/actions/form";
+
+export default function Page() {
+  return (
+    <form action={submitAction}>
+      <input type="text" name="name" />
+      <input type="text" name="address" />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+```
+
+---
+
