@@ -23,3 +23,23 @@ Browser Request → Middleware → Route Handler → Response
 
 ---
 
+## Method 1: `redirect()` — URL changes in the browser
+
+```js
+import { NextResponse } from 'next/server'
+
+export function middleware(request) {
+  return NextResponse.redirect(new URL('/', request.url))
+}
+
+export const config = {
+  matcher: '/about/:path*',
+}
+```
+
+- The browser URL **updates** to the new destination
+- The user can see the redirect happened in the address bar
+- Use `matcher` in `config` to specify which routes trigger the middleware (e.g. `/about/:path*` matches `/about`, `/about/team`, `/about/us/history`, etc.)
+
+---
+
