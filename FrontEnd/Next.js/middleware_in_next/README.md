@@ -43,3 +43,40 @@ export const config = {
 
 ---
 
+## Method 2: `rewrite()` — URL stays the same
+
+```js
+import { NextResponse } from 'next/server'
+
+export function middleware(request) {
+  if (request.nextUrl.pathname.startsWith('/about')) {
+    return NextResponse.rewrite(new URL('/', request.url))
+  }
+
+  if (request.nextUrl.pathname.startsWith('/dashboard')) {
+    return NextResponse.rewrite(new URL('/', request.url))
+  }
+}
+```
+
+- The browser URL **stays unchanged**
+- The content from the target route is served silently
+- Great for A/B testing, maintenance pages, or feature flags
+
+---
+
+## Comparison
+
+| Method | Browser URL | Content served from |
+|--------|-------------|---------------------|
+| `redirect()` | Changes to new URL | Destination route |
+| `rewrite()` | Stays the same | Target route (silently) |
+
+---
+
+## Key Points
+
+- The middleware file must be named `middleware.js` (or `.ts`) and placed at the **root** of your project (same level as `/app` or `/pages`)
+- Use `matcher` in the exported `config` to limit which routes trigger middleware
+- Without a `matcher`, middleware runs on **every** request
+- Use `request.nextUrl.pathname` to check the current path inside the function
