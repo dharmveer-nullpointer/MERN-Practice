@@ -62,3 +62,42 @@ export { handler as GET, handler as POST }
 
 ---
 
+## 4. Set Up SessionProvider
+
+`SessionProvider` is a Client Component, so it **cannot** be used directly in `layout.js`.
+
+**Step 1 — Create `app/SessionWrapper.js`:**
+
+```js
+'use client'
+import { SessionProvider } from 'next-auth/react'
+
+const SessionWrapper = ({ children }) => {
+  return (
+    <SessionProvider>{children}</SessionProvider>
+  )
+}
+
+export default SessionWrapper
+```
+
+**Step 2 — Use it in `layout.js`:**
+
+```js
+import SessionWrapper from './SessionWrapper'
+
+export default function RootLayout({ children }) {
+  return (
+    <html>
+      <body>
+        <SessionWrapper>
+          {children}
+        </SessionWrapper>
+      </body>
+    </html>
+  )
+}
+```
+
+---
+
