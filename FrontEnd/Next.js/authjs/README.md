@@ -1,0 +1,64 @@
+# Auth.js / NextAuth.js Setup Guide
+> GitHub OAuth authentication for Next.js App Router
+
+---
+
+## Table of Contents
+1. [Installation](#1-installation)
+2. [Create the API Route](#2-create-the-api-route)
+3. [Configure the GitHub Provider](#3-configure-the-github-provider)
+4. [Set Up SessionProvider](#4-set-up-sessionprovider)
+5. [Add Sign In / Sign Out UI](#5-add-sign-in--sign-out-ui)
+6. [Environment Variables](#6-environment-variables)
+7. [Get GitHub OAuth Credentials](#7-get-github-oauth-credentials)
+
+---
+
+## 1. Installation
+
+```bash
+npm install next-auth
+```
+
+---
+
+## 2. Create the API Route
+
+Inside your `app` directory, create this exact folder structure:
+
+```
+app/
+└── api/
+    └── auth/
+        └── [...nextauth]/
+            └── route.js
+```
+
+> **Note:** `[...nextauth]` is a catch-all route — it handles all auth URLs like `/api/auth/signin`, `/api/auth/callback/github`, etc.
+
+---
+
+## 3. Configure the GitHub Provider
+
+Inside `route.js`, paste the following:
+
+```js
+import NextAuth from 'next-auth'
+import GithubProvider from 'next-auth/providers/github'
+
+const handler = NextAuth({
+  providers: [
+    GithubProvider({
+      clientId: process.env.GITHUB_ID,
+      clientSecret: process.env.GITHUB_SECRET,
+    }),
+  ],
+})
+
+export { handler as GET, handler as POST }
+```
+
+> **Note:** In the App Router you must export the handler as both `GET` and `POST` — not as a default export like shown in the Pages Router docs.
+
+---
+
