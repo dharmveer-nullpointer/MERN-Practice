@@ -101,3 +101,32 @@ export default function RootLayout({ children }) {
 
 ---
 
+## 5. Add Sign In / Sign Out UI
+
+In your `page.js`, add `"use client"` at the top and use the NextAuth hooks:
+
+```js
+'use client'
+import { useSession, signIn, signOut } from 'next-auth/react'
+
+export default function Component() {
+  const { data: session } = useSession()
+
+  if (session) {
+    return (
+      <>
+        Signed in as {session.user.email} <br />
+        <button onClick={() => signOut()}>Sign out</button>
+      </>
+    )
+  }
+
+  return (
+    <>
+      Not signed in <br />
+      <button onClick={() => signIn()}>Sign in</button>
+    </>
+  )
+}
+```
+
