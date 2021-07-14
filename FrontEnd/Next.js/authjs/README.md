@@ -130,3 +130,51 @@ export default function Component() {
 }
 ```
 
+### Key Hooks
+
+| Hook | Description |
+|------|-------------|
+| `useSession()` | Returns the logged-in user's data (name, email, image) |
+| `signIn('github')` | Starts the GitHub login flow |
+| `signOut()` | Logs the user out |
+
+---
+
+## 6. Environment Variables
+
+Create a `.env.local` file in the **root** of your project:
+
+```env
+GITHUB_ID=your_github_client_id_here
+GITHUB_SECRET=your_github_client_secret_here
+```
+
+> **Tip:** Never hardcode secrets in your code. Add `.env.local` to `.gitignore` so it is never pushed to GitHub.
+
+---
+
+## 7. Get GitHub OAuth Credentials
+
+1. Go to **GitHub Settings**
+2. Navigate to **Developer Settings → OAuth Apps → New OAuth App**
+3. Fill in the fields:
+   - **Homepage URL:** `http://localhost:3000`
+   - **Authorization Callback URL:** `http://localhost:3000/api/auth/callback/github`
+4. Click **Register Application**
+5. Copy the **Client ID** and **Client Secret** into your `.env.local` file
+
+---
+
+## File Structure Summary
+
+```
+app/
+├── api/
+│   └── auth/
+│       └── [...nextauth]/
+│           └── route.js        ← handles all auth requests
+├── SessionWrapper.js            ← wraps app with SessionProvider
+├── layout.js                    ← import SessionWrapper here
+└── page.js                      ← use useSession, signIn, signOut
+.env.local                       ← store GITHUB_ID and GITHUB_SECRET
+```
