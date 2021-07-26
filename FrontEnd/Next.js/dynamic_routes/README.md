@@ -116,3 +116,39 @@ export default function Error({ error, unstable_retry }) {
 
 ---
 
+## 5. Catch-All Routes
+
+Capture multiple URL segments into an array using `[...param]`:
+
+```
+app/about/[...val]/page.js
+```
+
+```jsx
+export default function Page({ params }) {
+  console.log(params)
+  return <div>This is val</div>
+}
+```
+
+**How it works:**
+
+| URL | `params.val` |
+|-----|-------------|
+| `/about/harry` | `["harry"]` |
+| `/about/harry/one` | `["harry", "one"]` |
+| `/about/harry/one/two` | `["harry", "one", "two"]` |
+
+> **Note:** Every segment after `/about/` gets collected into an array — useful for deeply nested or variable-length routes.
+
+---
+
+## Summary
+
+| File | Purpose |
+|------|---------|
+| `app/blog/page.js` | Static blog listing page |
+| `app/blogpost/[slug]/page.js` | Dynamic route — single segment |
+| `app/not-found.js` | Custom 404 page |
+| `app/error.js` | Error boundary with retry |
+| `app/about/[...val]/page.js` | Catch-all route — multiple segments |
