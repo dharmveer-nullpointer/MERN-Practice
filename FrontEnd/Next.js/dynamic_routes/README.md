@@ -56,3 +56,63 @@ export default async function Page({ params }) {
 
 ---
 
+## 3. Custom 404 — Not Found Page
+
+Add a custom Not Found page:
+
+```
+app/not-found.js
+```
+
+```jsx
+import Link from 'next/link'
+
+export default function NotFound() {
+  return (
+    <div>
+      <h2>Not Found</h2>
+      <p>Could not find requested resource</p>
+      <Link href="/">Return Home</Link>
+    </div>
+  )
+}
+```
+
+> **Note:** This page is automatically shown when `notFound()` is called from a Server Component, or when no route matches.
+
+---
+
+## 4. Error Boundary Page
+
+Create a client-side error boundary to gracefully handle runtime errors:
+
+```
+app/error.js
+```
+
+```jsx
+'use client' // Error boundaries must be Client Components
+
+import { useEffect } from 'react'
+
+export default function Error({ error, unstable_retry }) {
+  useEffect(() => {
+    // Log the error to an error reporting service
+    console.error(error)
+  }, [error])
+
+  return (
+    <div>
+      <h2>Something went wrong!</h2>
+      <button onClick={() => unstable_retry()}>
+        Try again
+      </button>
+    </div>
+  )
+}
+```
+
+> **Note:** When an error occurs, the user can click **"Try again"** to re-fetch and re-render the segment — recovering without a full page reload.
+
+---
+
