@@ -36,3 +36,33 @@ Next.js completely ignores the `(admin)` folder when generating URLs. It exists 
 
 ---
 
+## 3. Adding a Specific `layout.js` for a Group
+
+You can place a `layout.js` inside a route group (or any folder) to apply a shared layout only to the pages inside that group.
+
+```
+app/
+└── (admin)/
+    ├── layout.js        ← Only wraps pages inside (admin)
+    ├── login/
+    │   └── page.js
+    └── dashboard/
+        └── page.js
+```
+
+```jsx
+// app/(admin)/layout.js
+export default function AdminLayout({ children }) {
+  return (
+    <div>
+      <AdminSidebar />
+      <main>{children}</main>
+    </div>
+  );
+}
+```
+
+This layout will NOT appear on pages outside the `(admin)` group.
+
+---
+
