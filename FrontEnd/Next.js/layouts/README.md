@@ -66,3 +66,52 @@ This layout will NOT appear on pages outside the `(admin)` group.
 
 ---
 
+## 4. Adding Title and Description to a Page
+
+### Static Metadata (for fixed pages)
+
+```js
+// app/about/page.js
+export const metadata = {
+  title: 'About Us',
+  description: 'Learn more about our company.',
+};
+```
+
+### Dynamic Metadata (for pages where data changes)
+
+Use `generateMetadata` when the title/description depends on fetched data — for example, a specific admin page or a blog post.
+
+```js
+// app/(admin)/login/page.js
+export async function generateMetadata({ params }) {
+  return {
+    title: 'Admin Login — MyApp',
+    description: 'Sign in to access the admin dashboard.',
+  };
+}
+```
+
+You can also fetch from a database inside `generateMetadata`:
+
+```js
+export async function generateMetadata({ params }) {
+  const post = await getPost(params.slug);
+  return {
+    title: post.title,
+    description: post.excerpt,
+  };
+}
+```
+
+---
+
+## Quick Summary
+
+| Concept | What it does |
+|---|---|
+| `app/admin/` folder | Groups routes under `/admin` URL prefix |
+| `(admin)` Route Group | Groups files in code — folder name is invisible in URL |
+| `layout.js` in a group | Shared layout applied only to pages inside that group |
+| `export const metadata` | Sets a static title/description for a page |
+| `generateMetadata()` | Sets a dynamic title/description based on fetched data |
